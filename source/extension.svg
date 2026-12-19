@@ -1,0 +1,16 @@
+<!-- Extension (add-on): three soft tiles of a 2x2 grid, the fourth lifted up and out of it and
+     turned on its corner, as if slotting in. Fill: every tile solid. -->
+<svg viewBox="0 0 100 100">
+  <g data-variant="outline">
+    <rect x="10" y="18" width="28" height="28" rx="6.5"/>
+    <rect x="10" y="62" width="28" height="28" rx="6.5"/>
+    <rect x="54" y="62" width="28" height="28" rx="6.5"/>
+    <polygon points="75,7 93,25 75,43 57,25" data-round="0.19"/>
+  </g>
+  <g data-variant="fill" data-kind="solid">
+    <rect x="10" y="18" width="28" height="28" rx="6.5"/>
+    <rect x="10" y="62" width="28" height="28" rx="6.5"/>
+    <rect x="54" y="62" width="28" height="28" rx="6.5"/>
+    <polygon points="75,7 93,25 75,43 57,25" data-round="0.19"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<!-- Airplane (airplane mode): a solid plane seen from above, nose up, wings swept back; drawn
+     inset by half a stroke, the grow rounds every point. The tail's
+     halves each end in one pointed tip. Slash: airplane mode off. -->
+<svg viewBox="8 0 84 100">
+  <polygon data-kind="solid" data-round="0.16 0.16 0.16 0.16 0.16 0.16 0.16 0 0.16 0 0.16 0.16 0.16 0.16 0.16 0.16" points="50.00,11.50 51.60,17.00 51.60,38.00 84.00,57.00 84.00,61.50 51.60,54.50 51.60,74.00 64.00,85.00 50.00,83.50 36.00,85.00 48.40,74.00 48.40,54.50 16.00,61.50 16.00,57.00 48.40,38.00 48.40,17.00"/>
+  <g data-variant="slash">
+    <line x1="16" y1="12" x2="84" y2="88"/>
+    <line x1="16" y1="12" x2="84" y2="88" data-kind="erase"/>
+  </g>
+</svg>

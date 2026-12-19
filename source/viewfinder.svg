@@ -1,0 +1,7 @@
+<!-- Screenshot: four soft corner brackets framing nothing. -->
+<svg viewBox="0 0 100 100">
+  <path d="M 14 36 L 14 26 C 14 19.4 19.4 14 26 14 L 36 14"/>
+  <path d="M 64 14 L 74 14 C 80.6 14 86 19.4 86 26 L 86 36"/>
+  <path d="M 86 64 L 86 74 C 86 80.6 80.6 86 74 86 L 64 86"/>
+  <path d="M 36 86 L 26 86 C 19.4 86 14 80.6 14 74 L 14 64"/>
+</svg>

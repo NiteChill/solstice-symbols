@@ -1,0 +1,6 @@
+<!-- Timer: a stopwatch face, its crown apart above it, one hand. -->
+<svg viewBox="0 0 100 100">
+  <circle cx="50" cy="56" r="32"/>
+  <line x1="42" y1="11" x2="58" y2="11"/>
+  <line x1="50" y1="56" x2="59.04" y2="45.31"/>
+</svg>

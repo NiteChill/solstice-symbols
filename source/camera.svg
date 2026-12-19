@@ -1,0 +1,11 @@
+<!-- Camera: a body with its viewfinder hump and a lens well inside. Fill: solid, the lens cut. -->
+<svg viewBox="0 0 100 100">
+  <g data-variant="outline">
+    <polygon points="8.25,28 29,28 34,17.5 66,17.5 71,28 91.75,28 91.75,82 8.25,82" data-round="1 0.25 0.19 0.19 0.25 1 1.1 1.1"/>
+    <circle cx="50" cy="54" r="13"/>
+  </g>
+  <g data-variant="fill" data-kind="solid" data-rule="evenodd">
+    <polygon points="8.25,28 29,28 34,17.5 66,17.5 71,28 91.75,28 91.75,82 8.25,82" data-round="1 0.25 0.19 0.19 0.25 1 1.1 1.1"/>
+    <circle cx="50" cy="54" r="17"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+<!-- Thermometer: a tube on a round bulb; the liquid fills the bulb and the lower tube solid, to a
+     flat level (no thin column to vanish at small sizes). -->
+<svg viewBox="20 0 60 100">
+  <path d="M 40 55.5 L 40 21.5 C 40 16 44.5 11.5 50 11.5 C 55.5 11.5 60 16 60 21.5 L 60 55.5 C 64.8 58.7 68 64.5 68 70.5 C 68 80.4 59.9 88.5 50 88.5 C 40.1 88.5 32 80.4 32 70.5 C 32 64.5 35.2 58.7 40 55.5 Z"/>
+  <path data-kind="solid" d="M 40 44 L 40 55.5 C 35.2 58.7 32 64.5 32 70.5 C 32 80.4 40.1 88.5 50 88.5 C 59.9 88.5 68 80.4 68 70.5 C 68 64.5 64.8 58.7 60 55.5 L 60 44 Z"/>
+</svg>

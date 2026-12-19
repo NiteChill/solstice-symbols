@@ -1,0 +1,4 @@
+<!-- Play: a solid triangle with soft corners (media controls are solid). -->
+<svg viewBox="16 0 76 100">
+  <polygon points="27,17 27,83 81,50" data-kind="solid" data-round="0.25"/>
+</svg>

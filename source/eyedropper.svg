@@ -1,0 +1,6 @@
+<!-- Colour picker: an eyedropper on the diagonal: a glass tube to a point, a collar, a solid bulb. -->
+<svg viewBox="4 0 92 100">
+  <polygon points="17,83 20.54,72.39 53.06,39.87 60.13,46.94 27.61,79.46" data-round="0.19 0.31 0 0 0.31"/>
+  <line x1="49.53" y1="29.26" x2="70.74" y2="50.47"/>
+  <polygon data-kind="solid" points="56.6,32.09 72.86,15.82 84.18,27.14 67.91,43.4" data-round="0.19 1 1 0.19"/>
+</svg>

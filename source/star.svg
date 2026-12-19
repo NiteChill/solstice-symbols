@@ -1,0 +1,5 @@
+<!-- Star: five soft points, a full body (inner radius about half the outer). Fill: solid. -->
+<svg viewBox="0 0 100 100">
+  <polygon data-variant="outline" points="50.00,12.50 61.46,37.72 88.99,40.83 68.55,59.53 74.10,86.67 50.00,73.00 25.90,86.67 31.45,59.53 11.01,40.83 38.54,37.72" data-round="0.25 0.19 0.25 0.19 0.25 0.19 0.25 0.19 0.25 0.19"/>
+  <polygon data-variant="fill" data-kind="solid" points="50.00,12.50 61.46,37.72 88.99,40.83 68.55,59.53 74.10,86.67 50.00,73.00 25.90,86.67 31.45,59.53 11.01,40.83 38.54,37.72" data-round="0.25 0.19 0.25 0.19 0.25 0.19 0.25 0.19 0.25 0.19"/>
+</svg>

@@ -1,0 +1,7 @@
+<!-- Zoom in: the search lens with a plus inside, clear of its rim. -->
+<svg viewBox="8 0 84 100">
+  <circle cx="44" cy="44" r="26"/>
+  <line x1="62.4" y1="62.4" x2="83" y2="83"/>
+  <line x1="44" y1="35" x2="44" y2="53"/>
+  <line x1="35" y1="44" x2="53" y2="44"/>
+</svg>

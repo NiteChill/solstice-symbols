@@ -1,0 +1,7 @@
+<!-- Eject: a solid triangle over a solid bar. -->
+<svg viewBox="0 0 100 100">
+  <g data-kind="solid" data-grow="0">
+    <polygon points="50,17 84,56 16,56" data-round="0.16"/>
+    <rect x="16" y="68" width="68" height="13" rx="5"/>
+  </g>
+</svg>

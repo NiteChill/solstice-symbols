@@ -1,0 +1,5 @@
+<!-- Arrow down: arrow.up, turned. -->
+<svg viewBox="12 0 76 100">
+  <line x1="50" y1="16" x2="50" y2="81"/>
+  <polyline points="26,58 50,82 74,58" data-round="0 0.25 0"/>
+</svg>

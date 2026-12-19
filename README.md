@@ -1,0 +1,92 @@
+# Solstice Symbols
+
+An icon set drawn from scratch for the Solstice desktop shell: 135 symbols, one weight, made to sit
+beside text. Each symbol comes with a live renderer for QML (Qt Quick / Quickshell) and for the
+web. The renderers draw it at the text's size, centred on its cap height, with filled and slashed
+versions, levels and meters driven by a value (Wi-Fi bars, a battery's charge), colour layers, and
+spring animations.
+
+## How it works
+
+The icons aren't stored as finished pictures. Each one is a small description in `source/`, and a
+renderer draws it live.
+
+- **`source/`**: one SVG per symbol, the only thing drawn by hand. Lines are given as their centre
+  lines only (no stroke), and every version of the symbol is in the same file (outline, `fill`,
+  `slash`). `data-*` attributes say how each part behaves: a solid or a line, its colour layer,
+  which value lights it, how round its corners are. Opened in an image viewer, a source looks
+  wrong; that's expected.
+- **`tools/shapes.py`**: recipes for the shapes that are computed rather than drawn (a shape
+  passing behind another one, with a real cut and rounded cut corners). It writes their paths into
+  `source/`. It needs [shapely](https://pypi.org/project/shapely/).
+- **`tools/build.js`**: checks every source (size, centring on the text, width) and stops on any
+  error, then writes the data the renderers read: `qml/symbols.js`, `web/symbols.json` and
+  `web/symbols.js`. It also copies the shared geometry to `web/geometry.js`.
+- **`qml/geometry.js`**: the geometry both renderers share. It gives lines their weight and
+  rounded corners, and draws the rounded rectangles, the meters and the square slot.
+- **`qml/`**: the QML renderer. `Symbol.qml` is the component you place. `erase.frag.qsb`
+  (from `shaders/`, compiled by `tools/build-shaders.sh`) cuts the slashes.
+- **`web/`**: the web renderer: a `<solstice-symbol>` element and `symbolSvg()` for a static SVG,
+  using the same geometry.
+- **`FORMAT.md`**: the data format (`web/symbols.json`) and how to draw it. It's the contract any
+  other renderer follows.
+
+## Use it in QML
+
+```qml
+import "symbols/qml"   // wherever this repository sits
+
+Row {
+    Symbol { name: "wifi"; size: label.font.pixelSize; value: 0.6; color: "white"
+             anchors.baseline: label.baseline }
+    Text { id: label; text: "Wi-Fi" }
+}
+```
+
+Set `size` to the text's pixel size: the symbol takes the matching stroke and sits on the text's
+cap-height centre (`baselineOffset`). Other properties:
+
+- `scaleName`: `small`, `medium` or `large`.
+- `filled`, `slashed`.
+- `value`: from 0 to 1, for levels and meters. Below 0 means every level is lit.
+- `rendering`: `monochrome`, `hierarchical` or `palette`, with `palette` (one colour per layer).
+- `activity`: `pulse`, `breathe`, `rotate`, `variable` or `draw`.
+- `emphasized`.
+- `square`: on by default, each symbol sits centred in a slot as wide as it is tall. The battery
+  keeps its own width.
+- `bounce()`, `wiggle()`. Changing `name` replaces the symbol with an animation (`replaceStyle`).
+
+## Use it on the web
+
+```html
+<script type="module" src="symbols/web/solstice-symbol.js"></script>
+<p>Wi-Fi <solstice-symbol name="wifi" value="0.6"></solstice-symbol></p>
+```
+
+The symbol is sized like the text around it (its `font-size`, or `size` in px), sits on the
+text's cap-height centre, and takes its colour (`currentColor`, or `color`). It has the same
+options as the QML component, as attributes: `scale`, `filled`, `slashed`, `value`,
+`rendering` with `palette` (comma-separated), `activity`, `emphasized`, `replace-style` and
+`square="false"`. It also has `bounce()` and `wiggle()` methods.
+
+For a static SVG string: `symbolSvg(name, { size, color, filled, slashed, value, rendering,
+palette, scale, square })`.
+
+## Change a symbol
+
+```sh
+# edit source/<name>.svg (or its recipe in tools/shapes.py, then run it)
+node tools/build.js          # must print OK; commit the source with the generated files
+sh tools/build-shaders.sh    # only after editing shaders/erase.frag (needs Qt's qsb)
+```
+
+## Symbols
+
+airplane, alarm, archivebox, arrow.clockwise, arrow.counterclockwise, arrow.down.right.and.arrow.up.left, arrow.down, arrow.left, arrow.right, arrow.triangle.2.circlepath, arrow.up.arrow.down, arrow.up.left.and.arrow.down.right, arrow.up.right, arrow.up, arrow.uturn.backward, arrow.uturn.forward, battery.saver, battery, bell.badge, bell, bluetooth, bolt, bookmark, bubble, calendar, camera, cellular, chart.bar, checkmark.circle, checkmark, chevron.down, chevron.left, chevron.right, chevron.up, clipboard, clock.arrow.circlepath, clock, cloud.moon, cloud.rain, cloud.sun, cloud, code, cpu, display, doc.plaintext, doc, download, eject, ellipsis, envelope, ethernet, exclamationmark.triangle, extension, eyedropper, eye, flag, folder, gauge, gear, globe, headphones, heart, house, info.circle, internaldrive, keyboard, key, lightbulb, line.3.horizontal.decrease, line.3.horizontal, link, list.bullet, location, lock.open, lock, logout, magnifyingglass.minus, magnifyingglass.plus, mappin, mask, mic, minus, moon.stars, moon, music.note, network, next, paperclip, pause, pencil, person.2, person, photo, pin, pip, play, plus.square, plus, power, previous, printer, questionmark.circle, record.circle, record.screen, repeat, search, share, shield.keyhole, shield, shuffle, sidebar.left, sliders, snowflake, sparkles, speaker, square.and.pencil, square.grid.2x2, square.grid.3x3, square.on.square, star, sun, tag, terminal, text.magnifyingglass, thermometer, timer, trash, tray, video, viewfinder, wifi, window, wind, xmark.circle, xmark.
+
+The names follow a familiar `thing.modifier` convention, but every drawing here is original.
+
+## Licence
+
+MIT: use the symbols and the renderers for anything, including commercial work, as long as the
+copyright notice in [LICENSE](LICENSE) comes with them.

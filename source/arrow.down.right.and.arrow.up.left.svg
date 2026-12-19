@@ -1,0 +1,7 @@
+<!-- Minimise: two arrows coming in from opposite corners, their heads corner brackets at the centre. -->
+<svg viewBox="0 0 100 100">
+  <polyline points="43,18 43,43 18,43" data-round="0 0.31 0"/>
+  <line x1="42" y1="42" x2="17" y2="17"/>
+  <polyline points="57,82 57,57 82,57" data-round="0 0.31 0"/>
+  <line x1="58" y1="58" x2="83" y2="83"/>
+</svg>

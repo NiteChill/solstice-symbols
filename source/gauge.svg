@@ -1,0 +1,9 @@
+<!-- Gauge (performance): a dial open at the bottom and a solid needle: a round hub narrowing
+     along its two tangents to a small round tip, clear of the dial by
+     more than a stroke. It turns with the value across the dial's 240
+     degrees (0 at its left end, 1 at its right); with no value it points up and to the right. -->
+<svg viewBox="0 0 100 100">
+  <path d="M 17.091 78.5 A 38 38 0 1 1 82.909 78.5"/>
+  <path data-kind="solid" data-grow="0" data-meter="turn" data-pivot="50 59.5" data-sweep="-165 75"
+    d="M 56.425 63.369 L 67.441 45.079 A 2.2 2.2 0 0 0 64.421 42.059 L 46.131 53.075 A 7.5 7.5 0 1 0 56.425 63.369 Z"/>
+</svg>

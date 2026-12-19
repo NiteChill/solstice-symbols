@@ -1,0 +1,6 @@
+<!-- Pin (pin a tab): a pushpin's head flaring to its base, and the needle. Fill: solid head. -->
+<svg viewBox="14 0 72 100">
+  <polygon data-variant="outline" points="36,12 64,12 60,40 72,56 28,56 40,40" data-round="0.6 0.6 0.25 0.31 0.31 0.25"/>
+  <polygon data-variant="fill" data-kind="solid" points="36,12 64,12 60,40 72,56 28,56 40,40" data-round="0.6 0.6 0.25 0.31 0.31 0.25"/>
+  <line x1="50" y1="56" x2="50" y2="88"/>
+</svg>

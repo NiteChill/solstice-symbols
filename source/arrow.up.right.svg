@@ -1,0 +1,5 @@
+<!-- Open outside: a shaft rising to the upper right and its open head. -->
+<svg viewBox="12 0 76 100">
+  <line x1="26" y1="74" x2="72" y2="28"/>
+  <polyline points="40,26 74,26 74,60" data-round="0 0.25 0"/>
+</svg>

@@ -1,0 +1,8 @@
+<!-- Bar chart: three solid soft bars rising left to right. -->
+<svg viewBox="8 0 84 100">
+  <g data-kind="solid" data-grow="0">
+    <rect x="16" y="56" width="14" height="30" rx="4.5"/>
+    <rect x="43" y="35" width="14" height="51" rx="4.5"/>
+    <rect x="70" y="14" width="14" height="72" rx="4.5"/>
+  </g>
+</svg>

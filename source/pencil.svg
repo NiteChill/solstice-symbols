@@ -1,0 +1,7 @@
+<!-- Pencil (edit): a pencil on the diagonal, its point at the lower left, a band near its end and
+     a solid eraser past it. -->
+<svg viewBox="4 0 92 100">
+  <polygon points="16,82 33.66,77.06 81.36,29.36 68.64,16.64 20.94,64.34" data-round="0.19 0.19 0.6 0.6 0.19"/>
+  <line x1="72.36" y1="38.36" x2="59.64" y2="25.64"/>
+  <polygon data-kind="solid" points="72.36,38.36 81.36,29.36 68.64,16.64 59.64,25.64" data-round="0 0.6 0.6 0"/>
+</svg>

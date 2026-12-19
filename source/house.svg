@@ -1,0 +1,5 @@
+<!-- Home: one soft house with a door standing on the floor line. -->
+<svg viewBox="6 0 88 100">
+  <polygon points="16,46 50,15 84,46 84,84 16,84" data-round="0.25 0.31 0.25 1 1"/>
+  <path d="M 42 84 L 42 68 C 42 64.7 44.7 62 48 62 L 52 62 C 55.3 62 58 64.7 58 68 L 58 84"/>
+</svg>

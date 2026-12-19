@@ -1,0 +1,9 @@
+<!-- Eye: an almond and a solid iris well inside it. Slash: hidden. -->
+<svg viewBox="0 0 100 100">
+  <path d="M 8 50 C 22 28 36 20 50 20 C 64 20 78 28 92 50 C 78 72 64 80 50 80 C 36 80 22 72 8 50 Z"/>
+  <circle cx="50" cy="50" r="12" data-kind="solid" data-grow="0"/>
+  <g data-variant="slash">
+    <line x1="16" y1="12" x2="84" y2="88"/>
+    <line x1="16" y1="12" x2="84" y2="88" data-kind="erase"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<!-- Photo: a frame, a range of hills running from wall to wall (joined to the frame, so less
+     crowded) and a sun. Fill: the ground under the hills solid. -->
+<svg viewBox="0 0 100 100">
+  <rect x="8.25" y="16" width="83.5" height="68" rx="12"/>
+  <polyline data-variant="outline" points="8.25,64 35,44 52,60 64,50 91.75,66" data-round="0 0.25 0.25 0.25 0"/>
+  <polygon data-variant="fill" data-kind="solid" points="8.25,64 35,44 52,60 64,50 91.75,66 91.75,84 8.25,84" data-round="0 0.25 0.25 0.25 0 1.41 1.41"/>
+  <circle cx="72" cy="34" r="6" data-kind="solid" data-grow="0"/>
+</svg>

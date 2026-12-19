@@ -1,0 +1,18 @@
+<!-- Warning: a soft triangle, a stem and a dot well inside it, the stem
+     starting low, clear of the narrow apex.
+     Fill: the container solid (secondary), the mark knocked out of it (drawn in full in
+     hierarchical and palette rendering). -->
+<svg viewBox="0 0 100 100">
+  <g data-variant="outline">
+    <polygon points="50,10 92,83 8,83" data-round="0.8 0.9 0.9"/>
+    <line x1="50" y1="40" x2="50" y2="56"/>
+    <circle cx="50" cy="69.5" r="5.3" data-kind="solid" data-grow="0"/>
+  </g>
+  <g data-variant="fill">
+    <polygon data-kind="solid" data-layer="secondary" points="50,10 92,83 8,83" data-round="0.8 0.9 0.9"/>
+    <g data-knock="">
+      <line x1="50" y1="40" x2="50" y2="56"/>
+      <circle cx="50" cy="69.5" r="5.3" data-kind="solid" data-grow="0"/>
+    </g>
+  </g>
+</svg>

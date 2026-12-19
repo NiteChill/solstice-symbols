@@ -1,0 +1,5 @@
+<!-- Folder: one silhouette, the tab rising on the left with a sloped shoulder. Fill: solid. -->
+<svg viewBox="0 0 100 100">
+  <polygon data-variant="outline" points="8.25,19 36,19 44,28 91.75,28 91.75,81 8.25,81" data-round="1 0.6 0.6 1.1 1.1 1.1"/>
+  <polygon data-variant="fill" data-kind="solid" points="8.25,19 36,19 44,28 91.75,28 91.75,81 8.25,81" data-round="1 0.6 0.6 1.1 1.1 1.1"/>
+</svg>

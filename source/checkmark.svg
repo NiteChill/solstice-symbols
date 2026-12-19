@@ -1,0 +1,4 @@
+<!-- Check: a short stroke and a long one, the turn softly rounded. -->
+<svg viewBox="12 0 76 100">
+  <polyline points="22,53 41,72 78,29" data-round="0 0.25 0"/>
+</svg>

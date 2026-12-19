@@ -1,0 +1,11 @@
+<!-- Tag: a label pointing left, its hole near the point. Fill: solid, the hole cut out. -->
+<svg viewBox="0 0 100 100">
+  <g data-variant="outline">
+    <polygon points="12,50 33,24 86,24 86,76 33,76" data-round="1.1 0.9 1 1 0.9"/>
+    <circle cx="35" cy="50" r="5.5" data-kind="solid" data-grow="0"/>
+  </g>
+  <g data-variant="fill" data-kind="solid" data-rule="evenodd">
+    <polygon points="12,50 33,24 86,24 86,76 33,76" data-round="1.1 0.9 1 1 0.9"/>
+    <circle cx="35" cy="50" r="10"/>
+  </g>
+</svg>

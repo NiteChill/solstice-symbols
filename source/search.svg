@@ -1,0 +1,5 @@
+<!-- Search: a lens and its handle, leaving the lens at 45°. -->
+<svg viewBox="8 0 84 100">
+  <circle cx="44" cy="44" r="26"/>
+  <line x1="62.4" y1="62.4" x2="83" y2="83"/>
+</svg>

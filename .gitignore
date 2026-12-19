@@ -1,0 +1,12 @@
+# generated locally (node tools/build.js)
+build/
+__pycache__/
+# local tools: the explorer and its server, the review sheet, notes
+web/explorer/
+tools/serve.js
+tools/fonts/
+tools/sheet/
+sheet.qml
+DIRECTION.md
+CLAUDE.md
+.claude/

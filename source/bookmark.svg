@@ -1,0 +1,5 @@
+<!-- Bookmark: a ribbon notched at its foot. Fill: solid. -->
+<svg viewBox="12 0 76 100">
+  <polygon data-variant="outline" points="24,15 76,15 76,89 50,70 24,89" data-round="1 1 0.25 0.31 0.25"/>
+  <polygon data-variant="fill" data-kind="solid" points="24,15 76,15 76,89 50,70 24,89" data-round="1 1 0.25 0.31 0.25"/>
+</svg>

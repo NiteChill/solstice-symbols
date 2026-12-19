@@ -1,0 +1,5 @@
+<!-- Location: a navigation arrow pointing up-right, notched at its tail. Fill: solid. -->
+<svg viewBox="8 0 84 100">
+  <polygon data-variant="outline" points="82,18 52,84 45,55 16,48" data-round="0.22"/>
+  <polygon data-variant="fill" data-kind="solid" points="82,18 52,84 45,55 16,48" data-round="0.22"/>
+</svg>

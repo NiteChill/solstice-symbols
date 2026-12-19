@@ -1,0 +1,15 @@
+<!-- VPN, secure connection: the shield with a solid keyhole in it (one shape: a round head flowing into a tapered stem).
+     Fill: the container solid (secondary), the mark knocked out of it (drawn in full in
+     hierarchical and palette rendering). -->
+<svg viewBox="8 0 84 100">
+  <g data-variant="outline">
+    <path d="M 50 13 C 59 17.5 69 20 80 21 C 81.2 21.1 82 22 82 23.2 L 82 46 C 82 66 69 79 50 88 C 31 79 18 66 18 46 L 18 23.2 C 18 22 18.8 21.1 20 21 C 31 20 41 17.5 50 13 Z"/>
+    <path data-kind="solid" data-grow="0" d="M 46 47.34 A 7.5 7.5 0 1 1 54 47.34 L 56.2 60 C 56.4 61.2 55.6 62 54.5 62 L 45.5 62 C 44.4 62 43.6 61.2 43.8 60 Z"/>
+  </g>
+  <g data-variant="fill">
+    <path data-kind="solid" data-layer="secondary" d="M 50 13 C 59 17.5 69 20 80 21 C 81.2 21.1 82 22 82 23.2 L 82 46 C 82 66 69 79 50 88 C 31 79 18 66 18 46 L 18 23.2 C 18 22 18.8 21.1 20 21 C 31 20 41 17.5 50 13 Z"/>
+    <g data-knock="">
+      <path data-kind="solid" data-grow="0" d="M 46 47.34 A 7.5 7.5 0 1 1 54 47.34 L 56.2 60 C 56.4 61.2 55.6 62 54.5 62 L 45.5 62 C 44.4 62 43.6 61.2 43.8 60 Z"/>
+    </g>
+  </g>
+</svg>

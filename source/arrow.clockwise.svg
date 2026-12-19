@@ -1,0 +1,5 @@
+<!-- Clockwise: an open circle, the head a solid triangle (an arrow along a curve gets a triangle; a straight one keeps its chevron). -->
+<svg viewBox="8 0 84 100">
+  <path d="M 77.713 39 A 32 32 0 1 1 50 23"/>
+  <polygon data-kind="solid" points="50,30 60,23 50,16"/>
+</svg>

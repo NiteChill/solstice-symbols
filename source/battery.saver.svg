@@ -1,0 +1,9 @@
+<!-- Battery saver: the battery's outline body, its charge in the dim tone (a bar rounded at both
+     ends), the terminal solid. Meant to be shown tinted (yellow). -->
+<svg viewBox="0 0 130 100" data-wide="">
+  <rect x="4.25" y="18.25" width="109.5" height="63.5" rx="21.75"/>
+  <g data-kind="solid" data-grow="0">
+    <rect x="15" y="29" width="88" height="42" rx="14" data-tone="dim" data-meter="x"/>
+    <path d="M 122 38 C 126.9 38 130 43.4 130 50 C 130 56.6 126.9 62 122 62 Z"/>
+  </g>
+</svg>

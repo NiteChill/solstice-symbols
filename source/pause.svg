@@ -1,0 +1,7 @@
+<!-- Pause: two solid bars with soft corners, a wide gap between them. -->
+<svg viewBox="18 0 64 100">
+  <g data-kind="solid" data-grow="0">
+    <rect x="22" y="15" width="21" height="70" rx="6.5"/>
+    <rect x="57" y="15" width="21" height="70" rx="6.5"/>
+  </g>
+</svg>

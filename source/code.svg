@@ -1,0 +1,6 @@
+<!-- Code: two angle brackets and a slash between them, apart. -->
+<svg viewBox="0 0 100 100">
+  <polyline points="32,28 12,50 32,72" data-round="0 0.25 0"/>
+  <polyline points="68,28 88,50 68,72" data-round="0 0.25 0"/>
+  <line x1="56" y1="20" x2="44" y2="80"/>
+</svg>

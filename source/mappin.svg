@@ -1,0 +1,11 @@
+<!-- Map pin: a drop pointing down and a dot in its head. Fill: solid with the dot cut out. -->
+<svg viewBox="10 0 80 100">
+  <g data-variant="outline">
+    <path d="M 50 88 C 38 74 22 58 22 40 C 22 24 34.5 12 50 12 C 65.5 12 78 24 78 40 C 78 58 62 74 50 88 Z"/>
+    <circle cx="50" cy="40" r="8" data-kind="solid" data-grow="0"/>
+  </g>
+  <g data-variant="fill" data-kind="solid" data-rule="evenodd">
+    <path d="M 50 88 C 38 74 22 58 22 40 C 22 24 34.5 12 50 12 C 65.5 12 78 24 78 40 C 78 58 62 74 50 88 Z"/>
+    <circle cx="50" cy="40" r="12"/>
+  </g>
+</svg>

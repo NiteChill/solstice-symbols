@@ -1,0 +1,11 @@
+<!-- Video camera: a soft body and its lens, apart. Fill: both solid. -->
+<svg viewBox="0 0 100 100">
+  <g data-variant="outline">
+    <rect x="6.25" y="26" width="55" height="48" rx="11"/>
+    <polygon points="76,39 93,31 93,69 76,61" data-round="0.25"/>
+  </g>
+  <g data-variant="fill" data-kind="solid">
+    <rect x="6.25" y="26" width="55" height="48" rx="11"/>
+    <polygon points="76,39 93,31 93,69 76,61" data-round="0.25"/>
+  </g>
+</svg>

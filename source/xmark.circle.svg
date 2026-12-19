@@ -1,0 +1,17 @@
+<!-- Clear: a ring and an x inside it.
+     Fill: the container solid (secondary), the mark knocked out of it (drawn in full in
+     hierarchical and palette rendering). -->
+<svg viewBox="0 0 100 100">
+  <g data-variant="outline">
+    <circle cx="50" cy="50" r="41"/>
+    <line x1="37" y1="37" x2="63" y2="63"/>
+    <line x1="63" y1="37" x2="37" y2="63"/>
+  </g>
+  <g data-variant="fill">
+    <circle data-kind="solid" data-layer="secondary" cx="50" cy="50" r="41"/>
+    <g data-knock="">
+      <line x1="37" y1="37" x2="63" y2="63"/>
+      <line x1="63" y1="37" x2="37" y2="63"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<!-- App launcher: nine solid soft squares. -->
+<svg viewBox="0 0 100 100">
+  <g data-kind="solid" data-grow="0">
+    <rect x="10" y="10" width="20" height="20" rx="6"/>
+    <rect x="40" y="10" width="20" height="20" rx="6"/>
+    <rect x="70" y="10" width="20" height="20" rx="6"/>
+    <rect x="10" y="40" width="20" height="20" rx="6"/>
+    <rect x="40" y="40" width="20" height="20" rx="6"/>
+    <rect x="70" y="40" width="20" height="20" rx="6"/>
+    <rect x="10" y="70" width="20" height="20" rx="6"/>
+    <rect x="40" y="70" width="20" height="20" rx="6"/>
+    <rect x="70" y="70" width="20" height="20" rx="6"/>
+  </g>
+</svg>

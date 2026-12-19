@@ -1,0 +1,6 @@
+<!-- Document: a page with its top corner folded over. Fill: solid page. -->
+<svg viewBox="10 0 80 100">
+  <polygon data-variant="outline" points="22,12 56,12 78,34 78,88 22,88" data-round="1 0.25 0.25 1 1"/>
+  <polyline data-variant="outline" points="56,13 56,34 77,34" data-round="0 0.25 0"/>
+  <polygon data-variant="fill" data-kind="solid" points="22,12 56,12 78,34 78,88 22,88" data-round="1 0.25 0.25 1 1"/>
+</svg>

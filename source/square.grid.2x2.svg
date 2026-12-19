@@ -1,0 +1,15 @@
+<!-- App grid: four soft squares with wide gaps between them. Fill: solid. -->
+<svg viewBox="0 0 100 100">
+  <g data-variant="outline">
+    <rect x="12.25" y="12.25" width="27.5" height="27.5" rx="8"/>
+    <rect x="60.25" y="12.25" width="27.5" height="27.5" rx="8"/>
+    <rect x="12.25" y="60.25" width="27.5" height="27.5" rx="8"/>
+    <rect x="60.25" y="60.25" width="27.5" height="27.5" rx="8"/>
+  </g>
+  <g data-variant="fill" data-kind="solid">
+    <rect x="12.25" y="12.25" width="27.5" height="27.5" rx="8"/>
+    <rect x="60.25" y="12.25" width="27.5" height="27.5" rx="8"/>
+    <rect x="12.25" y="60.25" width="27.5" height="27.5" rx="8"/>
+    <rect x="60.25" y="60.25" width="27.5" height="27.5" rx="8"/>
+  </g>
+</svg>

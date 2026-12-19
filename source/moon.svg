@@ -1,0 +1,5 @@
+<!-- Moon (focus): a crescent, a full disc bitten from the upper right. Fill: solid. -->
+<svg viewBox="0 0 100 100">
+  <path data-variant="outline" d="M 47.095 12.111 A 38 38 0 1 0 86.926 58.971 A 31 31 0 0 1 47.095 12.111 Z"/>
+  <path data-variant="fill" data-kind="solid" d="M 47.095 12.111 A 38 38 0 1 0 86.926 58.971 A 31 31 0 0 1 47.095 12.111 Z"/>
+</svg>

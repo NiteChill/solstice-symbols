@@ -1,0 +1,9 @@
+<!-- Cellular: four solid bars rising to the right; the first always lit, the others by level. -->
+<svg viewBox="0 0 100 100">
+  <g data-kind="solid" data-grow="0">
+    <rect x="14" y="65" width="12" height="18" rx="4"/>
+    <rect x="34" y="49" width="12" height="34" rx="4" data-level="1"/>
+    <rect x="54" y="33" width="12" height="50" rx="4" data-level="2"/>
+    <rect x="74" y="17" width="12" height="66" rx="4" data-level="3"/>
+  </g>
+</svg>

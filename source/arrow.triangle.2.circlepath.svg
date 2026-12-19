@@ -1,0 +1,7 @@
+<!-- Two arrows chasing round a circle, each head a solid triangle (an arrow along a curve gets a triangle; a straight one keeps its chevron). -->
+<svg viewBox="0 0 100 100">
+  <path d="M 22.811 37.321 A 30 30 0 0 1 61.238 22.184"/>
+  <polygon data-kind="solid" points="58.62,28.67 70.51,25.93 63.86,15.69"/>
+  <path d="M 77.189 62.679 A 30 30 0 0 1 38.762 77.816"/>
+  <polygon data-kind="solid" points="41.38,71.33 29.49,74.07 36.14,84.31"/>
+</svg>

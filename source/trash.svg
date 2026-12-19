@@ -1,0 +1,6 @@
+<!-- Trash: a lid with its solid handle (its opening would be a crack), and a tapered can standing clear below it. -->
+<svg viewBox="6 0 88 100">
+  <line x1="14" y1="24" x2="86" y2="24"/>
+  <path data-kind="solid" d="M 38 24 L 38 19 C 38 15.7 40.7 13 44 13 L 56 13 C 59.3 13 62 15.7 62 19 L 62 24 Z"/>
+  <path d="M 22 38 L 26.5 80 C 27 85 30.5 88 35.5 88 L 64.5 88 C 69.5 88 73 85 73.5 80 L 78 38"/>
+</svg>

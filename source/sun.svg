@@ -1,0 +1,17 @@
+<!-- Sun (brightness): a disc and eight rays standing well away from it (secondary: lighter in
+     hierarchical rendering). The rays follow the value: dots at 0 (low brightness), long rays at
+     1 (high); with no value, the sun's own rays (length 9). Fill: the disc solid. -->
+<svg viewBox="0 0 100 100">
+  <circle data-variant="outline" cx="50" cy="50" r="14"/>
+  <circle data-variant="fill" data-kind="solid" cx="50" cy="50" r="14"/>
+  <g data-layer="secondary">
+    <line x1="50" y1="20" x2="50" y2="11" data-meter="length" data-span="0 12"/>
+    <line x1="71.213" y1="28.787" x2="77.577" y2="22.423" data-meter="length" data-span="0 12"/>
+    <line x1="80" y1="50" x2="89" y2="50" data-meter="length" data-span="0 12"/>
+    <line x1="71.213" y1="71.213" x2="77.577" y2="77.577" data-meter="length" data-span="0 12"/>
+    <line x1="50" y1="80" x2="50" y2="89" data-meter="length" data-span="0 12"/>
+    <line x1="28.787" y1="71.213" x2="22.423" y2="77.577" data-meter="length" data-span="0 12"/>
+    <line x1="20" y1="50" x2="11" y2="50" data-meter="length" data-span="0 12"/>
+    <line x1="28.787" y1="28.787" x2="22.423" y2="22.423" data-meter="length" data-span="0 12"/>
+  </g>
+</svg>

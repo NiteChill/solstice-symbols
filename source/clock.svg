@@ -1,0 +1,5 @@
+<!-- Clock: a face and two hands meeting softly at the centre, well inside the rim. -->
+<svg viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="41"/>
+  <polyline points="50,27 50,50 65,59" data-round="0 0.19 0"/>
+</svg>
