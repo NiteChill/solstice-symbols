@@ -31,13 +31,15 @@ renderer draws it live.
   `source/`. It needs [shapely](https://pypi.org/project/shapely/).
 - **`tools/build.js`**: checks every source (size, centring on the text, width) and stops on any
   error, then writes the data the renderers read: `qml/symbols.js`, `web/symbols.json` and
-  `web/symbols.js`. It also copies the shared geometry to `web/geometry.js`.
+  `web/symbols.js`, and the names as types (`web/svg.d.ts`). It also copies the shared geometry to `web/geometry.js`.
 - **`qml/geometry.js`**: the geometry both renderers share. It gives lines their weight and
   rounded corners, and draws the rounded rectangles, the meters and the square slot.
 - **`qml/`**: the QML renderer. `Symbol.qml` is the component you place. `erase.frag.qsb`
   (from `shaders/`, compiled by `tools/build-shaders.sh`) cuts the slashes.
-- **`web/`**: the web renderer: a `<solstice-symbol>` element and `symbolSvg()` for a static SVG,
-  using the same geometry.
+- **`web/`**: the web renderer, using the same geometry: `svg.js` draws a static SVG with no DOM
+  (`symbolSvg()`), `solstice-symbol.js` is the live `<solstice-symbol>` element. `svg.d.ts` (generated)
+  and the hand-written `solstice-symbol.d.ts` and `react.d.ts` are its types; `package.json` makes
+  the repository installable.
 - **`FORMAT.md`**: the data format (`web/symbols.json`) and how to draw it. It's the contract any
   other renderer follows.
 
@@ -68,6 +70,17 @@ cap-height centre (`baselineOffset`). Other properties:
 
 ## Use it on the web
 
+Install it from GitHub (`pnpm add -D github:NiteChill/solstice-symbols#<commit>`, or from a copy of
+this repository), then:
+
+- **`solstice-symbols`** (`web/svg.js`): `symbolSvg(name, { size, color, filled, slashed, value,
+  rendering, palette, scale, square })` returns a static `<svg>` string, in `currentColor` by
+  default. It needs no DOM, so it runs in Node, in build scripts and in server rendering. It also
+  exports `symbolNames()`, `SYMBOLS` (the data) and `FORMAT`. For static icons in an app, render
+  the symbols you use at build time and keep only their SVG.
+- **`solstice-symbols/element`** (`web/solstice-symbol.js`): the live `<solstice-symbol>` element,
+  defined once the module runs in a browser (outside one, it loads and defines nothing).
+
 ```html
 <script type="module" src="symbols/web/solstice-symbol.js"></script>
 <p>Wi-Fi <solstice-symbol name="wifi" value="0.6"></solstice-symbol></p>
@@ -79,8 +92,9 @@ options as the QML component, as attributes: `scale`, `filled`, `slashed`, `valu
 `rendering` with `palette` (comma-separated), `activity`, `emphasized`, `replace-style` and
 `square="false"`. It also has `bounce()` and `wiggle()` methods.
 
-For a static SVG string: `symbolSvg(name, { size, color, filled, slashed, value, rendering,
-palette, scale, square })`.
+TypeScript types come with both: `SymbolName` lists every name, so a misspelt one is an error. In
+React 19, import `solstice-symbols/element` once and add `import type {} from
+"solstice-symbols/react"` for `<solstice-symbol>` in JSX.
 
 ## Change a symbol
 
