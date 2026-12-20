@@ -1,10 +1,20 @@
 # Solstice Symbols
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/preview/hero-dark.png">
+  <img alt="All 135 symbols in a grid" src=".github/preview/hero-light.png">
+</picture>
+
 An icon set drawn from scratch for the Solstice desktop shell: 135 symbols, one weight, made to sit
 beside text. Each symbol comes with a live renderer for QML (Qt Quick / Quickshell) and for the
 web. The renderers draw it at the text's size, centred on its cap height, with filled and slashed
 versions, levels and meters driven by a value (Wi-Fi bars, a battery's charge), colour layers, and
 spring animations.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/preview/motion-dark.gif">
+  <img alt="Wi-Fi, cellular, speaker, battery, sun and gauge following a value from 0 to 1" src=".github/preview/motion-light.gif">
+</picture>
 
 ## How it works
 
