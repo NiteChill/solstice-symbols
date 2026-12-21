@@ -125,8 +125,8 @@ def person_2():
 
 def shuffle():
     # the lower path passing under the upper one, at a gap of 4.25
-    back = LineString(flat("M 12 70 L 24 70 C 40 70 46 30 62 30 L 76 30"))
-    front = LineString(flat("M 12 30 L 24 30 C 40 30 46 70 62 70 L 76 70"))
+    back = LineString(flat("M 12 70 L 24 70 C 40 70 46 30 62 30 L 85 30"))
+    front = LineString(flat("M 12 30 L 24 30 C 40 30 46 70 62 70 L 85 70"))
     return [path(cut(band(back), band(front), 4.25))]
 
 
