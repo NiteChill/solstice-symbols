@@ -1,6 +1,6 @@
-<!-- Log out: an open frame (a doorway) and an arrow leaving it to the right. -->
+<!-- Log out: an open frame (a doorway) and an arrow leaving it to the right. The head is a solid triangle. -->
 <svg viewBox="4 0 92 100">
   <path d="M 44 16 L 26 16 C 20.5 16 16 20.5 16 26 L 16 74 C 16 79.5 20.5 84 26 84 L 44 84"/>
-  <line x1="38" y1="50" x2="85" y2="50"/>
-  <polyline points="70,34 86,50 70,66" data-round="0 0.25 0"/>
+  <line x1="38" y1="50" x2="76" y2="50"/>
+  <polygon data-kind="solid" points="76,57 86,50 76,43"/>
 </svg>
