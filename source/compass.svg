@@ -4,6 +4,6 @@
   <circle cx="50" cy="50" r="41"/>
   <g data-kind="solid" data-grow="0" data-rule="evenodd">
     <polygon points="69.09,30.91 58.84,58.84 30.91,69.09 41.16,41.16" data-round="0.15 0.4 0.15 0.4"/>
-    <circle cx="50" cy="50" r="3.6"/>
+    <circle cx="50" cy="50" r="5"/>
   </g>
 </svg>
