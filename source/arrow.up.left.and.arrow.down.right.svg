@@ -1,7 +1,7 @@
-<!-- Expand: two arrows pointing out to the corners. Two arrows, so solid triangle heads (chevrons crowd each other). -->
+<!-- Maximise: two arrows leaving the centre for opposite corners, their heads corner brackets. -->
 <svg viewBox="0 0 100 100">
-  <line x1="41" y1="41" x2="22.78" y2="22.78"/>
-  <polygon data-kind="solid" points="28.08,17.47 15,15 17.47,28.08"/>
-  <line x1="59" y1="59" x2="77.22" y2="77.22"/>
-  <polygon data-kind="solid" points="71.92,82.53 85,85 82.53,71.92"/>
+  <polyline points="17,43 17,17 43,17" data-round="0 0.31 0"/>
+  <line x1="18" y1="18" x2="41" y2="41"/>
+  <polyline points="83,57 83,83 57,83" data-round="0 0.31 0"/>
+  <line x1="82" y1="82" x2="59" y2="59"/>
 </svg>

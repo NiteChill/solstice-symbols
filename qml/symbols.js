@@ -496,38 +496,27 @@ var symbols = {
     "grow": 1,
     "tone": "",
     "when": "",
-    "type": "path",
-    "d": "M 17 17 L 34.22 34.22"
-   },
-   {
-    "kind": "solid",
-    "layer": 1,
-    "level": 0,
-    "variant": "",
-    "widthMul": 1,
-    "inset": 0,
-    "gap": 0,
-    "rule": "nonzero",
-    "grow": 0.6667,
-    "tone": "",
-    "when": "",
     "type": "poly",
     "points": [
      [
-      28.92,
-      39.53
+      43,
+      18
      ],
      [
-      42,
-      42
+      43,
+      43
      ],
      [
-      39.53,
-      28.92
+      18,
+      43
      ]
     ],
-    "closed": true,
-    "round": 0
+    "closed": false,
+    "round": [
+     0,
+     0.31,
+     0
+    ]
    },
    {
     "kind": "stroke",
@@ -542,10 +531,10 @@ var symbols = {
     "tone": "",
     "when": "",
     "type": "path",
-    "d": "M 83 83 L 65.78 65.78"
+    "d": "M 42 42 L 17 17"
    },
    {
-    "kind": "solid",
+    "kind": "stroke",
     "layer": 1,
     "level": 0,
     "variant": "",
@@ -553,26 +542,45 @@ var symbols = {
     "inset": 0,
     "gap": 0,
     "rule": "nonzero",
-    "grow": 0.6667,
+    "grow": 1,
     "tone": "",
     "when": "",
     "type": "poly",
     "points": [
      [
-      71.08,
-      60.47
+      57,
+      82
      ],
      [
-      58,
-      58
+      57,
+      57
      ],
      [
-      60.47,
-      71.08
+      82,
+      57
      ]
     ],
-    "closed": true,
-    "round": 0
+    "closed": false,
+    "round": [
+     0,
+     0.31,
+     0
+    ]
+   },
+   {
+    "kind": "stroke",
+    "layer": 1,
+    "level": 0,
+    "variant": "",
+    "widthMul": 1,
+    "inset": 0,
+    "gap": 0,
+    "rule": "nonzero",
+    "grow": 1,
+    "tone": "",
+    "when": "",
+    "type": "path",
+    "d": "M 58 58 L 83 83"
    }
   ],
   "levels": 0,
@@ -991,38 +999,27 @@ var symbols = {
     "grow": 1,
     "tone": "",
     "when": "",
-    "type": "path",
-    "d": "M 41 41 L 22.78 22.78"
-   },
-   {
-    "kind": "solid",
-    "layer": 1,
-    "level": 0,
-    "variant": "",
-    "widthMul": 1,
-    "inset": 0,
-    "gap": 0,
-    "rule": "nonzero",
-    "grow": 0.6667,
-    "tone": "",
-    "when": "",
     "type": "poly",
     "points": [
      [
-      28.08,
-      17.47
+      17,
+      43
      ],
      [
-      15,
-      15
+      17,
+      17
      ],
      [
-      17.47,
-      28.08
+      43,
+      17
      ]
     ],
-    "closed": true,
-    "round": 0
+    "closed": false,
+    "round": [
+     0,
+     0.31,
+     0
+    ]
    },
    {
     "kind": "stroke",
@@ -1037,10 +1034,10 @@ var symbols = {
     "tone": "",
     "when": "",
     "type": "path",
-    "d": "M 59 59 L 77.22 77.22"
+    "d": "M 18 18 L 41 41"
    },
    {
-    "kind": "solid",
+    "kind": "stroke",
     "layer": 1,
     "level": 0,
     "variant": "",
@@ -1048,26 +1045,45 @@ var symbols = {
     "inset": 0,
     "gap": 0,
     "rule": "nonzero",
-    "grow": 0.6667,
+    "grow": 1,
     "tone": "",
     "when": "",
     "type": "poly",
     "points": [
      [
-      71.92,
-      82.53
+      83,
+      57
      ],
      [
-      85,
-      85
+      83,
+      83
      ],
      [
-      82.53,
-      71.92
+      57,
+      83
      ]
     ],
-    "closed": true,
-    "round": 0
+    "closed": false,
+    "round": [
+     0,
+     0.31,
+     0
+    ]
+   },
+   {
+    "kind": "stroke",
+    "layer": 1,
+    "level": 0,
+    "variant": "",
+    "widthMul": 1,
+    "inset": 0,
+    "gap": 0,
+    "rule": "nonzero",
+    "grow": 1,
+    "tone": "",
+    "when": "",
+    "type": "path",
+    "d": "M 82 82 L 59 59"
    }
   ],
   "levels": 0,
