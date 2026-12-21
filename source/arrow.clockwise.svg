@@ -1,5 +1,7 @@
-<!-- Clockwise: an open circle, the head a solid triangle (an arrow along a curve gets a triangle; a straight one keeps its chevron). -->
+<!-- Reload: a ring turning clockwise, open at the upper right. It leaves the circle at the top
+     along its tangent for a short straight run, and the head sits centred on that run, so the
+     head is aligned with the stroke instead of with a curve still turning. -->
 <svg viewBox="8 0 84 100">
-  <path d="M 77.713 39 A 32 32 0 1 1 50 23"/>
-  <polygon data-kind="solid" points="50,30 60,23 50,16"/>
+  <path d="M 77.713 39 A 32 32 0 1 1 50 23 L 54 23"/>
+  <polyline points="47.5,12 58.5,23 47.5,34" data-round="0 0.25 0"/>
 </svg>

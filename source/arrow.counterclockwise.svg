@@ -1,5 +1,5 @@
-<!-- Counterclockwise: an open circle, the head a solid triangle (an arrow along a curve gets a triangle; a straight one keeps its chevron). -->
+<!-- Undo: reload, mirrored (the head centred on a straight run of the stroke). -->
 <svg viewBox="8 0 84 100">
-  <path d="M 22.287 39 A 32 32 0 1 0 50 23"/>
-  <polygon data-kind="solid" points="50,16 40,23 50,30"/>
+  <path d="M 22.287 39 A 32 32 0 1 0 50 23 L 46 23"/>
+  <polyline points="52.5,12 41.5,23 52.5,34" data-round="0 0.25 0"/>
 </svg>
