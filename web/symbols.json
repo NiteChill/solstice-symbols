@@ -3182,6 +3182,104 @@
    "hasSlash": false,
    "hasErase": false
   },
+  "compass": {
+   "x0": 0,
+   "width": 100,
+   "left": 6,
+   "right": 6,
+   "unlit": "dim",
+   "parts": [
+    {
+     "kind": "stroke",
+     "layer": 1,
+     "level": 0,
+     "variant": "",
+     "widthMul": 1,
+     "inset": 0,
+     "gap": 0,
+     "rule": "nonzero",
+     "grow": 1,
+     "tone": "",
+     "when": "",
+     "type": "circle",
+     "cx": 50,
+     "cy": 50,
+     "r": 41
+    },
+    {
+     "kind": "solid",
+     "layer": 1,
+     "level": 0,
+     "variant": "",
+     "widthMul": 1,
+     "inset": 0,
+     "gap": 0,
+     "rule": "nonzero",
+     "grow": 0,
+     "tone": "",
+     "when": "",
+     "type": "poly",
+     "points": [
+      [
+       69.8,
+       30.2
+      ],
+      [
+       56.36,
+       56.36
+      ],
+      [
+       43.64,
+       43.64
+      ]
+     ],
+     "closed": true,
+     "round": [
+      0.15,
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "kind": "solid",
+     "layer": 2,
+     "level": 0,
+     "variant": "",
+     "widthMul": 1,
+     "inset": 0,
+     "gap": 0,
+     "rule": "nonzero",
+     "grow": 0,
+     "tone": "",
+     "when": "",
+     "type": "poly",
+     "points": [
+      [
+       30.2,
+       69.8
+      ],
+      [
+       43.64,
+       43.64
+      ],
+      [
+       56.36,
+       56.36
+      ]
+     ],
+     "closed": true,
+     "round": [
+      0.15,
+      0.3,
+      0.3
+     ]
+    }
+   ],
+   "levels": 0,
+   "hasFill": false,
+   "hasSlash": false,
+   "hasErase": false
+  },
   "cpu": {
    "x0": 0,
    "width": 100,
@@ -6805,6 +6903,187 @@
    ],
    "levels": 0,
    "hasFill": false,
+   "hasSlash": false,
+   "hasErase": false
+  },
+  "navigation": {
+   "x0": 0,
+   "width": 100,
+   "left": 6,
+   "right": 6,
+   "unlit": "dim",
+   "parts": [
+    {
+     "kind": "stroke",
+     "layer": 1,
+     "level": 0,
+     "variant": "outline",
+     "widthMul": 1,
+     "inset": 0,
+     "gap": 0,
+     "rule": "nonzero",
+     "grow": 1,
+     "tone": "",
+     "when": "",
+     "type": "poly",
+     "points": [
+      [
+       50,
+       7
+      ],
+      [
+       93,
+       50
+      ],
+      [
+       50,
+       93
+      ],
+      [
+       7,
+       50
+      ]
+     ],
+     "closed": true,
+     "round": 1.1
+    },
+    {
+     "kind": "stroke",
+     "layer": 1,
+     "level": 0,
+     "variant": "outline",
+     "widthMul": 1,
+     "inset": 0,
+     "gap": 0,
+     "rule": "nonzero",
+     "grow": 1,
+     "tone": "",
+     "when": "",
+     "type": "path",
+     "d": "M 42 62 L 42 54 C 42 48.5 46.5 44 52 44 L 61 44"
+    },
+    {
+     "kind": "stroke",
+     "layer": 1,
+     "level": 0,
+     "variant": "outline",
+     "widthMul": 1,
+     "inset": 0,
+     "gap": 0,
+     "rule": "nonzero",
+     "grow": 1,
+     "tone": "",
+     "when": "",
+     "type": "poly",
+     "points": [
+      [
+       53,
+       35
+      ],
+      [
+       62,
+       44
+      ],
+      [
+       53,
+       53
+      ]
+     ],
+     "closed": false,
+     "round": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "kind": "solid",
+     "layer": 2,
+     "level": 0,
+     "variant": "fill",
+     "widthMul": 1,
+     "inset": 0,
+     "gap": 0,
+     "rule": "nonzero",
+     "grow": 1,
+     "tone": "",
+     "when": "",
+     "type": "poly",
+     "points": [
+      [
+       50,
+       7
+      ],
+      [
+       93,
+       50
+      ],
+      [
+       50,
+       93
+      ],
+      [
+       7,
+       50
+      ]
+     ],
+     "closed": true,
+     "round": 1.1
+    },
+    {
+     "kind": "stroke",
+     "layer": 1,
+     "level": 0,
+     "variant": "fill",
+     "widthMul": 1,
+     "inset": 0,
+     "gap": 0,
+     "rule": "nonzero",
+     "grow": 1,
+     "tone": "",
+     "when": "",
+     "knock": true,
+     "type": "path",
+     "d": "M 42 62 L 42 54 C 42 48.5 46.5 44 52 44 L 61 44"
+    },
+    {
+     "kind": "stroke",
+     "layer": 1,
+     "level": 0,
+     "variant": "fill",
+     "widthMul": 1,
+     "inset": 0,
+     "gap": 0,
+     "rule": "nonzero",
+     "grow": 1,
+     "tone": "",
+     "when": "",
+     "knock": true,
+     "type": "poly",
+     "points": [
+      [
+       53,
+       35
+      ],
+      [
+       62,
+       44
+      ],
+      [
+       53,
+       53
+      ]
+     ],
+     "closed": false,
+     "round": [
+      0,
+      0.25,
+      0
+     ]
+    }
+   ],
+   "levels": 0,
+   "hasFill": true,
    "hasSlash": false,
    "hasErase": false
   },

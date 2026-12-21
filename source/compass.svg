@@ -1,0 +1,9 @@
+<!-- Compass: a dial (the clock's circle) and a diamond needle pointing north-east, clear of the
+     rim by more than a stroke; its south half secondary, so the layers tell north from south. -->
+<svg viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="41"/>
+  <g data-kind="solid" data-grow="0">
+    <polygon points="69.8,30.2 56.36,56.36 43.64,43.64" data-round="0.15 0.3 0.3"/>
+    <polygon data-layer="secondary" points="30.2,69.8 43.64,43.64 56.36,56.36" data-round="0.15 0.3 0.3"/>
+  </g>
+</svg>

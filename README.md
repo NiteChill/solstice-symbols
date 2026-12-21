@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/preview/hero-dark.png">
-  <img alt="All 135 symbols in a grid" src=".github/preview/hero-light.png">
+  <img alt="All 137 symbols in a grid" src=".github/preview/hero-light.png">
 </picture>
 
-An icon set drawn from scratch for the Solstice desktop shell: 135 symbols, one weight, made to sit
+An icon set drawn from scratch for the Solstice desktop shell: 137 symbols, one weight, made to sit
 beside text. Each symbol comes with a live renderer for QML (Qt Quick / Quickshell) and for the
 web. The renderers draw it at the text's size, centred on its cap height, with filled and slashed
 versions, levels and meters driven by a value (Wi-Fi bars, a battery's charge), colour layers, and
@@ -106,7 +106,24 @@ sh tools/build-shaders.sh    # only after editing shaders/erase.frag (needs Qt's
 
 ## Symbols
 
-airplane, alarm, archivebox, arrow.clockwise, arrow.counterclockwise, arrow.down.right.and.arrow.up.left, arrow.down, arrow.left, arrow.right, arrow.triangle.2.circlepath, arrow.up.arrow.down, arrow.up.left.and.arrow.down.right, arrow.up.right, arrow.up, arrow.uturn.backward, arrow.uturn.forward, battery.saver, battery, bell.badge, bell, bluetooth, bolt, bookmark, bubble, calendar, camera, cellular, chart.bar, checkmark.circle, checkmark, chevron.down, chevron.left, chevron.right, chevron.up, clipboard, clock.arrow.circlepath, clock, cloud.moon, cloud.rain, cloud.sun, cloud, code, cpu, display, doc.plaintext, doc, download, eject, ellipsis, envelope, ethernet, exclamationmark.triangle, extension, eyedropper, eye, flag, folder, gauge, gear, globe, headphones, heart, house, info.circle, internaldrive, keyboard, key, lightbulb, line.3.horizontal.decrease, line.3.horizontal, link, list.bullet, location, lock.open, lock, logout, magnifyingglass.minus, magnifyingglass.plus, mappin, mask, mic, minus, moon.stars, moon, music.note, network, next, paperclip, pause, pencil, person.2, person, photo, pin, pip, play, plus.square, plus, power, previous, printer, questionmark.circle, record.circle, record.screen, repeat, search, share, shield.keyhole, shield, shuffle, sidebar.left, sliders, snowflake, sparkles, speaker, square.and.pencil, square.grid.2x2, square.grid.3x3, square.on.square, star, sun, tag, terminal, text.magnifyingglass, thermometer, timer, trash, tray, video, viewfinder, wifi, window, wind, xmark.circle, xmark.
+airplane, alarm, archivebox, arrow.clockwise, arrow.counterclockwise, arrow.down,
+arrow.down.right.and.arrow.up.left, arrow.left, arrow.right, arrow.triangle.2.circlepath,
+arrow.up, arrow.up.arrow.down, arrow.up.left.and.arrow.down.right, arrow.up.right,
+arrow.uturn.backward, arrow.uturn.forward, battery, battery.saver, bell, bell.badge,
+bluetooth, bolt, bookmark, bubble, calendar, camera, cellular, chart.bar, checkmark,
+checkmark.circle, chevron.down, chevron.left, chevron.right, chevron.up, clipboard, clock,
+clock.arrow.circlepath, cloud, cloud.moon, cloud.rain, cloud.sun, code, compass, cpu, display,
+doc, doc.plaintext, download, eject, ellipsis, envelope, ethernet, exclamationmark.triangle,
+extension, eye, eyedropper, flag, folder, gauge, gear, globe, headphones, heart, house,
+info.circle, internaldrive, key, keyboard, lightbulb, line.3.horizontal,
+line.3.horizontal.decrease, link, list.bullet, location, lock, lock.open, logout,
+magnifyingglass.minus, magnifyingglass.plus, mappin, mask, mic, minus, moon, moon.stars,
+music.note, navigation, network, next, paperclip, pause, pencil, person, person.2, photo, pin,
+pip, play, plus, plus.square, power, previous, printer, questionmark.circle, record.circle,
+record.screen, repeat, search, share, shield, shield.keyhole, shuffle, sidebar.left, sliders,
+snowflake, sparkles, speaker, square.and.pencil, square.grid.2x2, square.grid.3x3,
+square.on.square, star, sun, tag, terminal, text.magnifyingglass, thermometer, timer, trash,
+tray, video, viewfinder, wifi, wind, window, xmark, xmark.circle.
 
 The names follow a familiar `thing.modifier` convention, but every drawing here is original.
 
