@@ -3252,7 +3252,7 @@ var symbols = {
     "type": "circle",
     "cx": 50,
     "cy": 50,
-    "r": 5
+    "r": 6
    }
   ],
   "levels": 0,
