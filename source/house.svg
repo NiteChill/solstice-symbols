@@ -8,6 +8,6 @@
   </g>
   <g data-variant="fill">
     <polygon data-kind="solid" data-layer="secondary" points="16,46 50,15 84,46 84,84 16,84" data-round="0.25 0.31 0.25 1 1"/>
-    <path data-knock="" data-kind="solid" data-grow="0" d="M 41 88.5 L 41 67 C 41 63.1 44.1 60 48 60 L 52 60 C 55.9 60 59 63.1 59 67 L 59 88.5 Z"/>
+    <path data-knock="" data-kind="solid" data-grow="0" d="M 39 88.6 L 39 88.25 A 2 2 0 0 0 41 86.25 L 41 67 C 41 63.1 44.1 60 48 60 L 52 60 C 55.9 60 59 63.1 59 67 L 59 86.25 A 2 2 0 0 0 61 88.25 L 61 88.6 Z"/>
   </g>
 </svg>
