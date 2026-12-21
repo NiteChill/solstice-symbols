@@ -1,6 +1,6 @@
-<!-- Download: an arrow coming down to a line. The head is a solid triangle. -->
+<!-- Download: an arrow coming down to a line. -->
 <svg viewBox="12 0 76 100">
-  <line x1="50" y1="16" x2="50" y2="58"/>
-  <polygon data-kind="solid" points="43,58 50,68 57,58"/>
+  <line x1="50" y1="16" x2="50" y2="65"/>
+  <polyline points="32,48 50,66 68,48" data-round="0 0.25 0"/>
   <line x1="20" y1="84" x2="80" y2="84"/>
 </svg>

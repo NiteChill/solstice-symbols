@@ -1,5 +1,5 @@
-<!-- Undo: a head pointing left on a straight run, the line turning back round below. The head is a solid triangle. -->
+<!-- Undo: a head pointing left on a straight run, the line turning back round below. -->
 <svg viewBox="8 0 84 100">
-  <path d="M 37 32.15 L 62 32.15 C 74.2 32.15 84 41.95 84 54.15 C 84 66.35 74.2 76.15 62 76.15 L 40 76.15"/>
-  <polygon data-kind="solid" points="37,25.15 27,32.15 37,39.15"/>
+  <path d="M 27 34 L 62 34 C 74.2 34 84 43.8 84 56 C 84 68.2 74.2 78 62 78 L 40 78"/>
+  <polyline points="38,22 26,34 38,46" data-round="0 0.25 0"/>
 </svg>

@@ -1,5 +1,5 @@
-<!-- Redo: undo, mirrored. The head is a solid triangle. -->
+<!-- Redo: undo, mirrored. -->
 <svg viewBox="8 0 84 100">
-  <path d="M 63 32.15 L 38 32.15 C 25.8 32.15 16 41.95 16 54.15 C 16 66.35 25.8 76.15 38 76.15 L 60 76.15"/>
-  <polygon data-kind="solid" points="63,39.15 73,32.15 63,25.15"/>
+  <path d="M 73 34 L 38 34 C 25.8 34 16 43.8 16 56 C 16 68.2 25.8 78 38 78 L 60 78"/>
+  <polyline points="62,22 74,34 62,46" data-round="0 0.25 0"/>
 </svg>
