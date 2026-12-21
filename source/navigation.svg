@@ -1,17 +1,6 @@
-<!-- Navigation (directions): a soft diamond sign with a turn-right arrow in it.
-     Fill: the sign solid (secondary), the arrow knocked out of it (drawn in full in hierarchical
-     and palette rendering). -->
+<!-- Navigation: an upright arrowhead pointing north, a notch in its base (location's arrow, stood
+     up and made symmetrical). -->
 <svg viewBox="0 0 100 100">
-  <g data-variant="outline">
-    <polygon points="50,7 93,50 50,93 7,50" data-round="1.1"/>
-    <path d="M 42 62 L 42 54 C 42 48.5 46.5 44 52 44 L 61 44"/>
-    <polyline points="53,35 62,44 53,53" data-round="0 0.25 0"/>
-  </g>
-  <g data-variant="fill">
-    <polygon data-kind="solid" data-layer="secondary" points="50,7 93,50 50,93 7,50" data-round="1.1"/>
-    <g data-knock="">
-      <path d="M 42 62 L 42 54 C 42 48.5 46.5 44 52 44 L 61 44"/>
-      <polyline points="53,35 62,44 53,53" data-round="0 0.25 0"/>
-    </g>
-  </g>
+  <polygon data-variant="outline" points="50,12 80,84 50,69 20,84" data-round="0.22"/>
+  <polygon data-variant="fill" data-kind="solid" points="50,12 80,84 50,69 20,84" data-round="0.22"/>
 </svg>
