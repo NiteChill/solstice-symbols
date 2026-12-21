@@ -2,7 +2,7 @@
      tangent with the head centred on it (as on reload), the gaps between them open. -->
 <svg viewBox="0 0 100 100">
   <path d="M 22.811 37.321 A 30 30 0 0 1 61.238 22.184 L 69.583 25.556"/>
-  <polyline points="56.38,31.55 70.05,25.74 64.24,12.07" data-round="0 0.25 0"/>
+  <polyline points="54.33,32.42 70.05,25.74 63.37,10.02" data-round="0 0.25 0"/>
   <path d="M 77.189 62.679 A 30 30 0 0 1 38.762 77.816 L 30.417 74.444"/>
-  <polyline points="43.62,68.45 29.95,74.26 35.76,87.93" data-round="0 0.25 0"/>
+  <polyline points="45.67,67.58 29.95,74.26 36.63,89.98" data-round="0 0.25 0"/>
 </svg>

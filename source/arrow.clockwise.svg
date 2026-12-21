@@ -3,5 +3,5 @@
      head is aligned with the stroke instead of with a curve still turning. -->
 <svg viewBox="8 0 84 100">
   <path d="M 77.713 39 A 32 32 0 1 1 50 23 L 54 23"/>
-  <polyline points="47.5,12 58.5,23 47.5,34" data-round="0 0.25 0"/>
+  <polyline points="45.85,10.35 58.5,23 45.85,35.65" data-round="0 0.25 0"/>
 </svg>
