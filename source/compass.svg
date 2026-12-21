@@ -3,7 +3,7 @@
 <svg viewBox="0 0 100 100">
   <circle cx="50" cy="50" r="41"/>
   <g data-kind="solid" data-grow="0" data-rule="evenodd">
-    <polygon points="69.09,30.91 61.31,61.31 30.91,69.09 38.69,38.69" data-round="0.15 0.4 0.15 0.4"/>
+    <polygon points="69.09,30.91 61.31,61.31 30.91,69.09 38.69,38.69" data-round="0.15 0.6 0.15 0.6"/>
     <circle cx="50" cy="50" r="5"/>
   </g>
 </svg>
