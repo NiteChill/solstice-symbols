@@ -1,0 +1,16 @@
+<!-- Book: an open book, two pages meeting at the spine, their edges softly curved.
+     Fill: the pages solid (secondary), the spine a narrow line knocked out between them (drawn in
+     full in hierarchical and palette rendering). -->
+<svg viewBox="0 0 100 100">
+  <g data-variant="outline">
+    <path d="M 50 28 C 42 22 28 20 12 22 L 12 74 C 28 72 42 74 50 80 Z"/>
+    <path d="M 50 28 C 58 22 72 20 88 22 L 88 74 C 72 72 58 74 50 80 Z"/>
+  </g>
+  <g data-variant="fill">
+    <g data-kind="solid" data-layer="secondary">
+      <path d="M 50 28 C 42 22 28 20 12 22 L 12 74 C 28 72 42 74 50 80 Z"/>
+      <path d="M 50 28 C 58 22 72 20 88 22 L 88 74 C 72 72 58 74 50 80 Z"/>
+    </g>
+    <line data-knock="" data-width="0.5" x1="50" y1="22" x2="50" y2="82.5"/>
+  </g>
+</svg>

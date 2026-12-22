@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/preview/hero-dark.png">
-  <img alt="All 137 symbols in a grid" src=".github/preview/hero-light.png">
+  <img alt="All 138 symbols in a grid" src=".github/preview/hero-light.png">
 </picture>
 
-An icon set drawn from scratch for the Solstice desktop shell: 137 symbols, one weight, made to sit
+An icon set drawn from scratch for the Solstice desktop shell: 138 symbols, one weight, made to sit
 beside text. Each symbol comes with a live renderer for QML (Qt Quick / Quickshell) and for the
 web. The renderers draw it at the text's size, centred on its cap height, with filled and slashed
 versions, levels and meters driven by a value (Wi-Fi bars, a battery's charge), colour layers, and
@@ -110,7 +110,7 @@ airplane, alarm, archivebox, arrow.clockwise, arrow.counterclockwise, arrow.down
 arrow.down.right.and.arrow.up.left, arrow.left, arrow.right, arrow.triangle.2.circlepath,
 arrow.up, arrow.up.arrow.down, arrow.up.left.and.arrow.down.right, arrow.up.right,
 arrow.uturn.backward, arrow.uturn.forward, battery, battery.saver, bell, bell.badge,
-bluetooth, bolt, bookmark, bubble, calendar, camera, cellular, chart.bar, checkmark,
+bluetooth, bolt, book, bookmark, bubble, calendar, camera, cellular, chart.bar, checkmark,
 checkmark.circle, chevron.down, chevron.left, chevron.right, chevron.up, clipboard, clock,
 clock.arrow.circlepath, cloud, cloud.moon, cloud.rain, cloud.sun, code, compass, cpu, display,
 doc, doc.plaintext, download, eject, ellipsis, envelope, ethernet, exclamationmark.triangle,

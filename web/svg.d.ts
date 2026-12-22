@@ -24,6 +24,7 @@ export type SymbolName =
     | "bell.badge"
     | "bluetooth"
     | "bolt"
+    | "book"
     | "bookmark"
     | "bubble"
     | "calendar"
