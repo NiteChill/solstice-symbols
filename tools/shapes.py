@@ -289,9 +289,9 @@ PHONE_GAP = 2.2
 PAD_SCALE = 1.2
 PHONE_SIZE = 77        # across (ink units): level with the set's other symbols (measured)
 SOFT_OUT = 1.6         # corner rounding, in Material's 48 grid
-SOFT_IN = 1.2
+SOFT_IN = 2.4
 SOFT_HOLE = 0.9
-SOFT_TIP = 1.1
+SOFT_TIP = 2.8
 
 RECIPES = {
     "cloud.sun": cloud_sun,
