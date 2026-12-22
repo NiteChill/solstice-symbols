@@ -272,7 +272,11 @@ def phone():
     holes = unary_union([holes, big.buffer(-LINE, join_style=2)])
     # the corners softened (48 grid units): the outer shape's outside and inside corners, and the
     # hollow's corners; no edge moves
-    shape = shape.buffer(-SOFT_OUT, quad_segs=Q).buffer(SOFT_OUT, quad_segs=Q)
+    # (the pads' far corners, facing each other across the diagonal, rounder: SOFT_FAR)
+    far = Polygon([(0, -10), (60, -10), (60, 50)])
+    shape = unary_union([
+        shape.buffer(-SOFT_FAR, quad_segs=Q).buffer(SOFT_FAR, quad_segs=Q).intersection(far),
+        shape.buffer(-SOFT_OUT, quad_segs=Q).buffer(SOFT_OUT, quad_segs=Q).difference(far)])
     shape = shape.buffer(SOFT_IN, quad_segs=Q).buffer(-SOFT_IN, quad_segs=Q)
     hollow = unary_union([holes, gap]).intersection(shape.buffer(-LINE + 0.01, join_style=2))
     hollow = hollow.buffer(-SOFT_HOLE, quad_segs=Q).buffer(SOFT_HOLE, quad_segs=Q)
@@ -289,6 +293,7 @@ PHONE_GAP = 2.2
 PAD_SCALE = 1.2
 PHONE_SIZE = 77        # across (ink units): level with the set's other symbols (measured)
 SOFT_OUT = 1.6         # corner rounding, in Material's 48 grid
+SOFT_FAR = 3.5
 SOFT_IN = 2.4
 SOFT_HOLE = 0.9
 SOFT_TIP = 2.8
