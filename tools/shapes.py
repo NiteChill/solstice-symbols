@@ -279,7 +279,7 @@ def phone():
 
 
 PHONE_GAP = 2.2
-PAD_SCALE = 1.4
+PAD_SCALE = 1.2
 
 RECIPES = {
     "cloud.sun": cloud_sun,
