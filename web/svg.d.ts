@@ -117,6 +117,7 @@ export type SymbolName =
     | "share"
     | "shield"
     | "shield.keyhole"
+    | "shield.person"
     | "shuffle"
     | "sidebar.left"
     | "sliders"

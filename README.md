@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/preview/hero-dark.png">
-  <img alt="All 141 symbols in a grid" src=".github/preview/hero-light.png">
+  <img alt="All 142 symbols in a grid" src=".github/preview/hero-light.png">
 </picture>
 
-An icon set drawn from scratch for the Solstice desktop shell: 141 symbols, one weight, made to sit
+An icon set drawn from scratch for the Solstice desktop shell: 142 symbols, one weight, made to sit
 beside text. Each symbol comes with a live renderer for QML (Qt Quick / Quickshell) and for the
 web. The renderers draw it at the text's size, centred on its cap height, with filled and slashed
 versions, levels and meters driven by a value (Wi-Fi bars, a battery's charge), colour layers, and
@@ -121,7 +121,7 @@ logo.instagram, logout, magnifyingglass.minus, magnifyingglass.plus, mappin, mas
 moon, moon.stars, music.note, navigation, network, next, paperclip, pause, pencil, person,
 person.2, phone, photo, pin, pip, play, plus, plus.square, power, previous, printer,
 questionmark.circle, record.circle, record.screen, repeat, search, share, shield,
-shield.keyhole, shuffle, sidebar.left, sliders, snowflake, sparkles, speaker,
+shield.keyhole, shield.person, shuffle, sidebar.left, sliders, snowflake, sparkles, speaker,
 square.and.pencil, square.grid.2x2, square.grid.3x3, square.on.square, star, sun, tag,
 terminal, text.magnifyingglass, thermometer, timer, trash, tray, video, viewfinder, wifi,
 wind, window, xmark, xmark.circle.
