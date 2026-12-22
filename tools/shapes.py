@@ -184,6 +184,32 @@ def music_note():
     return ["M " + " L ".join("%s %s" % (F(x), F(y)) for x, y in list(g.exterior.coords)[:-1]) + " Z"]
 
 
+def phone():
+    # a handset, built level and then turned to the diagonal: the grip an arch (a ring sector
+    # above the pads), the earpiece and the mouthpiece pads hanging under its two ends; outside
+    # corners rounded 5, inside ones 6 (on the stroke's centre line). One path: the outline's
+    # centre line and the fill's shape (a fill grows by half a stroke, meeting the outline's edge).
+    from shapely import affinity
+    def sector(c, r0, r1, a0, a1, n=96):
+        f = lambda r, k: (c[0] + r * math.cos(math.radians(a0 + (a1 - a0) * k / n)), c[1] + r * math.sin(math.radians(a0 + (a1 - a0) * k / n)))
+        return Polygon([f(r1, k) for k in range(n + 1)] + [f(r0, n - k) for k in range(n + 1)])
+    arch = sector((0, 24), 30, 46, 205, 335)
+    def pad(a, sgn, r0, r1, length):
+        # the arch's end edge (radial, at angle a), carried on straight along the tangent
+        u = (math.cos(math.radians(a)), math.sin(math.radians(a)))
+        t = (sgn * math.sin(math.radians(a)), -sgn * math.cos(math.radians(a)))
+        P = lambda r, l: (u[0] * r + t[0] * l, 24 + u[1] * r + t[1] * l)
+        return Polygon([P(r0, -2), P(r1, -2), P(r1, length), P(r0, length)])
+    pads = [pad(205, 1, 25, 46, 17), pad(335, -1, 25, 46, 17)]
+    g = unary_union([arch] + pads)
+    g = g.buffer(6, quad_segs=Q).buffer(-6, quad_segs=Q)      # inside corners
+    g = g.buffer(-5, quad_segs=Q).buffer(5, quad_segs=Q)      # outside corners
+    g = affinity.rotate(g, 225, origin=(0, 0))                # the grip to the lower left
+    b = g.bounds
+    g = affinity.translate(g, 50 - (b[0] + b[2]) / 2, 50 - (b[1] + b[3]) / 2)
+    d = path(g)
+    return [d, d]
+
 RECIPES = {
     "cloud.sun": cloud_sun,
     "cloud.moon": cloud_moon,
@@ -193,6 +219,7 @@ RECIPES = {
     "bell.badge": bell_badge,
     "square.and.pencil": square_and_pencil,
     "music.note": music_note,
+    "phone": phone,
 }
 
 

@@ -97,6 +97,7 @@ export type SymbolName =
     | "pencil"
     | "person"
     | "person.2"
+    | "phone"
     | "photo"
     | "pin"
     | "pip"
