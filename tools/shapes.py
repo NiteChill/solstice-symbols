@@ -184,13 +184,14 @@ def music_note():
     return ["M " + " L ".join("%s %s" % (F(x), F(y)) for x, y in list(g.exterior.coords)[:-1]) + " Z"]
 
 
-# Material Symbols "call" (Rounded, filled), (c) Google, Apache License 2.0 (LICENSE-APACHE):
-# https://github.com/google/material-design-icons, symbols/web/call. Changed: scaled to this set's
-# grid, and for the outline thickened inwards so the grip has a hollow.
-MATERIAL_CALL = ("M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 "
-                 "9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 "
-                 "23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12Z")
-
+# Material Symbols "call" (outlined, 48 grid: its silhouette, the first subpath), (c) Google, Apache
+# License 2.0 (LICENSE-APACHE): https://github.com/google/material-design-icons, symbols/web/call.
+# Changed: scaled to this set's grid; the pads grown and lengthened; the handle widened inwards, so the pads' hollows run
+# on into each other along it and the handle gets its inner edge.
+MATERIAL_CALL = ("M39.75,42q-5.8,0-11.83-2.8T16.75,31.25T8.8,20.08T6,8.25Q6,7.29 6.64,6.64T8.25,6h7q0.7,0 "
+                 "1.2,0.5t0.7,1.25l1.35,6.28q0.1,0.72-0.02,1.29t-0.54,0.99l-4.99,5.04q1.3,2.2 2.75,4.1t3.2,3.6q1.85,1.9 "
+                 "3.9,3.47t4.3,2.77l4.75-4.9q0.5-0.55 1.16-0.75t1.29-0.1l5.95,1.3q0.75,0.2 1.25,0.8T42,33v6.75q0,0.96-0.64,"
+                 "1.61T39.75,42Z")
 
 def svg_points(d, n=24):
     # a path of M/L/H/V/Q/T/Z commands (absolute or relative) as a list of points
@@ -231,23 +232,43 @@ def svg_points(d, n=24):
 
 
 def phone():
-    # the handset of Material Symbols' "call" (see MATERIAL_CALL), fitted to 84 across. The fill
-    # is its silhouette; the outline thickens it inwards (the outer edge kept), so the grip is
-    # drawn with a hollow rather than as a single line. Paths are the ink less half a stroke.
+    # the handset of Material Symbols' "call" (see MATERIAL_CALL), fitted to 84 across. The outline widens the handle inwards (its inner curve moved in by
+    # GROW) and the pads grown inwards by PADS, so the outline is one hollow: the pads' hollows run on into each
+    # other along the handle, giving it its inner edge. The fill is that same shape, solid. Paths
+    # are the ink less half a stroke (the renderer adds it back).
     from shapely import affinity
-    g = Polygon(svg_points(MATERIAL_CALL)).buffer(0)
-    b = g.bounds; k = 84 / max(b[2] - b[0], b[3] - b[1])
-    g = affinity.scale(g, k, k, origin=(0, 0)); b = g.bounds
-    g = affinity.translate(g, 50 - (b[0] + b[2]) / 2, 50 - (b[1] + b[3]) / 2)
-    def ink(shape):
-        return path(shape.buffer(-4.25, quad_segs=Q))
+    k = 84 / 36
+    pts = [(x * k, y * k) for x, y in svg_points(MATERIAL_CALL)]
+    # the handle's inner curve: from the earpiece's inner face to the mouthpiece's
+    a = len(svg_points(MATERIAL_CALL[:MATERIAL_CALL.index("l-4.99,5.04") + len("l-4.99,5.04")])) - 1
+    b = len(svg_points(MATERIAL_CALL[:MATERIAL_CALL.index("t4.3,2.77") + len("t4.3,2.77")])) - 1
+    g = Polygon(pts).buffer(0)
+    curve = LineString(pts[a:b + 1])
+    bands = [curve.buffer(sd * GROW, single_sided=True, quad_segs=Q) for sd in (1, -1)]
+    band = min(bands, key=lambda x: x.intersection(g).area)            # the side away from the ink
+    pads = g.buffer(-3.9, quad_segs=Q).buffer(3.9, quad_segs=Q)        # the pads alone (the grip is thinner)
+    # each pad swept along the handle (round the arc's centre, the notch's corner) towards the
+    # other, SWEEP degrees, then grown inwards by PADS; the outer edge kept (the hull)
     hull = g.convex_hull
-    thick = g.buffer(GROW, quad_segs=Q).intersection(hull)
-    thick = thick.buffer(-3, quad_segs=Q).buffer(3, quad_segs=Q).buffer(5, quad_segs=Q).buffer(-5, quad_segs=Q)
-    return [ink(thick), ink(g)]
+    C = (42 * k, 6 * k)
+    mid = (C[0] - 36 * k * math.sqrt(0.5), C[1] + 36 * k * math.sqrt(0.5))
+    long_ = []
+    for pad in getattr(pads, "geoms", [pads]):
+        sweeps = [unary_union([affinity.rotate(pad, sd * SWEEP * m / 48, origin=C) for m in range(49)]) for sd in (1, -1)]
+        long_.append(min(sweeps, key=lambda x: x.centroid.distance(Point(mid))))
+    pads = unary_union(long_).intersection(hull).buffer(PADS, quad_segs=Q).intersection(hull)
+    wide = unary_union([g, band, pads]).buffer(JOIN, quad_segs=Q).buffer(-JOIN, quad_segs=Q)
+    wide = wide.buffer(-2, quad_segs=Q).buffer(2, quad_segs=Q)
+    o = affinity.translate                                              # centred on its box
+    bx = g.bounds; dx, dy = 50 - (bx[0] + bx[2]) / 2, 50 - (bx[1] + bx[3]) / 2
+    ink = lambda shape: path(o(shape, dx, dy).buffer(-4.25, quad_segs=Q))
+    return [ink(wide), ink(wide)]                                       # the fill: the outline's shape
 
 
 GROW = 12
+PADS = 8
+SWEEP = 10
+JOIN = 5
 
 RECIPES = {
     "cloud.sun": cloud_sun,

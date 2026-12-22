@@ -140,4 +140,4 @@ the MIT licence doesn't cover them, and using them is subject to their owners' b
 
 `phone` is derived from the "call" icon of Google's [Material Symbols](https://github.com/google/material-design-icons),
 licensed under the Apache License 2.0 (see [LICENSE-APACHE](LICENSE-APACHE)); it was rescaled to this set's
-grid, and its outline thickened so the handle has a hollow.
+grid, its pads made larger and longer, and its handle widened so the outline runs as one hollow.
