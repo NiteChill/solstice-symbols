@@ -184,42 +184,70 @@ def music_note():
     return ["M " + " L ".join("%s %s" % (F(x), F(y)) for x, y in list(g.exterior.coords)[:-1]) + " Z"]
 
 
+# Material Symbols "call" (Rounded, filled), (c) Google, Apache License 2.0 (LICENSE-APACHE):
+# https://github.com/google/material-design-icons, symbols/web/call. Changed: scaled to this set's
+# grid, and for the outline thickened inwards so the grip has a hollow.
+MATERIAL_CALL = ("M798-120q-125 0-247-54.5T329-329Q229-429 174.5-551T120-798q0-18 12-30t30-12h162q14 0 25 "
+                 "9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5T387-386q31 31 65 57.5t72 48.5l94-94q9-9 "
+                 "23.5-13.5T670-390l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12Z")
+
+
+def svg_points(d, n=24):
+    # a path of M/L/H/V/Q/T/Z commands (absolute or relative) as a list of points
+    toks = re.findall(r"[MmLlHhVvQqTtZz]|-?(?:\d+\.?\d*|\.\d+)", d)
+    pts, cur, start, last_c, cmd, k = [], (0.0, 0.0), (0.0, 0.0), None, None, 0
+    num = lambda: float(toks[k])
+    while k < len(toks):
+        if toks[k].isalpha():
+            cmd = toks[k]; k += 1
+            if cmd in "Zz":
+                cur = start; last_c = None
+                continue
+        rel = cmd.islower(); C = cmd.upper()
+        ox, oy = cur if rel else (0.0, 0.0)
+        if C in "ML":
+            x, y = float(toks[k]) + ox, float(toks[k + 1]) + oy; k += 2
+            if C == "M":
+                start = (x, y); cmd = "l" if rel else "L"
+            pts.append((x, y)); cur = (x, y); last_c = None
+        elif C == "H":
+            x = float(toks[k]) + (cur[0] if rel else 0); k += 1
+            cur = (x, cur[1]); pts.append(cur); last_c = None
+        elif C == "V":
+            y = float(toks[k]) + (cur[1] if rel else 0); k += 1
+            cur = (cur[0], y); pts.append(cur); last_c = None
+        elif C in "QT":
+            if C == "Q":
+                c = (float(toks[k]) + ox, float(toks[k + 1]) + oy); k += 2
+            else:
+                c = (2 * cur[0] - last_c[0], 2 * cur[1] - last_c[1]) if last_c else cur
+            e = (float(toks[k]) + ox, float(toks[k + 1]) + oy); k += 2
+            for m in range(1, n + 1):
+                t = m / n
+                pts.append(((1 - t) ** 2 * cur[0] + 2 * (1 - t) * t * c[0] + t * t * e[0],
+                            (1 - t) ** 2 * cur[1] + 2 * (1 - t) * t * c[1] + t * t * e[1]))
+            cur, last_c = e, c
+    return pts
+
+
 def phone():
-    # a handset, drawn level (the arch on top) and turned to the diagonal. Its outer edge is an
-    # arch running straight on into the earpiece and the mouthpiece, leaning in a little; its
-    # inner edge is that edge moved in: an even, thin band along the grip, stepping (filleted)
-    # to thicker pads along the ends, which are cut square. Sizes are of the drawn ink (86.5
-    # across); the path is that shape less half a stroke (the renderer adds it back). The
-    # outline's band is bolder, to keep a hollow inside it.
+    # the handset of Material Symbols' "call" (see MATERIAL_CALL), fitted to 84 across. The fill
+    # is its silhouette; the outline thickens it inwards (the outer edge kept), so the grip is
+    # drawn with a hollow rather than as a single line. Paths are the ink less half a stroke.
     from shapely import affinity
-    def bez(p0, p1, p2, p3, n=200):
-        return [tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d
-                      for a, b, c, d in zip(p0, p1, p2, p3)) for t in [i / n for i in range(n + 1)]]
-    def make(G, P, Wo=43, H=24, cp=0.55, Lp=30, tilt=-8, step=4, tip=5, join=7):
-        dv = (math.sin(-math.radians(tilt)), math.cos(math.radians(tilt)))   # the pads' direction
-        E = (Wo, H)
-        arch = bez((0, 0), (Wo * cp, 0), (E[0] - dv[0] * H * cp, E[1] - dv[1] * H * cp), E)
-        O = arch + [(E[0] + dv[0] * Lp * k / 40, E[1] + dv[1] * Lp * k / 40) for k in range(1, 41)]
-        S = [0]
-        for a, b in zip(O, O[1:]):
-            S.append(S[-1] + math.dist(a, b))
-        sp = S[len(arch) - 1]
-        I = []
-        for k, p in enumerate(O):
-            a = O[max(k - 1, 0)]; b = O[min(k + 1, len(O) - 1)]
-            tx, ty = b[0] - a[0], b[1] - a[1]; m = math.hypot(tx, ty)
-            w = P if S[k] >= sp - step else G
-            I.append((p[0] - ty / m * w, p[1] + tx / m * w))
-        right = Polygon(O + I[::-1]).buffer(0)
-        g = right.union(affinity.scale(right, -1, 1, origin=(0, 0))).buffer(0.01).buffer(-0.01)
-        g = g.buffer(-tip, quad_segs=Q).buffer(tip, quad_segs=Q)        # the tips' corners
-        g = g.buffer(join, quad_segs=Q).buffer(-join, quad_segs=Q)      # the pads into the grip
-        g = affinity.rotate(g, 225, origin=(0, 0))                      # the grip to the lower left
-        b = g.bounds; k = 86.5 / max(b[2] - b[0], b[3] - b[1])
-        g = affinity.scale(g, k, k, origin=(0, 0)); b = g.bounds
-        g = affinity.translate(g, 50 - (b[0] + b[2]) / 2, 50 - (b[1] + b[3]) / 2)
-        return path(g.buffer(-4.25, quad_segs=Q))
-    return [make(22, 32), make(13, 25)]
+    g = Polygon(svg_points(MATERIAL_CALL)).buffer(0)
+    b = g.bounds; k = 84 / max(b[2] - b[0], b[3] - b[1])
+    g = affinity.scale(g, k, k, origin=(0, 0)); b = g.bounds
+    g = affinity.translate(g, 50 - (b[0] + b[2]) / 2, 50 - (b[1] + b[3]) / 2)
+    def ink(shape):
+        return path(shape.buffer(-4.25, quad_segs=Q))
+    hull = g.convex_hull
+    thick = g.buffer(GROW, quad_segs=Q).intersection(hull)
+    thick = thick.buffer(-3, quad_segs=Q).buffer(3, quad_segs=Q).buffer(5, quad_segs=Q).buffer(-5, quad_segs=Q)
+    return [ink(thick), ink(g)]
+
+
+GROW = 12
 
 RECIPES = {
     "cloud.sun": cloud_sun,

@@ -127,7 +127,7 @@ terminal, text.magnifyingglass, thermometer, timer, trash, tray, video, viewfind
 wind, window, xmark, xmark.circle.
 
 The names follow a familiar `thing.modifier` convention, but every drawing here is original, except
-the `logo.*` symbols (see below).
+`phone` and the `logo.*` symbols (see below).
 
 ## Licence
 
@@ -137,3 +137,7 @@ copyright notice in [LICENSE](LICENSE) comes with them.
 The `logo.*` symbols (`logo.facebook`, `logo.instagram`) are monochrome glyphs of other companies'
 logos. Those logos are trademarks of their owners (Facebook and Instagram: Meta Platforms, Inc.);
 the MIT licence doesn't cover them, and using them is subject to their owners' brand guidelines.
+
+`phone` is derived from the "call" icon of Google's [Material Symbols](https://github.com/google/material-design-icons),
+licensed under the Apache License 2.0 (see [LICENSE-APACHE](LICENSE-APACHE)); it was rescaled to this set's
+grid, and its outline thickened so the handle has a hollow.
