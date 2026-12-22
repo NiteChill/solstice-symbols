@@ -79,6 +79,8 @@ export type SymbolName =
     | "location"
     | "lock"
     | "lock.open"
+    | "logo.facebook"
+    | "logo.instagram"
     | "logout"
     | "magnifyingglass.minus"
     | "magnifyingglass.plus"

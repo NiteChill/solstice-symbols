@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/preview/hero-dark.png">
-  <img alt="All 139 symbols in a grid" src=".github/preview/hero-light.png">
+  <img alt="All 141 symbols in a grid" src=".github/preview/hero-light.png">
 </picture>
 
-An icon set drawn from scratch for the Solstice desktop shell: 139 symbols, one weight, made to sit
+An icon set drawn from scratch for the Solstice desktop shell: 141 symbols, one weight, made to sit
 beside text. Each symbol comes with a live renderer for QML (Qt Quick / Quickshell) and for the
 web. The renderers draw it at the text's size, centred on its cap height, with filled and slashed
 versions, levels and meters driven by a value (Wi-Fi bars, a battery's charge), colour layers, and
@@ -116,18 +116,24 @@ clock.arrow.circlepath, cloud, cloud.moon, cloud.rain, cloud.sun, code, compass,
 doc, doc.plaintext, download, eject, ellipsis, envelope, ethernet, exclamationmark.triangle,
 extension, eye, eyedropper, flag, folder, gauge, gear, globe, headphones, heart, house,
 info.circle, internaldrive, key, keyboard, lightbulb, line.3.horizontal,
-line.3.horizontal.decrease, link, list.bullet, location, lock, lock.open, logout,
-magnifyingglass.minus, magnifyingglass.plus, mappin, mask, mic, minus, moon, moon.stars,
-music.note, navigation, network, next, paperclip, pause, pencil, person, person.2, phone,
-photo, pin, pip, play, plus, plus.square, power, previous, printer, questionmark.circle,
-record.circle, record.screen, repeat, search, share, shield, shield.keyhole, shuffle,
-sidebar.left, sliders, snowflake, sparkles, speaker, square.and.pencil, square.grid.2x2,
-square.grid.3x3, square.on.square, star, sun, tag, terminal, text.magnifyingglass,
-thermometer, timer, trash, tray, video, viewfinder, wifi, wind, window, xmark, xmark.circle.
+line.3.horizontal.decrease, link, list.bullet, location, lock, lock.open, logo.facebook,
+logo.instagram, logout, magnifyingglass.minus, magnifyingglass.plus, mappin, mask, mic, minus,
+moon, moon.stars, music.note, navigation, network, next, paperclip, pause, pencil, person,
+person.2, phone, photo, pin, pip, play, plus, plus.square, power, previous, printer,
+questionmark.circle, record.circle, record.screen, repeat, search, share, shield,
+shield.keyhole, shuffle, sidebar.left, sliders, snowflake, sparkles, speaker,
+square.and.pencil, square.grid.2x2, square.grid.3x3, square.on.square, star, sun, tag,
+terminal, text.magnifyingglass, thermometer, timer, trash, tray, video, viewfinder, wifi,
+wind, window, xmark, xmark.circle.
 
-The names follow a familiar `thing.modifier` convention, but every drawing here is original.
+The names follow a familiar `thing.modifier` convention, but every drawing here is original, except
+the `logo.*` symbols (see below).
 
 ## Licence
 
 MIT: use the symbols and the renderers for anything, including commercial work, as long as the
 copyright notice in [LICENSE](LICENSE) comes with them.
+
+The `logo.*` symbols (`logo.facebook`, `logo.instagram`) are monochrome glyphs of other companies'
+logos. Those logos are trademarks of their owners (Facebook and Instagram: Meta Platforms, Inc.);
+the MIT licence doesn't cover them, and using them is subject to their owners' brand guidelines.

@@ -1,0 +1,19 @@
+<!-- Facebook's logo (a trademark of Meta Platforms, not covered by this set's licence), drawn as
+     a monochrome glyph: a circle with the f in it, its stem running down into the rim.
+     Fill: the disc solid (secondary), the f knocked out through its bottom edge (drawn in full in
+     hierarchical and palette rendering). -->
+<svg viewBox="0 0 100 100">
+  <g data-variant="outline">
+    <circle cx="50" cy="50" r="41"/>
+    <path d="M 56 90.5 L 56 41 C 56 34.4 59.4 31 66 31"/>
+    <line x1="44" y1="55" x2="66" y2="55"/>
+  </g>
+  <g data-variant="fill">
+    <circle data-kind="solid" data-layer="secondary" cx="50" cy="50" r="41"/>
+    <g data-knock="">
+      <path d="M 56 84 L 56 41 C 56 34.4 59.4 31 66 31"/>
+      <line x1="44" y1="55" x2="66" y2="55"/>
+      <rect data-kind="solid" data-grow="0" x="51.75" y="80" width="8.5" height="15.4"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<!-- Instagram's logo (a trademark of Meta Platforms, not covered by this set's licence), drawn as
+     a monochrome glyph: a rounded camera square, its lens and a small dot.
+     Fill: the square solid (secondary), the lens ring and the dot knocked out (drawn in full in
+     hierarchical and palette rendering). -->
+<svg viewBox="0 0 100 100">
+  <g data-variant="outline">
+    <rect x="10.25" y="10.25" width="79.5" height="79.5" rx="24"/>
+    <circle cx="50" cy="50" r="17"/>
+    <circle data-kind="solid" data-grow="0" cx="69.5" cy="30.5" r="5"/>
+  </g>
+  <g data-variant="fill">
+    <rect data-kind="solid" data-layer="secondary" x="10.25" y="10.25" width="79.5" height="79.5" rx="24"/>
+    <g data-knock="">
+      <circle cx="50" cy="50" r="17"/>
+      <circle data-kind="solid" data-grow="0" cx="69.5" cy="30.5" r="5"/>
+    </g>
+  </g>
+</svg>
