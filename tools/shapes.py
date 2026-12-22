@@ -186,8 +186,8 @@ def music_note():
 
 # Material Symbols "call" (outlined, 48 grid), (c) Google, Apache License 2.0 (LICENSE-APACHE):
 # https://github.com/google/material-design-icons, symbols/web/call. Its silhouette and the two
-# pads' hollows. Changed: scaled to this set's grid; the pads made bigger; a second line added along the handle, parallel
-# to its outer edge, so the pads' hollows run on into each other and the handle has two edges.
+# pads' hollows. Changed: scaled to this set's grid and drawn with its stroke; the pads made bigger;
+# the handle deepened so the outline's hollow runs from pad to pad; the corners rounder.
 MATERIAL_CALL = ("M39.75,42q-5.8,0-11.83-2.8T16.75,31.25T8.8,20.08T6,8.25Q6,7.29 6.64,6.64T8.25,6h7q0.7,0 "
                  "1.2,0.5t0.7,1.25l1.35,6.28q0.1,0.72-0.02,1.29t-0.54,0.99l-4.99,5.04q1.3,2.2 2.75,4.1t3.2,3.6q1.85,1.9 "
                  "3.9,3.47t4.3,2.77l4.75-4.9q0.5-0.55 1.16-0.75t1.29-0.1l5.95,1.3q0.75,0.2 1.25,0.8T42,33v6.75q0,0.96-0.64,"
@@ -234,15 +234,16 @@ def svg_points(d, n=24):
 
 
 def phone():
-    # Material Symbols' "call" (see MATERIAL_CALL), in its own 48 grid, then fitted to 84 across.
-    # The outline is Material's (its line 3 wide: the silhouette less the pads' hollows), with one
-    # change: a second line inside the handle, parallel to its outer edge, LINE + GAP + LINE deep,
-    # so the gap runs from one pad's hollow to the other's and the pads no longer sit on a single
-    # line; and the pads made bigger (PAD_SCALE). The fill is that same outer shape, solid. Both are drawn as they are (grow 0).
+    # Material Symbols' "call" (see MATERIAL_CALL), in its own 48 grid, then fitted to PHONE_SIZE,
+    # drawn with this set's stroke. The shape is Material's silhouette with its two pads made
+    # bigger (each block scaled PAD_SCALE from its outer corner, trimmed to the handle's outer
+    # edge) and its handle deepened inwards to hold two strokes and a gap, so the outline's
+    # hollow runs from one pad to the other; its corners rounded (ROUND_OUT, ROUND_IN). The
+    # outline strokes that shape's edge; the fill is it, solid. Paths are the ink less half a
+    # stroke (the renderer adds it back).
     from shapely import affinity
-    LINE, GAP = 3, PHONE_GAP
+    k = PHONE_SIZE / 36
     g = Polygon(svg_points(MATERIAL_CALL)).buffer(0)
-    holes = unary_union([Polygon(svg_points(h)).buffer(0) for h in MATERIAL_CALL_HOLES])
     # the handle's outer edge: the silhouette's boundary on its hull, between the two pads
     hull = g.convex_hull.exterior
     ring = list(g.exterior.coords)
@@ -257,29 +258,24 @@ def phone():
     def band(depth):
         sides = [edge.buffer(sd * depth, single_sided=True, quad_segs=Q) for sd in (1, -1)]
         return max(sides, key=lambda x: x.intersection(g).area)        # the side inside
-    gap = band(LINE + GAP).difference(band(LINE).buffer(0.001))
-    shape = unary_union([g, band(2 * LINE + GAP)])
-    # the pads made bigger: each block (the silhouette less its thin handle) scaled up from its
-    # outer corner, its hollow the block less a LINE all round (Material's own corners: mitred)
-    blocks = g.buffer(-1.8, quad_segs=Q).buffer(1.8, quad_segs=Q)
-    big = []
-    for b_ in getattr(blocks, "geoms", [blocks]):
-        corner = (6, 6) if b_.centroid.x < 24 else (42, 42)
-        big.append(affinity.scale(b_, PAD_SCALE, PAD_SCALE, origin=corner))
-    # trimmed to the outer edge (the hull, on the handle's side of the diagonal only)
+    handle = band((2 * 8.5 + PHONE_GAP) / k)
+    blocks = g.buffer(-1.8, quad_segs=Q).buffer(1.8, quad_segs=Q)        # the pads alone
+    big = [affinity.scale(b_, PAD_SCALE, PAD_SCALE, origin=(6, 6) if b_.centroid.x < 24 else (42, 42))
+           for b_ in getattr(blocks, "geoms", [blocks])]
     big = unary_union(big).intersection(g.convex_hull.union(Polygon([(0, 0), (60, 0), (60, 60)])))
-    shape = unary_union([shape, big])
-    holes = unary_union([holes, big.buffer(-LINE, join_style=2)])
-    ink = shape.difference(unary_union([holes, gap]))
-    k = 84 / 36
-    def fit(x):
-        x = affinity.scale(x, k, k, origin=(0, 0))
-        return affinity.translate(x, 50 - 24 * k, 50 - 24 * k)
-    return [path(fit(ink)), path(fit(shape))]
+    shape = unary_union([g, handle, big])
+    shape = affinity.translate(affinity.scale(shape, k, k, origin=(0, 0)), 50 - 24 * k, 50 - 24 * k)
+    shape = shape.buffer(-ROUND_OUT, quad_segs=Q).buffer(ROUND_OUT, quad_segs=Q)
+    shape = shape.buffer(ROUND_IN, quad_segs=Q).buffer(-ROUND_IN, quad_segs=Q)
+    d = path(shape.buffer(-4.25, quad_segs=Q))
+    return [d, d]
 
 
-PHONE_GAP = 2.2
+PHONE_GAP = 5          # the outline's gap along the handle (ink units)
 PAD_SCALE = 1.2
+PHONE_SIZE = 78        # across (ink units): optically level with the set's other symbols
+ROUND_OUT = 7          # outside corners (ink units, on the edge)
+ROUND_IN = 5           # inside corners
 
 RECIPES = {
     "cloud.sun": cloud_sun,
