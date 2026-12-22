@@ -185,37 +185,57 @@ def music_note():
 
 
 def phone():
-    # a handset, built level and then turned to the diagonal: a slender grip on an arch (a ring
-    # sector), its two ends flaring into long, flat-faced earpiece and mouthpiece pads that carry
-    # on straight from the arch and thicken inwards. Pad tips rounded 4, inside corners 9, the
-    # rest 3 (on the stroke's centre line), then scaled to fill the square. One path: the
-    # outline's centre line and the fill's shape (a fill grows by half a stroke, meeting the
-    # outline's edge).
+    # a handset, built level and then turned to the diagonal. Its outer edge is one smooth line: a
+    # straight run, a tight elbow (an arc), a straight run. Its thickness varies along it: a thin
+    # grip, widening in a long smooth curve into the earpiece and the mouthpiece, which are widest
+    # at their tips, cut square with rounded corners. Sizes are of the drawn ink (86.5 across);
+    # the path is that shape less half a stroke (the renderer adds it back). The outline is
+    # bolder than the fill, to keep a hollow inside its grip.
     from shapely import affinity
-    C = (0, 40)
-    R, W = 59, 16                                             # the grip's outer radius, its width
-    def sector(r0, r1, a0, a1, n=96):
-        f = lambda r, k: (C[0] + r * math.cos(math.radians(a0 + (a1 - a0) * k / n)), C[1] + r * math.sin(math.radians(a0 + (a1 - a0) * k / n)))
-        return Polygon([f(r1, k) for k in range(n + 1)] + [f(r0, n - k) for k in range(n + 1)])
-    def pad(a, sgn, length, depth):
-        # straight on from the arch's end (radial, at angle a): the outer side flush with the
-        # grip's, the inner side stepping out from the grip's width to a flat face at depth
-        u = (math.cos(math.radians(a)), math.sin(math.radians(a)))
-        t = (sgn * math.sin(math.radians(a)), -sgn * math.cos(math.radians(a)))
-        P = lambda r, l: (C[0] + u[0] * r + t[0] * l, C[1] + u[1] * r + t[1] * l)
-        return Polygon([P(R, -2), P(R, length), P(R - depth, length), P(R - depth, length * 0.5), P(R - W, -2)])
-    a0, a1 = 218, 322
-    g = unary_union([sector(R - W, R, a0, a1), pad(a0, 1, 25, 31), pad(a1, -1, 25, 31)])
-    g = g.buffer(9, quad_segs=Q).buffer(-9, quad_segs=Q)      # inside corners
-    g = g.buffer(-4, quad_segs=Q).buffer(4, quad_segs=Q)      # the pads' tips
-    g = affinity.rotate(g, 225, origin=(0, 0))                # the grip to the lower left
-    b = g.bounds
-    k = 78 / max(b[2] - b[0], b[3] - b[1])                   # the centre line spans 78 units
-    g = affinity.scale(g, k, k, origin=((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))
-    b = g.bounds
-    g = affinity.translate(g, 50 - (b[0] + b[2]) / 2, 50 - (b[1] + b[3]) / 2)
-    d = path(g)
-    return [d, d]
+    R, RUN = 52, 22                       # the elbow's outer radius, each straight run's length
+    a0, a1 = math.radians(214), math.radians(326)
+    A = R * (a1 - a0)
+    TOTAL = 2 * RUN + A
+    u = lambda a: (math.cos(a), math.sin(a))
+    d = lambda a: (-math.sin(a), math.cos(a))
+    def edge(s):
+        # the outer edge's point at distance s from the earpiece's tip, and the inward normal
+        if s < RUN:
+            o, t = u(a0), d(a0); l = s - RUN
+            return (R * o[0] + t[0] * l, R * o[1] + t[1] * l), (-o[0], -o[1])
+        if s < RUN + A:
+            a = a0 + (s - RUN) / R; o = u(a)
+            return (R * o[0], R * o[1]), (-o[0], -o[1])
+        o, t = u(a1), d(a1); l = s - RUN - A
+        return (R * o[0] + t[0] * l, R * o[1] + t[1] * l), (-o[0], -o[1])
+    PAD, RAMP = 16, 14                    # the pads' length, the length they thin over
+    def make(grip, tip, corner):
+        k = 1.0
+        for _ in range(4):                # the scale depends a little on the thickness
+            def thick(s):
+                e = min(s, TOTAL - s)
+                if e <= PAD:
+                    return (tip - 2 * e / PAD) / k
+                q = min(1, (e - PAD) / RAMP); q = q * q * (3 - 2 * q)
+                return ((tip - 2) + (grip - tip + 2) * q) / k
+            def body(s0, s1, n=400):
+                outer, inner = [], []
+                for m in range(n + 1):
+                    s_ = s0 + (s1 - s0) * m / n
+                    p, nv = edge(s_); t = thick(s_)
+                    outer.append(p); inner.append((p[0] + nv[0] * t, p[1] + nv[1] * t))
+                return Polygon(outer + inner[::-1]).buffer(0)
+            c = corner / k
+            g = body(0, TOTAL).buffer(-c, quad_segs=Q).buffer(c, quad_segs=Q)   # the tips' corners
+            g = unary_union([g, body(PAD, TOTAL - PAD)])                       # the grip kept whole
+            g = affinity.rotate(g, 225, origin=(0, 0))                         # grip to the lower left
+            b = g.bounds
+            k = k * 86.5 / max(b[2] - b[0], b[3] - b[1])
+        g = affinity.scale(g, 86.5 / max(b[2] - b[0], b[3] - b[1]), 86.5 / max(b[2] - b[0], b[3] - b[1]), origin=(0, 0))
+        b = g.bounds
+        g = affinity.translate(g, 50 - (b[0] + b[2]) / 2, 50 - (b[1] + b[3]) / 2)
+        return path(g.buffer(-4.25, quad_segs=Q))
+    return [make(25, 39, 10), make(18, 34, 9)]
 
 RECIPES = {
     "cloud.sun": cloud_sun,
