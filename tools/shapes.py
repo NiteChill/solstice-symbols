@@ -186,7 +186,7 @@ def music_note():
 
 # Material Symbols "call" (outlined, 48 grid), (c) Google, Apache License 2.0 (LICENSE-APACHE):
 # https://github.com/google/material-design-icons, symbols/web/call. Its silhouette and the two
-# pads' hollows. Changed: scaled to this set's grid; a second line added along the handle, parallel
+# pads' hollows. Changed: scaled to this set's grid; the pads made bigger; a second line added along the handle, parallel
 # to its outer edge, so the pads' hollows run on into each other and the handle has two edges.
 MATERIAL_CALL = ("M39.75,42q-5.8,0-11.83-2.8T16.75,31.25T8.8,20.08T6,8.25Q6,7.29 6.64,6.64T8.25,6h7q0.7,0 "
                  "1.2,0.5t0.7,1.25l1.35,6.28q0.1,0.72-0.02,1.29t-0.54,0.99l-4.99,5.04q1.3,2.2 2.75,4.1t3.2,3.6q1.85,1.9 "
@@ -238,7 +238,7 @@ def phone():
     # The outline is Material's (its line 3 wide: the silhouette less the pads' hollows), with one
     # change: a second line inside the handle, parallel to its outer edge, LINE + GAP + LINE deep,
     # so the gap runs from one pad's hollow to the other's and the pads no longer sit on a single
-    # line. The fill is that same outer shape, solid. Both are drawn as they are (grow 0).
+    # line; and the pads made bigger (PAD_SCALE). The fill is that same outer shape, solid. Both are drawn as they are (grow 0).
     from shapely import affinity
     LINE, GAP = 3, PHONE_GAP
     g = Polygon(svg_points(MATERIAL_CALL)).buffer(0)
@@ -259,6 +259,17 @@ def phone():
         return max(sides, key=lambda x: x.intersection(g).area)        # the side inside
     gap = band(LINE + GAP).difference(band(LINE).buffer(0.001))
     shape = unary_union([g, band(2 * LINE + GAP)])
+    # the pads made bigger: each block (the silhouette less its thin handle) scaled up from its
+    # outer corner, its hollow the block less a LINE all round (Material's own corners: mitred)
+    blocks = g.buffer(-1.8, quad_segs=Q).buffer(1.8, quad_segs=Q)
+    big = []
+    for b_ in getattr(blocks, "geoms", [blocks]):
+        corner = (6, 6) if b_.centroid.x < 24 else (42, 42)
+        big.append(affinity.scale(b_, PAD_SCALE, PAD_SCALE, origin=corner))
+    # trimmed to the outer edge (the hull, on the handle's side of the diagonal only)
+    big = unary_union(big).intersection(g.convex_hull.union(Polygon([(0, 0), (60, 0), (60, 60)])))
+    shape = unary_union([shape, big])
+    holes = unary_union([holes, big.buffer(-LINE, join_style=2)])
     ink = shape.difference(unary_union([holes, gap]))
     k = 84 / 36
     def fit(x):
@@ -268,6 +279,7 @@ def phone():
 
 
 PHONE_GAP = 2.2
+PAD_SCALE = 1.4
 
 RECIPES = {
     "cloud.sun": cloud_sun,
