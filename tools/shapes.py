@@ -270,19 +270,14 @@ def phone():
     big = unary_union(big).intersection(g.convex_hull.union(Polygon([(0, 0), (60, 0), (60, 60)])))
     shape = unary_union([shape, big])
     holes = big.buffer(-LINE, join_style=2)                            # the pads' hollows, a stroke in
-    # the corners softened (48 grid units): the outer shape's outside and inside corners, and the
-    # hollow's corners; no edge moves
-    # (the pads' far corners, facing each other across the diagonal, rounder: SOFT_FAR)
-    far = Polygon([(0, -10), (60, -10), (60, 50)])
-    shape = unary_union([
-        shape.buffer(-SOFT_FAR, quad_segs=Q).buffer(SOFT_FAR, quad_segs=Q).intersection(far),
-        shape.buffer(-SOFT_OUT, quad_segs=Q).buffer(SOFT_OUT, quad_segs=Q).difference(far)])
-    shape = shape.buffer(SOFT_IN, quad_segs=Q).buffer(-SOFT_IN, quad_segs=Q)
-    # the hollow: the shape moved in by a line all round (in the pads their hollows, along the
-    # handle exactly the gap), so the line keeps its width through every bend; its own corners
-    # just softened
-    hollow = shape.buffer(-LINE, quad_segs=Q)
+    # the hollow as drawn (the pads' hollows and the handle's gap), its corners softened: its
+    # outward ones by SOFT_HOLE, its inward ones (where the inner line bends into the pads) by
+    # SOFT_IN + LINE; the outer shape is that hollow moved out by a line all round, so the line
+    # keeps its width everywhere and the outside corners come out concentric with the hollow's
+    hollow = unary_union([holes, gap]).intersection(shape.buffer(-LINE + 0.01, join_style=2))
     hollow = hollow.buffer(-SOFT_HOLE, quad_segs=Q).buffer(SOFT_HOLE, quad_segs=Q)
+    hollow = hollow.buffer(SOFT_IN + LINE, quad_segs=Q).buffer(-SOFT_IN - LINE, quad_segs=Q)
+    shape = hollow.buffer(LINE, quad_segs=Q)
     ink = shape.difference(hollow)
     k = PHONE_SIZE / 36
     def fit(x):
