@@ -185,35 +185,32 @@ def music_note():
 
 
 def phone():
-    # a handset, built level and then turned to the diagonal: a slim grip on a wide, gentle arch
-    # (a ring sector), and full, round earpiece and mouthpiece pads carrying on from its ends,
-    # reaching in past it. The pads' far corners rounded 9, inside corners 10, the rest 5 (on the centre line),
-    # then scaled to fill the square. One path: the outline's centre line and the fill's shape (a
-    # fill grows by half a stroke, meeting the outline's edge).
+    # a handset, built level and then turned to the diagonal: a slender grip on an arch (a ring
+    # sector), its two ends flaring into long, flat-faced earpiece and mouthpiece pads that carry
+    # on straight from the arch and thicken inwards. Pad tips rounded 4, inside corners 9, the
+    # rest 3 (on the stroke's centre line), then scaled to fill the square. One path: the
+    # outline's centre line and the fill's shape (a fill grows by half a stroke, meeting the
+    # outline's edge).
     from shapely import affinity
     C = (0, 40)
+    R, W = 59, 16                                             # the grip's outer radius, its width
     def sector(r0, r1, a0, a1, n=96):
         f = lambda r, k: (C[0] + r * math.cos(math.radians(a0 + (a1 - a0) * k / n)), C[1] + r * math.sin(math.radians(a0 + (a1 - a0) * k / n)))
         return Polygon([f(r1, k) for k in range(n + 1)] + [f(r0, n - k) for k in range(n + 1)])
-    def pad(a, sgn, r0, r1, length, back=-2):
-        # the arch's end edge (radial, at angle a), carried on straight along the tangent
+    def pad(a, sgn, length, depth):
+        # straight on from the arch's end (radial, at angle a): the outer side flush with the
+        # grip's, the inner side stepping out from the grip's width to a flat face at depth
         u = (math.cos(math.radians(a)), math.sin(math.radians(a)))
         t = (sgn * math.sin(math.radians(a)), -sgn * math.cos(math.radians(a)))
         P = lambda r, l: (C[0] + u[0] * r + t[0] * l, C[1] + u[1] * r + t[1] * l)
-        return Polygon([P(r0, back), P(r1, back), P(r1, length), P(r0, length)])
+        return Polygon([P(R, -2), P(R, length), P(R - depth, length), P(R - depth, length * 0.5), P(R - W, -2)])
     a0, a1 = 218, 322
-    full = lambda x, r: x.buffer(-r, quad_segs=Q).buffer(r, quad_segs=Q)
-    def end(a, sgn):
-        # a pad whose far corners are rounded 9, its near end cut flush with the grip's end
-        p = full(pad(a, sgn, 29, 59, 21, back=-30), 9)
-        return p.intersection(pad(a, sgn, 0, 100, 40, back=-2))
-    pads = [end(a0, 1), end(a1, -1)]
-    g = unary_union([sector(44, 59, a0, a1)] + pads)
-    g = g.buffer(10, quad_segs=Q).buffer(-10, quad_segs=Q)    # inside corners and the joins
-    g = full(g, 5)                                            # the remaining outside corners
+    g = unary_union([sector(R - W, R, a0, a1), pad(a0, 1, 25, 31), pad(a1, -1, 25, 31)])
+    g = g.buffer(9, quad_segs=Q).buffer(-9, quad_segs=Q)      # inside corners
+    g = g.buffer(-4, quad_segs=Q).buffer(4, quad_segs=Q)      # the pads' tips
     g = affinity.rotate(g, 225, origin=(0, 0))                # the grip to the lower left
     b = g.bounds
-    k = 76 / max(b[2] - b[0], b[3] - b[1])                   # the centre line spans 76 units
+    k = 78 / max(b[2] - b[0], b[3] - b[1])                   # the centre line spans 78 units
     g = affinity.scale(g, k, k, origin=((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))
     b = g.bounds
     g = affinity.translate(g, 50 - (b[0] + b[2]) / 2, 50 - (b[1] + b[3]) / 2)
