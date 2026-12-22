@@ -185,51 +185,41 @@ def music_note():
 
 
 def phone():
-    # a handset from two circles and two cuts. The outer edge is a circle; the inner edge a smaller
-    # circle pushed towards the grip, so the band is thinnest at the middle of the grip and
-    # thickens steadily into the earpiece and the mouthpiece. Each end is cut square to the outer
-    # edge, a little past the quarter, making the pads' flat tips. The grip's middle faces the
-    # lower left. Sizes are of the drawn ink (86.5 across); the path is that shape less half a
-    # stroke (the renderer adds it back). The outline is bolder than the fill, keeping a hollow.
+    # a handset, drawn level (the arch on top) and turned to the diagonal. Its outer edge is an
+    # arch running straight on into the earpiece and the mouthpiece, leaning in a little; its
+    # inner edge is that edge moved in: an even, thin band along the grip, stepping (filleted)
+    # to thicker pads along the ends, which are cut square. Sizes are of the drawn ink (86.5
+    # across); the path is that shape less half a stroke (the renderer adds it back). The
+    # outline's band is bolder, to keep a hollow inside it.
     from shapely import affinity
-    MID = math.radians(135)               # the grip's middle, towards the lower left (y down)
-    def make(mid, end, reach, corner, inner_corner, pad_d, pad_l, pad_join):
-        R = 50.0
-        # inner circle: radius r, centre pushed d towards the grip's middle, so that the band is
-        # mid thick there and end thick a quarter turn away
-        k_ = R - mid                      # = d + r
-        e_ = (R - end) ** 2               # = r^2 - d^2
-        r = (k_ + e_ / k_) / 2; d = k_ - r
-        ux, uy = math.cos(MID), math.sin(MID)
-        outer = Point(0, 0).buffer(R, quad_segs=64)
-        inner = Point(d * ux, d * uy).buffer(r, quad_segs=64)
-        g = outer.difference(inner)
-        # keep the arc within `reach` of the middle on both sides: two radial cuts
-        a0, a1 = MID - math.radians(reach), MID + math.radians(reach)
-        n = 64
-        fan = [(0, 0)] + [(2 * R * math.cos(a0 + (a1 - a0) * m / n), 2 * R * math.sin(a0 + (a1 - a0) * m / n)) for m in range(n + 1)]
-        g = g.intersection(Polygon(fan))
-        # the pads: a block at each end, its outer side a chord of the circle (the edge flattens into it)
-        # and its inner side a flat face `pad_d` in from it, reaching `pad_l` back along the grip
-        for a, sg in ((a0, 1), (a1, -1)):
-            th = 2 * math.asin(pad_l / (2 * R))
-            A = (R * math.cos(a), R * math.sin(a))
-            B = (R * math.cos(a + sg * th), R * math.sin(a + sg * th))
-            c = ((B[0] - A[0]) / pad_l, (B[1] - A[1]) / pad_l)
-            nv = (-c[1], c[0])
-            if nv[0] * A[0] + nv[1] * A[1] > 0:
-                nv = (-nv[0], -nv[1])                    # towards the centre
-            g = g.union(Polygon([A, B, (B[0] + nv[0] * pad_d, B[1] + nv[1] * pad_d), (A[0] + nv[0] * pad_d, A[1] + nv[1] * pad_d)]))
-        g = g.buffer(pad_join, quad_segs=Q).buffer(-pad_join, quad_segs=Q)    # pads into the grip
-        g = g.buffer(-corner, quad_segs=Q).buffer(corner, quad_segs=Q)          # the tips
-        g = g.buffer(inner_corner, quad_segs=Q).buffer(-inner_corner, quad_segs=Q)
-        b = g.bounds
-        k = 86.5 / max(b[2] - b[0], b[3] - b[1])
-        g = affinity.scale(g, k, k, origin=(0, 0))
-        b = g.bounds
+    def bez(p0, p1, p2, p3, n=200):
+        return [tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d
+                      for a, b, c, d in zip(p0, p1, p2, p3)) for t in [i / n for i in range(n + 1)]]
+    def make(G, P, Wo=43, H=24, cp=0.55, Lp=30, tilt=-8, step=4, tip=5, join=7):
+        dv = (math.sin(-math.radians(tilt)), math.cos(math.radians(tilt)))   # the pads' direction
+        E = (Wo, H)
+        arch = bez((0, 0), (Wo * cp, 0), (E[0] - dv[0] * H * cp, E[1] - dv[1] * H * cp), E)
+        O = arch + [(E[0] + dv[0] * Lp * k / 40, E[1] + dv[1] * Lp * k / 40) for k in range(1, 41)]
+        S = [0]
+        for a, b in zip(O, O[1:]):
+            S.append(S[-1] + math.dist(a, b))
+        sp = S[len(arch) - 1]
+        I = []
+        for k, p in enumerate(O):
+            a = O[max(k - 1, 0)]; b = O[min(k + 1, len(O) - 1)]
+            tx, ty = b[0] - a[0], b[1] - a[1]; m = math.hypot(tx, ty)
+            w = P if S[k] >= sp - step else G
+            I.append((p[0] - ty / m * w, p[1] + tx / m * w))
+        right = Polygon(O + I[::-1]).buffer(0)
+        g = right.union(affinity.scale(right, -1, 1, origin=(0, 0))).buffer(0.01).buffer(-0.01)
+        g = g.buffer(-tip, quad_segs=Q).buffer(tip, quad_segs=Q)        # the tips' corners
+        g = g.buffer(join, quad_segs=Q).buffer(-join, quad_segs=Q)      # the pads into the grip
+        g = affinity.rotate(g, 225, origin=(0, 0))                      # the grip to the lower left
+        b = g.bounds; k = 86.5 / max(b[2] - b[0], b[3] - b[1])
+        g = affinity.scale(g, k, k, origin=(0, 0)); b = g.bounds
         g = affinity.translate(g, 50 - (b[0] + b[2]) / 2, 50 - (b[1] + b[3]) / 2)
         return path(g.buffer(-4.25, quad_segs=Q))
-    return [make(21, 25, 98, 7, 3, 36, 25, 8), make(15, 20, 98, 7, 3, 33, 25, 8)]
+    return [make(22, 32), make(13, 25)]
 
 RECIPES = {
     "cloud.sun": cloud_sun,
