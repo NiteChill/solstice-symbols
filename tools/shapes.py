@@ -276,6 +276,7 @@ def phone():
     shape = shape.buffer(SOFT_IN, quad_segs=Q).buffer(-SOFT_IN, quad_segs=Q)
     hollow = unary_union([holes, gap]).intersection(shape.buffer(-LINE + 0.01, join_style=2))
     hollow = hollow.buffer(-SOFT_HOLE, quad_segs=Q).buffer(SOFT_HOLE, quad_segs=Q)
+    hollow = hollow.buffer(SOFT_TIP, quad_segs=Q).buffer(-SOFT_TIP, quad_segs=Q)   # the lines' tips (< LINE / 2)
     ink = shape.difference(hollow)
     k = PHONE_SIZE / 36
     def fit(x):
@@ -290,6 +291,7 @@ PHONE_SIZE = 77        # across (ink units): level with the set's other symbols 
 SOFT_OUT = 1.6         # corner rounding, in Material's 48 grid
 SOFT_IN = 1.2
 SOFT_HOLE = 0.9
+SOFT_TIP = 1.1
 
 RECIPES = {
     "cloud.sun": cloud_sun,
