@@ -278,9 +278,11 @@ def phone():
         shape.buffer(-SOFT_FAR, quad_segs=Q).buffer(SOFT_FAR, quad_segs=Q).intersection(far),
         shape.buffer(-SOFT_OUT, quad_segs=Q).buffer(SOFT_OUT, quad_segs=Q).difference(far)])
     shape = shape.buffer(SOFT_IN, quad_segs=Q).buffer(-SOFT_IN, quad_segs=Q)
-    hollow = unary_union([holes, gap]).intersection(shape.buffer(-LINE + 0.01, join_style=2))
+    # the hollow: the shape moved in by a line all round (in the pads their hollows, along the
+    # handle exactly the gap), so the line keeps its width through every bend; its own corners
+    # just softened
+    hollow = shape.buffer(-LINE, quad_segs=Q)
     hollow = hollow.buffer(-SOFT_HOLE, quad_segs=Q).buffer(SOFT_HOLE, quad_segs=Q)
-    hollow = hollow.buffer(SOFT_TIP, quad_segs=Q).buffer(-SOFT_TIP, quad_segs=Q)   # the lines' tips (< LINE / 2)
     ink = shape.difference(hollow)
     k = PHONE_SIZE / 36
     def fit(x):
@@ -296,7 +298,6 @@ SOFT_OUT = 3.5         # corner rounding, in Material's 48 grid
 SOFT_FAR = 3.5
 SOFT_IN = 2.4
 SOFT_HOLE = 0.9
-SOFT_TIP = 2.8
 
 RECIPES = {
     "cloud.sun": cloud_sun,
