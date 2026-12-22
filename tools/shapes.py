@@ -235,12 +235,12 @@ def svg_points(d, n=24):
 
 def phone():
     # Material Symbols' "call" (see MATERIAL_CALL), in its own 48 grid, then fitted to PHONE_SIZE across.
-    # The outline is Material's (its line 3 wide: the silhouette less the pads' hollows), with one
+    # The outline is Material's (the silhouette less the pads' hollows), its line this set's stroke, with one
     # change: a second line inside the handle, parallel to its outer edge, LINE + GAP + LINE deep,
     # so the gap runs from one pad's hollow to the other's and the pads no longer sit on a single
     # line; the pads made bigger (PAD_SCALE); the corners softened (SOFT_*). The fill is that same outer shape, solid. Both are drawn as they are (grow 0).
     from shapely import affinity
-    LINE, GAP = 3, PHONE_GAP
+    LINE, GAP = 8.5 / (PHONE_SIZE / 36), PHONE_GAP                    # the set's stroke, in the 48 grid
     g = Polygon(svg_points(MATERIAL_CALL)).buffer(0)
     holes = unary_union([Polygon(svg_points(h)).buffer(0) for h in MATERIAL_CALL_HOLES])
     # the handle's outer edge: the silhouette's boundary on its hull, between the two pads
@@ -269,7 +269,7 @@ def phone():
     # trimmed to the outer edge (the hull, on the handle's side of the diagonal only)
     big = unary_union(big).intersection(g.convex_hull.union(Polygon([(0, 0), (60, 0), (60, 60)])))
     shape = unary_union([shape, big])
-    holes = unary_union([holes, big.buffer(-LINE, join_style=2)])
+    holes = big.buffer(-LINE, join_style=2)                            # the pads' hollows, a stroke in
     # the corners softened (48 grid units): the outer shape's outside and inside corners, and the
     # hollow's corners; no edge moves
     # (the pads' far corners, facing each other across the diagonal, rounder: SOFT_FAR)
