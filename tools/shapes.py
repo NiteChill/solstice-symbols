@@ -290,7 +290,7 @@ def phone():
 
 
 PHONE_GAP = 2.2
-PAD_SCALE = 1.2
+PAD_SCALE = 1.27
 PHONE_SIZE = 77        # across (ink units): level with the set's other symbols (measured)
 SOFT_OUT = 3.5         # corner rounding, in Material's 48 grid
 SOFT_FAR = 3.5
