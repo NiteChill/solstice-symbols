@@ -8,10 +8,25 @@ var CAP_HEIGHT = 0.7275
 // The three scales.
 var SCALES = { small: 0.783, medium: 1, large: 1.29 }
 
-// One weight (decided 2026-12-17: Apple uses its regular symbol weight almost everywhere): the
-// stroke is 0.085 em, the regular stroke of Apple's symbols relative to their text, in units.
+// The set's usual stroke: 0.085 em, in units. A part can be thinner or thicker (widthMul).
 var STROKE = 8.5
 function strokeFor() { return STROKE }
+
+// The colours a layer can name (multicolor rendering). A renderer may give its own.
+var COLORS = { red: "#ef4444", orange: "#f58220", yellow: "#f5b70a", green: "#2fb457", teal: "#14a8a0",
+               blue: "#2f80ed", purple: "#8b5cf6", pink: "#ec4899", brown: "#a0785a", gray: "#8a8f98" }
+
+// A name as asked for ("bell.slash.fill") to the symbol it is and its state: a symbol of that very
+// name first, else the name less .fill and .slash where the symbol has them. base "" = unknown.
+function resolveName(name, symbols) {
+    var base = name || "", fill = false, slash = false
+    if (!symbols[base] && /\.fill$/.test(base)) { base = base.slice(0, -5); fill = true }
+    if (!symbols[base] && /\.slash$/.test(base)) { base = base.slice(0, -6); slash = true }
+    var s = symbols[base]
+    if (!s || (fill && !s.hasFill) || (slash && !s.hasSlash))
+        return { base: "", fill: false, slash: false }
+    return { base: base, fill: fill, slash: slash }
+}
 
 // A part's width multiplier, and a symbol's box ({ x0, width }).
 function widthAt(p) { return p.widthMul }
@@ -92,53 +107,6 @@ function rectPath(x, y, w, h, rx) {
         + " V " + n(y + p) + cornerPath([x, y], [0, -1], [1, 0], rr, p) + " Z"
 }
 
-// A polyline / polygon with every corner filleted by a circle of `r` (units) on its centre
-// line: the outside corner gets r + stroke / 2, the inside r - stroke / 2, so both edges of the
-// line are rounded (a plain round join leaves the inside sharp: it looks clunky). The
-// fillet shrinks where a segment is too short to hold it.
-function polyPath(pts, closed, r) {
-    var N = pts.length
-    if (N < 2)
-        return ""
-    function sub(a, b) { return [a[0] - b[0], a[1] - b[1]] }
-    function len(a) { return Math.hypot(a[0], a[1]) }
-    function radius(i) { return typeof r === "number" ? r : (r[i] || 0) }
-    function corner(i) {
-        var r = radius(i)
-        var P0 = pts[(i - 1 + N) % N], P1 = pts[i], P2 = pts[(i + 1) % N]
-        var d1 = sub(P1, P0), d2 = sub(P2, P1)
-        var l1 = len(d1), l2 = len(d2)
-        var u = [d1[0] / l1, d1[1] / l1], v = [d2[0] / l2, d2[1] / l2]
-        var cosT = Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1]))
-        var turn = Math.acos(cosT)            // how much the line turns
-        if (turn < 1e-3 || r <= 0)
-            return { a: P1, b: P1, arc: "" }
-        var t = r * Math.tan(turn / 2)         // tangent length
-        var tMax = Math.min(l1, l2) / 2
-        var rr = r
-        if (t > tMax) { t = tMax; rr = t / Math.tan(turn / 2) }
-        var A = [P1[0] - u[0] * t, P1[1] - u[1] * t], B = [P1[0] + v[0] * t, P1[1] + v[1] * t]
-        var sweep = (u[0] * v[1] - u[1] * v[0]) > 0 ? 1 : 0
-        return { a: A, b: B, arc: " A " + n(rr) + " " + n(rr) + " 0 0 " + sweep + " " + n(B[0]) + " " + n(B[1]) }
-    }
-    var out
-    if (closed) {
-        var c0 = corner(0)
-        out = "M " + n(c0.b[0]) + " " + n(c0.b[1])
-        for (var i = 1; i <= N; i++) {
-            var c = corner(i % N)
-            out += " L " + n(c.a[0]) + " " + n(c.a[1]) + c.arc
-        }
-        return out + " Z"
-    }
-    out = "M " + n(pts[0][0]) + " " + n(pts[0][1])
-    for (var k = 1; k < N - 1; k++) {
-        var cc = corner(k)
-        out += " L " + n(cc.a[0]) + " " + n(cc.a[1]) + cc.arc
-    }
-    return out + " L " + n(pts[N - 1][0]) + " " + n(pts[N - 1][1])
-}
-
 // A meter that grows from the left (a battery's charge): the full shape clipped by a straight
 // right edge whose corners start small (`rmin`) and round up with the width, reaching the
 // shape's own radius as soon as there is room (w = 2 r); from there on it is the plain rect.
@@ -166,33 +134,6 @@ function growRectPath(x, y, w, h, r, rmin) {
     return "M " + n(T[0]) + " " + n(T[1]) + a(rf) + n(c) + " " + n(ty)
         + " V " + n(by) + a(rf) + n(B[0]) + " " + n(B[1])
         + a(r) + n(x) + " " + n(y + h - r) + " V " + n(y + r) + a(r) + n(T[0]) + " " + n(T[1]) + " Z"
-}
-
-// A meter that cuts: the rounded rect (plain arc corners, which rectPath also draws when
-// rx >= 0.3125 of the short side) clipped at x + w * v by a straight edge, the way a level
-// stops inside a battery. Empty at 0, the whole shape at 1.
-function cutRectPath(x, y, w, h, r, v) {
-    var c = x + w * v
-    if (v <= 0 || w <= 0 || h <= 0)
-        return ""
-    var a = " A " + n(r) + " " + n(r) + " 0 0 1 "
-    var L = x + r, R = x + w - r
-    if (c >= x + w - 1e-6)
-        return "M " + n(L) + " " + n(y) + " H " + n(R) + a + n(x + w) + " " + n(y + r)
-            + " V " + n(y + h - r) + a + n(R) + " " + n(y + h) + " H " + n(L) + a + n(x) + " " + n(y + h - r)
-            + " V " + n(y + r) + a + n(L) + " " + n(y) + " Z"
-    if (c >= R) {
-        var d1 = Math.sqrt(Math.max(0, r * r - (c - R) * (c - R)))
-        return "M " + n(L) + " " + n(y) + " H " + n(R) + a + n(c) + " " + n(y + r - d1)
-            + " V " + n(y + h - r + d1) + a + n(R) + " " + n(y + h) + " H " + n(L) + a + n(x) + " " + n(y + h - r)
-            + " V " + n(y + r) + a + n(L) + " " + n(y) + " Z"
-    }
-    if (c >= L)
-        return "M " + n(L) + " " + n(y) + " H " + n(c) + " V " + n(y + h) + " H " + n(L) + a + n(x) + " " + n(y + h - r)
-            + " V " + n(y + r) + a + n(L) + " " + n(y) + " Z"
-    var d2 = Math.sqrt(Math.max(0, r * r - (L - c) * (L - c)))
-    return "M " + n(c) + " " + n(y + r - d2) + " V " + n(y + h - r + d2) + a + n(x) + " " + n(y + h - r)
-        + " V " + n(y + r) + a + n(c) + " " + n(y + r - d2) + " Z"
 }
 
 function circlePath(cx, cy, r) {
@@ -227,95 +168,26 @@ function turnPath(d, pivot, ang) {
     return out.join(" ")
 }
 
-// A closed polygon pushed out by d, its corners kept sharp (mitred); its fillets follow: an outside
-// corner's grows by d (a sharp one stays sharp), an inside one's shrinks by d. Drawn with a round
-// stroke of width w after that, the corners end rounded by the fillet + d + w / 2 (as one round
-// stroke of width 2 (d + w / 2) would) or, where sharp, by w / 2 only.
-function growPoly(pts, rs, d) {
-    var N = pts.length, A = 0
-    for (var i = 0; i < N; i++) {
-        var a = pts[i], b = pts[(i + 1) % N]
-        A += a[0] * b[1] - b[0] * a[1]
-    }
-    var sg = A > 0 ? 1 : -1
-    function nrm(a, b) {
-        var ex = b[0] - a[0], ey = b[1] - a[1], l = Math.hypot(ex, ey) || 1
-        return [sg * ey / l, -sg * ex / l]
-    }
-    var out = [], ro = []
-    for (var k = 0; k < N; k++) {
-        var P0 = pts[(k - 1 + N) % N], P1 = pts[k], P2 = pts[(k + 1) % N]
-        var n1 = nrm(P0, P1), n2 = nrm(P1, P2)
-        var c = 1 + n1[0] * n2[0] + n1[1] * n2[1]
-        out.push([P1[0] + d * (n1[0] + n2[0]) / c, P1[1] + d * (n1[1] + n2[1]) / c])
-        var cross = (P1[0] - P0[0]) * (P2[1] - P1[1]) - (P1[1] - P0[1]) * (P2[0] - P1[0])
-        var r = rs[k] || 0
-        ro.push(cross * sg > 0 ? (r > 0 ? r + d : 0) : Math.max(r - d, 0))
-    }
-    return { pts: out, rs: ro }
-}
-
-// One part's path at a stroke (units) and a value 0-1 (meters).
+// One part's path at a stroke (units) and a value 0-1 (meters; below 0: as drawn, full).
 function partPath(p, stroke, value) {
-    // inset: in strokes (follows the weight); gap: fixed units on top (a space that must stay open)
-    var i = (p.inset || 0) * stroke + (p.gap || 0)
-    if (p.type === "path" && p.meter === "length" && value >= 0) {
+    if (p.type === "circle")
+        return circlePath(p.cx, p.cy, p.r)
+    if (p.type === "rect") {
+        var rx = Math.max(p.rx || 0, 0.18 * Math.min(p.w, p.h)) // never squarer than 18 % of its short side
+        if (p.meter === "x" && value >= 0)
+            return growRectPath(p.x, p.y, p.w * Math.min(1, value), p.h, rx, 0.25 * stroke)
+        return rectPath(p.x, p.y, p.w, p.h, rx)
+    }
+    if (p.meter === "turn" && value >= 0)
+        return turnPath(p.d, p.pivot, turnAngle(p, value))
+    if (p.meter === "length" && value >= 0) {
         // a ray: from its start along its direction, l0 at value 0 to l1 at 1 (0: a dot; a hair
         // of length keeps the round caps drawing one everywhere)
         var l = p.line, dx = l[2] - l[0], dy = l[3] - l[1], dl = Math.sqrt(dx * dx + dy * dy) || 1
-        var vl = Math.max(0, Math.min(1, value))
-        var len = Math.max(0.01, p.span[0] + (p.span[1] - p.span[0]) * vl)
+        var len = Math.max(0.01, p.span[0] + (p.span[1] - p.span[0]) * Math.min(1, value))
         return "M " + n(l[0]) + " " + n(l[1]) + " L " + n(l[0] + dx / dl * len) + " " + n(l[1] + dy / dl * len)
     }
-    if (p.type === "path")
-        return p.meter === "turn" && value >= 0 ? turnPath(p.d, p.pivot, turnAngle(p, value)) : p.d
-    if (p.type === "poly") {
-        var pts = p.points
-        if (p.meter === "turn" && value >= 0) {
-            // a needle: turned about its pivot, a0 at value 0 to a1 at value 1 (degrees)
-            var ang = turnAngle(p, value)
-            var cs = Math.cos(ang), sn = Math.sin(ang), px = p.pivot[0], py = p.pivot[1]
-            pts = []
-            for (var q = 0; q < p.points.length; q++) {
-                var dx = p.points[q][0] - px, dy = p.points[q][1] - py
-                pts.push([px + dx * cs - dy * sn, py + dx * sn + dy * cs])
-            }
-        }
-        // data-round: one radius for every corner, or one per point (in strokes). A list may
-        // arrive from QML as a Qt list, not a JS Array: test for a number instead.
-        var rs = []
-        for (var k = 0; k < pts.length; k++)
-            rs.push((typeof p.round === "number" || !p.round ? (p.round || 0) : (p.round[k] || 0)) * stroke)
-        // a solid grown by less than a full half stroke (grow < 1): offset first by the rest,
-        // corners sharp, so the whole growth stays half a stroke
-        if (p.kind === "solid" && p.grow > 0 && p.grow < 1 && p.closed) {
-            var g = growPoly(pts, rs, (1 - p.grow) * stroke * (p.widthMul || 1) / 2)
-            return polyPath(g.pts, true, g.rs)
-        }
-        return polyPath(pts, p.closed, rs)
-    }
-    if (p.type === "circle")
-        return circlePath(p.cx, p.cy, p.r - i)
-    if (p.type === "rect") {
-        var w = p.w - 2 * i
-        if (p.meter === "cut") {
-            var vc = value < 0 ? 1 : Math.max(0, Math.min(1, value))
-            var hc = p.h - 2 * i
-            return cutRectPath(p.x + i, p.y + i, w, hc, Math.min(Math.max((p.rx || 0) - i, 0), w / 2, hc / 2), vc)
-        }
-        var h = p.h - 2 * i
-        var rx = Math.max((p.rx || 0) - i, 0.18 * Math.min(p.w - 2 * i, h))
-        if (p.meter) {
-            var v = value < 0 ? 1 : Math.min(1, value) // no value: full
-            v = Math.max(0, v)
-            if (v <= 0)
-                return ""
-            return growRectPath(p.x + i, p.y + i, w * v, h, rx, 0.25 * stroke)
-        }
-        // Concentric (rx - inset), but never squarer than 18 % of its own short side.
-        return rectPath(p.x + i, p.y + i, w, h, rx)
-    }
-    return ""
+    return p.d
 }
 
 function groupPath(parts, stroke, value) {
@@ -391,4 +263,4 @@ function arcPoints(x1, y1, rx, ry, large, sweep, x2, y2, pts) {
     }
 }
 
-export { CAP_HEIGHT, SCALES, STROKE, strokeFor, widthAt, boxAt, slotAt, gapFor, eraseWidth, rectPath, circlePath, turnAngle, turnPath, partPath, groupPath, flatten }
+export { CAP_HEIGHT, SCALES, STROKE, COLORS, resolveName, strokeFor, widthAt, boxAt, slotAt, gapFor, eraseWidth, rectPath, circlePath, turnAngle, turnPath, partPath, groupPath, flatten }

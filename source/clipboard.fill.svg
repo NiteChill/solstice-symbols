@@ -1,0 +1,9 @@
+<!-- Fill: the board solid, cut around its clip. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 80 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <g id="board">
+    <path d="M 28.25 16 A 10 10 0 0 0 18.25 26 L 18.25 78 A 10 10 0 0 0 28.25 88 L 71.75 88 A 10 10 0 0 0 81.75 78 L 81.75 26 A 10 10 0 0 0 71.75 16 Z" fill="#111"/>
+  </g>
+  <g id="clip">
+    <rect x="38" y="8" width="24" height="15" rx="5" fill="#111" stroke="none"/>
+  </g>
+</svg>

@@ -5,18 +5,21 @@
 // shows ongoing activity. FORMAT.md describes the data.
 //
 //   Symbol { name: "wifi"; size: 13; value: 0.6; color: "white" }
+//   Symbol { name: "bell.fill" }     (the same as name: "bell"; filled: true)
 import QtQuick
 import "geometry.js" as Geo
+import "symbols.js" as Data
 
 Item {
     id: root
 
-    property string name: ""
+    property string name: ""                // a symbol, with its state if wanted: bell.fill, bell.slash
     property real size: 13                  // the text's pixel size (1 em)
     property string scaleName: "medium"     // small | medium | large
     property color color: "white"
-    property string rendering: "monochrome" // monochrome | hierarchical | palette
+    property string rendering: "monochrome" // monochrome | hierarchical | palette | multicolor
     property var palette: []                // palette: one colour per layer
+    property var colors: ({})               // multicolor: shades by name ({ red: "#e33" }), over the defaults
     property bool filled: false
     property bool slashed: false
     property real value: -1                 // variable colour / meter, 0-1; below 0 = all lit
@@ -43,7 +46,19 @@ Item {
     property SymbolDrawing front: null
     property SymbolDrawing back: null
     property string _shown: ""
+    // What the name asks for: the symbol (base) and the state it carries.
+    function resolved() { return Geo.resolveName(name, Data.symbols) }
     onNameChanged: replace()
+    onFilledChanged: morph()
+    onSlashedChanged: morph()
+    // The state into the drawing shown; one on its way out keeps its own.
+    function morph() {
+        if (!front)
+            return
+        const is = resolved()
+        front.filled = filled || is.fill
+        front.slashed = slashed || is.slash
+    }
     readonly property SymbolDrawing a: drawings.count > 1 ? drawings.itemAt(0) : null
     readonly property SymbolDrawing b: drawings.count > 1 ? drawings.itemAt(1) : null
     Component.onCompleted: {
@@ -54,15 +69,18 @@ Item {
             return
         front = a
         back = b
-        a.name = name
-        _shown = name
+        morph()
+        a.name = _shown = resolved().base
         a.presence.jump(1)
         b.presence.jump(0)
     }
     function replace() {
-        if (!front || name === _shown)
+        const base = resolved().base
+        if (!front)
             return
-        _shown = name
+        if (base === _shown) // bell to bell.fill: the same symbol
+            return morph()
+        _shown = base
         const out = front
         front = back
         back = out
@@ -72,7 +90,8 @@ Item {
         if (replaceStyle === "offUp")
             out.presence.jump(0)
         front.leaving = false
-        front.name = name
+        morph()
+        front.name = base
         front.presence.jump(0)
         front.presence.target = 1
     }
@@ -157,8 +176,7 @@ Item {
                 color: root.color
                 rendering: root.rendering
                 palette: root.palette
-                filled: root.filled
-                slashed: root.slashed
+                colors: root.colors
                 value: root.value
                 sweep: !leaving && root._running === "variable" ? root.phase : -1
                 drawClock: !leaving && root._running === "draw" ? root.phase * root.periods.draw : -1

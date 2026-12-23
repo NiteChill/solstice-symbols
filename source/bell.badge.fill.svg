@@ -1,0 +1,12 @@
+<!-- Fill: the body solid, cut the same way. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 88 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <path d="M 48.6 21.56 C 60.64 21.56 68.38 31.02 68.38 43.06 L 68.38 55.1 C 68.38 61.12 71.82 65.42 76.12 68.86 C 78.27 70.58 77.41 73.16 74.83 73.16 L 22.37 73.16 C 19.79 73.16 18.93 70.58 21.08 68.86 C 25.38 65.42 28.82 61.12 28.82 55.1 L 28.82 43.06 C 28.82 31.02 36.56 21.56 48.6 21.56 Z" fill="#111"/>
+  </g>
+  <g id="clapper">
+    <path d="M 40.86 82.19 L 56.34 82.19 C 56.34 86.49 52.9 89.5 48.6 89.5 C 44.3 89.5 40.86 86.49 40.86 82.19 Z" fill="#111" stroke="none"/>
+  </g>
+  <g id="badge">
+    <circle cx="75" cy="19.5" r="9" fill="#111" stroke="none"/>
+  </g>
+</svg>

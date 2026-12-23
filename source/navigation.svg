@@ -1,6 +1,0 @@
-<!-- Navigation: an upright arrowhead pointing north, a notch in its base (location's arrow, stood
-     up and made symmetrical). -->
-<svg viewBox="0 0 100 100">
-  <polygon data-variant="outline" points="50,12 80,84 50,69 20,84" data-round="0.22"/>
-  <polygon data-variant="fill" data-kind="solid" points="50,12 80,84 50,69 20,84" data-round="0.22"/>
-</svg>

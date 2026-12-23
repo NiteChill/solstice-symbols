@@ -1,8 +1,7 @@
 <!-- Photo: a frame, a range of hills running from wall to wall (joined to the frame, so less
      crowded) and a sun. Fill: the ground under the hills solid. -->
-<svg viewBox="0 0 100 100">
-  <rect x="8.25" y="16" width="83.5" height="68" rx="12"/>
-  <polyline data-variant="outline" points="8.25,64 35,44 52,60 64,50 91.75,66" data-round="0 0.25 0.25 0.25 0"/>
-  <polygon data-variant="fill" data-kind="solid" points="8.25,64 35,44 52,60 64,50 91.75,66 91.75,84 8.25,84" data-round="0 0.25 0.25 0.25 0 1.41 1.41"/>
-  <circle cx="72" cy="34" r="6" data-kind="solid" data-grow="0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8.25" y="16" width="83.5" height="68" rx="12.24"/>
+  <path d="M 8.25 64 L 33.571 45.069 A 2.125 2.125 0 0 1 36.3 45.223 L 50.629 58.71 A 2.125 2.125 0 0 0 53.446 58.795 L 62.862 50.949 A 2.125 2.125 0 0 1 65.284 50.74 L 91.75 66"/>
+  <circle cx="72" cy="34" r="6" fill="#111" stroke="none"/>
 </svg>

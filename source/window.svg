@@ -1,5 +1,9 @@
 <!-- Window: a frame and its title bar. -->
-<svg viewBox="0 0 100 100">
-  <rect x="8.25" y="16" width="83.5" height="68" rx="12"/>
-  <line x1="8.25" y1="35" x2="91.75" y2="35"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <g id="frame">
+    <rect x="8.25" y="16" width="83.5" height="68" rx="12.24"/>
+  </g>
+  <g id="bar">
+    <line x1="8.25" y1="35" x2="91.75" y2="35"/>
+  </g>
 </svg>

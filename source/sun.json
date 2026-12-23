@@ -1,0 +1,5 @@
+{
+  "layers": {
+    "rays": { "level": "secondary", "meter": { "length": [0, 12] } }
+  }
+}

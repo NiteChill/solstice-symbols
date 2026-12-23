@@ -1,5 +1,5 @@
 <!-- Arrow up: a shaft and an open head. -->
-<svg viewBox="12 0 76 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 0 76 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
   <line x1="50" y1="84" x2="50" y2="19"/>
-  <polyline points="26,42 50,18 74,42" data-round="0 0.25 0"/>
+  <path d="M 26 42 L 48.497 19.503 A 2.125 2.125 0 0 1 51.503 19.503 L 74 42"/>
 </svg>

@@ -1,9 +1,10 @@
-<!-- Compass: a dial (the clock's circle) and one wide diamond needle pointing north-east, clear of
-     the rim by more than a stroke, with a small pivot hole at its centre. -->
-<svg viewBox="0 0 100 100">
-  <circle cx="50" cy="50" r="41"/>
-  <g data-kind="solid" data-grow="0" data-rule="evenodd">
-    <polygon points="69.09,30.91 61.31,61.31 30.91,69.09 38.69,38.69" data-round="0.15 0.6 0.15 0.6"/>
-    <circle cx="50" cy="50" r="6"/>
+<!-- Compass: a dial (the clock's circle) and one wide diamond needle pointing north-east, clear
+     of the rim by more than a stroke, with a small pivot hole at its centre. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <g id="dial">
+    <circle cx="50" cy="50" r="41"/>
+  </g>
+  <g id="needle">
+    <path d="M 68.556 32.995 L 62.059 58.383 A 5.1 5.1 0 0 1 58.383 62.059 L 32.995 68.556 A 1.275 1.275 0 0 1 31.444 67.005 L 37.941 41.617 A 5.1 5.1 0 0 1 41.617 37.941 L 67.005 31.444 A 1.275 1.275 0 0 1 68.556 32.995 Z M 44 50 A 6 6 0 1 0 56 50 A 6 6 0 1 0 44 50 Z" fill="#111" stroke="none" fill-rule="evenodd"/>
   </g>
 </svg>

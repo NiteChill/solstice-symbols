@@ -1,0 +1,10 @@
+<!-- Fill: the house solid (secondary), the door an opening cut through to the floor (drawn in
+     full in hierarchical and palette rendering). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 0 88 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <g id="house">
+    <path d="M 16.693 45.368 L 48.225 16.619 A 2.635 2.635 0 0 1 51.775 16.619 L 83.307 45.368 A 2.125 2.125 0 0 1 84 46.938 L 84 75.5 A 8.5 8.5 0 0 1 75.5 84 L 24.5 84 A 8.5 8.5 0 0 1 16 75.5 L 16 46.938 A 2.125 2.125 0 0 1 16.693 45.368 Z" fill="#111"/>
+  </g>
+  <g id="door">
+    <path d="M 39 88.6 L 39 88.25 A 2 2 0 0 0 41 86.25 L 41 67 C 41 63.1 44.1 60 48 60 L 52 60 C 55.9 60 59 63.1 59 67 L 59 86.25 A 2 2 0 0 0 61 88.25 L 61 88.6 Z" fill="#fff" stroke="none"/>
+  </g>
+</svg>

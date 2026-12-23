@@ -1,7 +1,13 @@
-<!-- Pencil (edit): a pencil on the diagonal, its point at the lower left, a band near its end and
-     a solid eraser past it. -->
-<svg viewBox="4 0 92 100">
-  <polygon points="16,82 33.66,77.06 81.36,29.36 68.64,16.64 20.94,64.34" data-round="0.19 0.19 0.6 0.6 0.19"/>
-  <line x1="72.36" y1="38.36" x2="59.64" y2="25.64"/>
-  <polygon data-kind="solid" points="72.36,38.36 81.36,29.36 68.64,16.64 59.64,25.64" data-round="0 0.6 0.6 0"/>
+<!-- Pencil (edit): a pencil on the diagonal, its point at the lower left, a band near its end
+     and a solid eraser past it. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 92 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <path d="M 18.763 81.227 L 33.252 77.174 A 1.615 1.615 0 0 0 33.959 76.761 L 77.754 32.966 A 5.1 5.1 0 0 0 77.754 25.754 L 72.246 20.246 A 5.1 5.1 0 0 0 65.034 20.246 L 21.239 64.041 A 1.615 1.615 0 0 0 20.826 64.748 L 16.773 79.237 A 1.615 1.615 0 0 0 18.763 81.227 Z"/>
+  </g>
+  <g id="band">
+    <line x1="72.36" y1="38.36" x2="59.64" y2="25.64"/>
+  </g>
+  <g id="eraser">
+    <path d="M 72.36 40.363 L 78.755 33.968 A 6.517 6.517 0 0 0 78.755 24.752 L 73.248 19.245 A 6.517 6.517 0 0 0 64.032 19.245 L 57.637 25.64 L 72.36 40.363 Z" fill="#111" stroke-width="5.667"/>
+  </g>
 </svg>

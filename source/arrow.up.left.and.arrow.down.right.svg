@@ -1,7 +1,7 @@
 <!-- Maximise: two arrows leaving the centre for opposite corners, their heads corner brackets. -->
-<svg viewBox="0 0 100 100">
-  <polyline points="17,43 17,17 43,17" data-round="0 0.31 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 17 43 L 17 19.635 A 2.635 2.635 0 0 1 19.635 17 L 43 17"/>
   <line x1="18" y1="18" x2="41" y2="41"/>
-  <polyline points="83,57 83,83 57,83" data-round="0 0.31 0"/>
+  <path d="M 83 57 L 83 80.365 A 2.635 2.635 0 0 1 80.365 83 L 57 83"/>
   <line x1="82" y1="82" x2="59" y2="59"/>
 </svg>

@@ -1,10 +1,8 @@
-<!-- Find in page: the search lens with two short lines of text inside it, thinner
-     (0.7 of a stroke), a stroke clear of its rim. -->
-<svg viewBox="8 0 84 100">
+<!-- Find in page: the search lens with two short lines of text inside it, thinner (0.7 of a
+     stroke), a stroke clear of its rim. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="44" cy="44" r="26"/>
   <line x1="62.4" y1="62.4" x2="83" y2="83"/>
-  <g data-width="0.7">
-    <line x1="36" y1="38.5" x2="52" y2="38.5"/>
-    <line x1="36" y1="50.5" x2="46" y2="50.5"/>
-  </g>
+  <line x1="36" y1="38.5" x2="52" y2="38.5" stroke-width="5.95"/>
+  <line x1="36" y1="50.5" x2="46" y2="50.5" stroke-width="5.95"/>
 </svg>

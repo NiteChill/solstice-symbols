@@ -1,0 +1,5 @@
+{
+  "layers": {
+    "back": { "cutBy": { "layer": "front", "gap": 5 } }
+  }
+}

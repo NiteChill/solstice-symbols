@@ -4,13 +4,15 @@
 // outline matches the shell's; the motion follows the QML (same springs, fades, staggers).
 //
 //   <solstice-symbol name="wifi" value="0.6"></solstice-symbol>
+//   <solstice-symbol name="bell.fill"></solstice-symbol>          (the same as name="bell" filled)
+//   <solstice-symbol name="cloud.sun" rendering="multicolor">     (--solstice-yellow etc. to retint)
 //
 // Sized like the text around it (its font-size, or size="17" in px) and sitting on its
 // cap-height centre, in its colour (currentColor) unless color="..." is given.
 //
 // Importing this file defines the element when a browser runs it; elsewhere (Node, server
 // rendering) it loads without the DOM and defines nothing. For static SVG, import svg.js.
-import { CAP_HEIGHT, SCALES, STROKE } from "./geometry.js"
+import { CAP_HEIGHT, SCALES, STROKE, COLORS, resolveName } from "./geometry.js"
 import { Spring } from "./spring.js"
 import { SYMBOLS, FORMAT, symbolNames, symbolSvg, PERIODS, clamp01, r3, scaleAbout, Drawing, drawingSvg } from "./svg.js"
 
@@ -82,12 +84,7 @@ export class SolsticeSymbol extends Element {
             if (!this._shown) this._init()
             else this._replace(now)
         } else if (attr === "filled" || attr === "slashed") {
-            for (const d of [this._front, this._back]) {
-                const { sym } = d.groups
-                if (!sym) continue
-                if (attr === "filled") d.fill.setTarget(this.filled && sym.hasFill ? 1 : 0)
-                else d.slash.setTarget(this.slashed && sym.hasSlash ? 1 : 0)
-            }
+            this._morph()
         } else if (attr === "activity") {
             const a = this.activity
             if (a) {
@@ -101,21 +98,31 @@ export class SolsticeSymbol extends Element {
         this._kick()
     }
 
+    // The symbol asked for, and its state: from the name ("bell.slash.fill") or the attributes.
+    _is() { return resolveName(this.name, SYMBOLS) }
     _state() {
-        return { filled: this.filled, slashed: this.slashed, value: this.value }
+        const is = this._is()
+        return { filled: this.filled || is.fill, slashed: this.slashed || is.slash, value: this.value }
+    }
+    // The state into the drawing shown (one on its way out keeps its own).
+    _morph() {
+        const { sym } = this._front.groups, st = this._state()
+        if (!sym) return
+        this._front.fill.setTarget(st.filled && sym.hasFill ? 1 : 0)
+        this._front.slash.setTarget(st.slashed && sym.hasSlash ? 1 : 0)
     }
     _init() {
         const now = performance.now() / 1000
         this._front = this._a
         this._back = this._b
-        this._a.setName(this.name, this._state(), now)
+        this._a.setName(this._is().base, this._state(), now)
         this._a.presence.jump(1)
         this._b.presence.jump(0)
-        this._shown = this.name
+        this._shown = this._is().base
     }
     _replace(now) {
-        const name = this.name
-        if (name === this._shown) return
+        const name = this._is().base
+        if (name === this._shown) return this._morph() // bell to bell.fill: the same symbol
         this._shown = name
         const out = this._front
         this._front = this._back
@@ -166,7 +173,7 @@ export class SolsticeSymbol extends Element {
         if (!this._rendered) {
             // Attributes arrive one by one when the element upgrades: start from the final state.
             this._rendered = true
-            for (const d of [this._a, this._b]) if (d.name) d.setName(d.name, this._state(), now)
+            for (const d of [this._front]) if (d.name) d.setName(d.name, this._state(), now)
             this._emphasis.jump(this.emphasized ? Number(this.getAttribute("emphasis") || 1.2) : 1)
         }
         const scale = SCALES[this.getAttribute("scale") || "medium"] || 1
@@ -192,7 +199,7 @@ export class SolsticeSymbol extends Element {
             if (d.updateLevels(value, sweep, now)) fading = true
             const w = d.width(square)
             const s = d.leaving && d.leaveStyle === "upUp" ? 1 + 0.4 * (1 - p) : 0.5 + 0.5 * p
-            const frag = drawingSvg(d, { square, color, rendering, palette, value, sweep, drawClock,
+            const frag = drawingSvg(d, { square, color, rendering, palette, paint: (c) => `var(--solstice-${c}, ${COLORS[c]})`, value, sweep, drawClock,
                                          stroke: STROKE / scale, now, id: this._id + (d === this._a ? "a" : "b") })
             inner += `<g opacity="${r3(clamp01(p))}" transform="translate(${r3((W - w) / 2)} 0) ${scaleAbout(s, w / 2, 50)}">${frag}</g>`
         }

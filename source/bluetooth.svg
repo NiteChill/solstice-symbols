@@ -1,6 +1,5 @@
-<!-- Bluetooth: the rune as one line, its two points softly rounded, the arms ending short of
-     the stem's ends.
-     No slash: any diagonal runs along the rune's arms; show off by dimming. -->
-<svg viewBox="20 0 60 100">
-  <polyline points="28.72,28.16 70.16,67.36 50,87.52 50,12.48 70.16,32.64 28.72,71.84" data-round="0 0.22 0.19 0.19 0.22 0"/>
+<!-- Bluetooth: the rune as one line, its two points softly rounded, the arms ending short of the
+     stem's ends. No slash: any diagonal runs along the rune's arms; show off by dimming. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 0 60 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 28.72 28.16 L 68.763 66.039 A 1.87 1.87 0 0 1 68.8 68.72 L 52.757 84.763 A 1.615 1.615 0 0 1 50 83.621 L 50 16.379 A 1.615 1.615 0 0 1 52.757 15.237 L 68.8 31.28 A 1.87 1.87 0 0 1 68.763 33.961 L 28.72 71.84"/>
 </svg>

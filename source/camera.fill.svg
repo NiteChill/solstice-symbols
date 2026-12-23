@@ -1,0 +1,4 @@
+<!-- Fill: solid, the lens cut. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 16.75 28 L 27.658 28 A 2.125 2.125 0 0 0 29.577 26.789 L 33.562 18.421 A 1.615 1.615 0 0 1 35.02 17.5 L 64.98 17.5 A 1.615 1.615 0 0 1 66.438 18.421 L 70.423 26.789 A 2.125 2.125 0 0 0 72.342 28 L 83.25 28 A 8.5 8.5 0 0 1 91.75 36.5 L 91.75 72.65 A 9.35 9.35 0 0 1 82.4 82 L 17.6 82 A 9.35 9.35 0 0 1 8.25 72.65 L 8.25 36.5 A 8.5 8.5 0 0 1 16.75 28 Z M 33 54 A 17 17 0 1 0 67 54 A 17 17 0 1 0 33 54 Z" fill="#111" fill-rule="evenodd"/>
+</svg>

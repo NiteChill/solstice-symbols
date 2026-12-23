@@ -1,16 +1,11 @@
-# The symbols whose shapes are computed, not drawn point by point: cut-outs (one shape passing
-# behind another), the compose icon's opening, the music note's head. Each recipe builds its
-# shapes from simple parts with booleans and writes the resulting paths into source/.
+# The few symbols whose shapes are computed, not drawn: the compose icon's opening, the music
+# note's head, the phone. Each recipe builds its shapes from simple parts with booleans and writes
+# the resulting paths into source/. (A shape passing behind another is not one of these: that is
+# the setting "cutBy", made by the build.)
 #
 #   python3 -m venv ~/.cache/solstice-venv && ~/.cache/solstice-venv/bin/pip install shapely
 #   ~/.cache/solstice-venv/bin/python tools/shapes.py [name ...]    (no name: all)
 #   node tools/build.js
-#
-# A cut-out is never a mask: the back part's real outline (a stroke buffered by half a stroke,
-# round caps and joins) minus the front (its inside too, for a closed front) grown by the gap,
-# flattened into one shape, then opened by R (shrink by R, grow by R) so only the corners the
-# cut made get rounded. The computed paths replace, in order, the long `d` attributes of the
-# symbol's source (its hand-drawn parts are left alone).
 import math, os, re, sys
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
@@ -50,11 +45,6 @@ def band(geom):
     return geom.buffer(H, quad_segs=Q)
 
 
-def cut(back, front, gap):
-    g = back.difference(front.buffer(gap, quad_segs=Q))
-    return g.buffer(-R, quad_segs=Q).buffer(R, quad_segs=Q)
-
-
 def F(v):
     return ("%.2f" % v).rstrip('0').rstrip('.')
 
@@ -69,81 +59,6 @@ def path(g):
             c = list(r.coords)[:-1]
             out.append("M " + " L ".join("%s %s" % (F(x), F(y)) for x, y in c) + " Z")
     return " ".join(out)
-
-
-def rr(x, y, w, h, r):
-    """A rounded rect as M L C path data (corners as cubics)."""
-    k = 0.5523 * r
-    return ("M %s %s L %s %s C %s %s %s %s %s %s L %s %s C %s %s %s %s %s %s L %s %s C %s %s %s %s %s %s L %s %s C %s %s %s %s %s %s Z" % tuple(map(F, (
-        x + r, y, x + w - r, y, x + w - r + k, y, x + w, y + r - k, x + w, y + r, x + w, y + h - r, x + w, y + h - r + k, x + w - r + k, y + h, x + w - r, y + h,
-        x + r, y + h, x + r - k, y + h, x, y + h - r + k, x, y + h - r, x, y + r, x, y + r - k, x + r - k, y, x + r, y))))
-
-
-# The cloud of partly cloudy and night cloud (its ink and inside hide what's behind it).
-CLOUD = "M 24.72 87.34 C 15.36 87.34 9.12 81.1 9.12 72.52 C 9.12 64.72 14.58 58.87 22.38 58.09 C 24.33 48.34 31.74 42.1 41.1 42.1 C 50.85 42.1 58.26 48.73 59.82 58.09 C 67.23 59.26 72.3 65.11 72.3 72.91 C 72.3 81.1 66.06 87.34 57.48 87.34 Z"
-
-
-def cloud_sun():
-    # the sun's ring, (65, 38) r 15, behind the cloud at a gap of 7
-    cloud = band(Polygon(flat(CLOUD)))
-    return [path(cut(band(Point(65, 38).buffer(15, quad_segs=Q).exterior), cloud, 7))]
-
-
-def cloud_moon():
-    # the set's moon (outer circle r 38, bitten by r 31 through its two tips), scaled 0.58 and
-    # centred at (70, 33), behind the cloud at a gap of 7
-    cloud = band(Polygon(flat(CLOUD)))
-    MS = .58
-    M = lambda p: (70 + (p[0] - 50) * MS, 33 + (p[1] - 50) * MS)
-    T1, T2 = (47.095, 12.111), (86.926, 58.971)
-    mx, my = (T1[0] + T2[0]) / 2, (T1[1] + T2[1]) / 2
-    dx, dy = T2[0] - T1[0], T2[1] - T1[1]
-    q = math.hypot(dx, dy)
-    hg = math.sqrt(31 * 31 - (q / 2) ** 2)
-    ux, uy = -dy / q, dx / q
-    cB = max(((mx + ux * hg, my + uy * hg), (mx - ux * hg, my - uy * hg)), key=lambda c: math.hypot(c[0] - 50, c[1] - 50))
-    cres = Point(*M((50, 50))).buffer(38 * MS, quad_segs=128).difference(Point(*M(cB)).buffer(31 * MS, quad_segs=128))
-    return [path(cut(band(cres.exterior), cloud, 7))]
-
-
-def person_2():
-    # the person behind (outline: its body's stroke; fill: its body whole) cut by the front
-    # person (head and body, insides included) at a gap of 5
-    body = "M 20 78 C 20 65 33 58 50 58 C 67 58 80 65 80 78 C 80 81.3 77.3 84 74 84 L 26 84 C 22.7 84 20 81.3 20 78 Z"
-
-    def tf(d, s, dx, dy):
-        o = []; isx = True
-        for t in d.split():
-            if t.isalpha(): o.append(t); isx = True; continue
-            v = float(t); o.append(str((50 + (v - 50) * s + dx) if isx else (84 + (v - 84) * s + dy))); isx = not isx
-        return " ".join(o)
-    fb = Polygon(flat(tf(body, .85, -13, -4)))
-    bb = Polygon(flat(tf(body, .7, 24, -12)))
-    front = unary_union([Point(37, 34.1).buffer(11.9 + H, quad_segs=Q), band(fb)])
-    return [path(cut(band(bb.exterior), front, 5)), path(cut(band(bb), front, 5))]
-
-
-def shuffle():
-    # the lower path passing under the upper one, at a gap of 4.25
-    back = LineString(flat("M 12 70 L 24 70 C 40 70 46 30 62 30 L 85 30"))
-    front = LineString(flat("M 12 30 L 24 30 C 40 30 46 70 62 70 L 85 70"))
-    return [path(cut(band(back), band(front), 4.25))]
-
-
-def square_on_square():
-    # the square behind, whole, hidden by the front one at a gap of 5
-    front = Polygon(flat(rr(32.25, 32.25, 55.5, 55.5, 12)))
-    back = Polygon(flat(rr(12.25, 12.25, 55.5, 55.5, 12)))
-    return [path(cut(band(back.exterior), band(front), 5))]
-
-
-def bell_badge():
-    # the bell (outline: its stroke; fill: whole), 2.5 up, cut by the badge (75, 19.5) r 9 at a
-    # gap of 5
-    bell = "M 48.6 24.06 C 60.64 24.06 68.38 33.52 68.38 45.56 L 68.38 57.6 C 68.38 63.62 71.82 67.92 76.12 71.36 C 78.27 73.08 77.41 75.66 74.83 75.66 L 22.37 75.66 C 19.79 75.66 18.93 73.08 21.08 71.36 C 25.38 67.92 28.82 63.62 28.82 57.6 L 28.82 45.56 C 28.82 33.52 36.56 24.06 48.6 24.06 Z"
-    bp = Polygon([(x, y - 2.5) for x, y in flat(bell)])
-    badge = Point(75, 19.5).buffer(9, quad_segs=Q)
-    return [path(cut(band(bp.exterior), badge, 5)), path(cut(band(bp), badge, 5))]
 
 
 def square_and_pencil():
@@ -161,7 +76,7 @@ def square_and_pencil():
     w = 6 + 7
     P = lambda s, o: (T[0] + u[0] * s + n[0] * o, T[1] + u[1] * s + n[1] * o)
     strip = Polygon([P(0, -w), P(120, -w), P(120, w), P(0, w)])
-    return [path(cut(square, strip, 0))]
+    return [path(square.difference(strip).buffer(-R, quad_segs=Q).buffer(R, quad_segs=Q))]
 
 
 def music_note():
@@ -295,12 +210,6 @@ SOFT_IN = 2.4
 SOFT_HOLE = 0.9
 
 RECIPES = {
-    "cloud.sun": cloud_sun,
-    "cloud.moon": cloud_moon,
-    "person.2": person_2,
-    "shuffle": shuffle,
-    "square.on.square": square_on_square,
-    "bell.badge": bell_badge,
     "square.and.pencil": square_and_pencil,
     "music.note": music_note,
     "phone": phone,
@@ -308,14 +217,16 @@ RECIPES = {
 
 
 def write(name, paths):
-    p = os.path.join(ROOT, "source", name + ".svg")
-    s = open(p).read()
-    longs = list(re.finditer(r' d="([^"]{400,})"', s))
+    """The computed paths replace, in order, the long `d`s of <name>.svg, then <name>.fill.svg."""
+    files = [p for p in (os.path.join(ROOT, "source", name + e) for e in (".svg", ".fill.svg")) if os.path.exists(p)]
+    texts = [open(p).read() for p in files]
+    longs = [(k, m) for k, s in enumerate(texts) for m in re.finditer(r' d="([^"]{400,})"', s)]
     if len(longs) != len(paths):
         sys.exit("%s: %d computed paths in the source, the recipe makes %d" % (name, len(longs), len(paths)))
-    for m, new in reversed(list(zip(longs, paths))):
-        s = s[:m.start(1)] + new + s[m.end(1):]
-    open(p, "w").write(s)
+    for (k, m), new in reversed(list(zip(longs, paths))):
+        texts[k] = texts[k][:m.start(1)] + new + texts[k][m.end(1):]
+    for p, s in zip(files, texts):
+        open(p, "w").write(s)
 
 
 if __name__ == "__main__":

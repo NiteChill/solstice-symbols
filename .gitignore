@@ -1,5 +1,5 @@
 # generated locally (node tools/build.js)
-build/
+preview/
 __pycache__/
 # local tools: the explorer and its server, the review sheet, notes
 web/explorer/
@@ -10,3 +10,4 @@ sheet.qml
 DIRECTION.md
 CLAUDE.md
 .claude/
+node_modules/

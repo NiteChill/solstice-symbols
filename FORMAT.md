@@ -1,4 +1,4 @@
-# The symbols format (format 4)
+# The symbols format (format 5)
 
 `web/symbols.json` is the contract between the symbols and every renderer: the QML one
 (`qml/`), the web one (`web/solstice-symbol.js`) and any other (the Rust one for Slint, next).
@@ -15,12 +15,20 @@ on the text's cap-height centre. Every path is in these units, absolute commands
 
 | field | meaning |
 | --- | --- |
-| `format` | 4 (4: `grow` is a number, a solid polygon's corners rounded by a third of a stroke; rects at least 18 % round; 3: the square slot, see `wide`; 2: the `x` meter grows its right corners from small, the `length` meter, `knock`). Bumped on any change a renderer must follow. |
+| `format` | 5 (5: `poly`, `when`, `inset`, `gap` and the `cut` meter are gone, `grow` is 0 or 1; parts have a `name` and may have a `color`; `colors`; 4: `grow` a number; 3: the square slot, see `wide`; 2: the `x` meter's corners, the `length` meter, `knock`). Bumped on any change a renderer must follow. |
 | `unitsPerEm` | 100. |
-| `stroke` | 8.5: the one stroke width, in units, at the medium scale. |
+| `stroke` | 8.5: the usual stroke width, in units, at the medium scale (a part's `widthMul` multiplies it). |
 | `capHeight` | 0.7275 em: the cap height of Allo, the text the symbols sit with. |
 | `scales` | `{ small: 0.783, medium: 1, large: 1.29 }`: the size factor of each scale. At a scale `k` the symbol is drawn `k` times larger and its stroke is `stroke / k` units (so it stays the text's weight). |
+| `colors` | the default shade of each colour name a part can have. |
 | `symbols` | name → symbol. A name, and later its code point, never changes once given. |
+
+## Names
+
+A name may carry its state: `bell.fill`, `bell.slash`, `bell.slash.fill` (always in that order).
+Look for a symbol of the exact name first; if there is none, take off `.fill`, then `.slash`, and show
+what is left filled / slashed, only if it has that variant. Going from `bell` to `bell.fill` is a
+change of state, not of symbol. `bell.circle` and `bell.square` are symbols of their own.
 
 ## A symbol
 
@@ -40,27 +48,23 @@ Common fields:
 
 | field | meaning |
 | --- | --- |
-| `type` | `path` (`d`), `poly` (`points`, `closed`, `round`), `circle` (`cx cy r`), `rect` (`x y w h rx`). |
+| `name` | the layer it was drawn in (`body`, `clapper`), "" when unnamed: for motion by layer. |
+| `type` | `path` (`d`), `circle` (`cx cy r`), `rect` (`x y w h rx`). |
 | `kind` | `stroke` (a line of the stroke width, round caps and joins), `solid` (filled), `erase` (cuts the parts under it, see below). |
-| `grow` | solids only: `0` = the exact shape; otherwise the solid grows by half a stroke all round, its corners rounded by `grow` × half a stroke. `1` (paths, rects, circles, every fill variant, so it meets its outline's edge): stroked with the stroke width, round joins. Below 1 (`0.6667`, a solid polygon that isn't a fill variant): the polygon is first pushed out by `(1 − grow)` × half a stroke with sharp (mitred) corners, an outside fillet growing by as much (a sharp corner staying sharp), an inside one shrinking by as much; then stroked with `grow` × the stroke width, round joins. Same size either way; only the sharp corners differ. |
+| `grow` | solids only: `0` = the exact shape; `1` = also stroked with its stroke width, round joins (it grows by half of it all round, corners rounded). |
 | `rule` | fill rule of a solid: `nonzero` or `evenodd`. |
 | `widthMul` | the stroke width multiplier of this part (1, or e.g. 0.7 for thinner rain). |
 | `layer` | 1 primary, 2 secondary, 3 tertiary (hierarchical and palette rendering). |
 | `level` | 0 = always lit; 1..levels = lit by the value. |
 | `variant` | `""` always; `outline` (shown when not filled); `fill` (shown when filled); `slash` (the slash, drawn on top when slashed); `unslashed` (shown when not slashed). |
+| `color` | optional: a colour name (see `colors`), used by the multicolor rendering. |
 | `tone` | `"dim"`: always at alpha 0.25 (a battery saver's charge). |
-| `when` | `"full"`: shown only when there is no value or it's ≥ 0.995. |
 | `knock` | `true` when set: a mark knocked out of the container it sits in (see Drawing). |
-| `inset`, `gap` | rects and circles only: shrink by `inset × stroke + gap` on every side (the radius too). |
 | `meter` | see Meters. |
 
 ## Geometry (qml/geometry.js)
 
 - **path**: `d` as is.
-- **poly**: the points joined by lines, every corner filleted. `round` is one value or one per
-  point, in strokes: the fillet radius on the centre line is `round × stroke` (so the outer edge
-  is rounded by that plus half a stroke, the inner by that minus half). A fillet shrinks where
-  a segment is too short to hold it. `closed` closes it.
 - **circle**: a circle.
 - **rect**: a rounded rect whose corners are continuous ("squircle", smoothing 0.6, Figma's
   construction) when there's room, plain arcs when the corner can't reach `1.6 × r` along each
@@ -75,36 +79,36 @@ Common fields:
   width `2r`; from there it is the plain rect. When the edge passes left of the left corners'
   arcs (width under `r + fillet`), each fillet is a circle tangent to the edge and inside the
   arc.
-- `cut` (rect): the rect clipped at `x + w × value` by a straight edge (a battery's charge).
 - `length` (a `path` from a `<line>`, with `line: [x1, y1, x2, y2]` and `span: [l0, l1]`): a
   ray keeps its start and direction; its length is `l0 + (l1 - l0) × value` (0: a dot, drawn as
   a hair-long line so the round caps make it). With no value it stays as drawn (`d`).
-- `turn` (`poly` or `path`, with `pivot: [x, y]` and `sweep: [a0, a1]` in degrees): the part
+- `turn` (`path`, with `pivot: [x, y]` and `sweep: [a0, a1]` in degrees): the part
   turns about `pivot` by `a0 + (a1 - a0) × value` degrees (clockwise, y down). With no value it
-  stays as drawn. A turned `path` uses only M L C A Z with circular arcs.
+  stays as drawn. It uses only M L C A Z with circular arcs.
 
 ## Drawing
 
 1. Group the parts like the QML does: by `kind, layer, level, variant, widthMul, rule, grow,
-   tone, when`, keeping first-seen order, in three sets: the base (not erase, not slash), the
+   tone, color`, keeping first-seen order, in three sets: the base (not erase, not slash), the
    slash (`variant: "slash"`) and the erase parts. Each group is one path (its parts' paths
    joined), so a stroke crossing itself, or a solid's fill under its own grow stroke, never
    doubles up.
 2. Each base group is drawn in its layer's colour at the alpha
-   `layer × level × tone × when × variant`, the group composited as one piece (flattened, then
+   `layer × level × tone × variant`, the group composited as one piece (flattened, then
    faded):
    - layer: hierarchical rendering 1 / 0.5 / 0.25 for layers 1 / 2 / 3; else 1. Palette
-     rendering gives each layer its own colour; monochrome uses one.
+     rendering gives each layer its own colour; multicolor gives a part with a `color` that
+     colour, the rest the symbol's; monochrome uses one.
    - level: 1 when lit; when unlit, 0.25 (`unlit: "dim"`) or 0 (`"hide"`). A level `L` of `n`
      is lit when there's no value, or when `value > (L - 1) / n`.
-   - tone: 0.25 for `dim`, else 1. when: 0 if `when: "full"` and the value is under 0.995.
+   - tone: 0.25 for `dim`, else 1.
    - variant: `outline` 1 - fill, `fill` fill, `unslashed` 1 - slash, else 1 (fill and slash
      run 0 → 1 as the state changes: 0 or 1 at rest).
 3. The erase groups cut the base: everything under them is removed along a line of width
    `stroke × widthMul + 2 × 0.4 × (8.5 + stroke)` (a slash's gap on each side). A `slash`
    erase only cuts when slashed (and grows with the slash when animated).
 4. Knock groups (`knock: true`: a mark inside a filled container) are grouped apart, like
-   erase. In monochrome they cut the base exactly (the part's own width, no gap; a solid by
+   erase. In monochrome and multicolor they cut the base exactly (the part's own width, no gap; a solid by
    its fill and grow), as strongly as their variant shows (`variant` alpha). In hierarchical
    and palette rendering they don't cut: they're drawn over the base in their own layer, at
    `layer × variant`. A `fill` knock grows with the fill like the rest of its variant.

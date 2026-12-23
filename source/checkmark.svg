@@ -1,4 +1,4 @@
 <!-- Check: a short stroke and a long one, the turn softly rounded. -->
-<svg viewBox="12 0 76 100">
-  <polyline points="22,53 41,72 78,29" data-round="0 0.25 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 0 76 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 22 53 L 39.38 70.38 A 2.125 2.125 0 0 0 42.494 70.264 L 78 29"/>
 </svg>

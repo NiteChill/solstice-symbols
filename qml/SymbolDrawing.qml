@@ -14,8 +14,9 @@ Item {
     property real stroke: Geo.STROKE      // units (100 = 1 em)
     property real unit: 0.13                 // px per unit
     property color color: "white"
-    property string rendering: "monochrome"  // monochrome | hierarchical | palette
+    property string rendering: "monochrome"  // monochrome | hierarchical | palette | multicolor
     property var palette: []
+    property var colors: ({})                // multicolor: shades by name, over Geo.COLORS
     property bool filled: false
     property bool slashed: false
     property real value: -1                  // levels and meters, 0-1; below 0 = every level lit
@@ -79,11 +80,11 @@ Item {
         const order = []
         if (sym) {
             for (const p of sym.parts) {
-                const key = [p.kind, p.layer, p.level, p.variant, p.widthMul, p.rule, p.grow, p.tone || "", p.when || ""].join("|")
+                const key = [p.kind, p.layer, p.level, p.variant, p.widthMul, p.rule, p.grow, p.tone || "", p.color || ""].join("|")
                 const into = p.kind === "erase" ? erase : p.knock ? knock : p.variant === "slash" ? top : base
                 if (!into[key]) {
                     into[key] = { kind: p.kind, layer: p.layer, level: p.level, variant: p.variant, knock: !!p.knock,
-                                  widthMul: p.widthMul, rule: p.rule, grow: p.grow, tone: p.tone || "", when: p.when || "", parts: [] }
+                                  widthMul: p.widthMul, rule: p.rule, grow: p.grow, tone: p.tone || "", color: p.color || "", parts: [] }
                     order.push([into, key])
                 }
                 into[key].parts.push(p)
@@ -151,9 +152,11 @@ Item {
             return 1 - slashSpring.value
         return 1
     }
-    function layerColor(layer) {
-        if (rendering === "palette" && palette && palette[layer - 1] !== undefined)
-            return Qt.color(palette[layer - 1])
+    function layerColor(group) {
+        if (rendering === "palette" && palette && palette[group.layer - 1] !== undefined)
+            return Qt.color(palette[group.layer - 1])
+        if (rendering === "multicolor" && group.color)
+            return Qt.color((colors && colors[group.color]) || Geo.COLORS[group.color])
         return drawing.color
     }
     function layerAlpha(layer) {
@@ -177,7 +180,7 @@ Item {
                     readonly property var plan: drawing.drawPlan[index] || null
                     host: drawing
                     trimEnd: group.kind === "stroke" ? drawing.minJerk(drawT) : 1
-                    opacity: layerAlpha * levelAlpha * toneAlpha * whenAlpha * drawing.variantAlpha(group.variant) * (group.kind === "solid" ? Math.min(1, drawT * 2.5) : 1)
+                    opacity: layerAlpha * levelAlpha * toneAlpha * drawing.variantAlpha(group.variant) * (group.kind === "solid" ? Math.min(1, drawT * 2.5) : 1)
                     pop: group.kind === "solid" && drawT < 1 ? drawing.popScale(drawT) : 1
                     popX: plan ? plan.cx : 50
                     popY: plan ? plan.cy : 50

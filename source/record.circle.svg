@@ -1,15 +1,10 @@
-<!-- Record: a ring and a solid dot inside it, apart.
-     Fill: the container solid (secondary), the mark knocked out of it (drawn in full in
-     hierarchical and palette rendering). -->
-<svg viewBox="0 0 100 100">
-  <g data-variant="outline">
+<!-- Record: a ring and a solid dot inside it, apart. Fill: the container solid (secondary), the
+     mark knocked out of it (drawn in full in hierarchical and palette rendering). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <g id="circle">
     <circle cx="50" cy="50" r="41"/>
-    <circle cx="50" cy="50" r="19" data-kind="solid" data-grow="0"/>
   </g>
-  <g data-variant="fill">
-    <circle data-kind="solid" data-layer="secondary" cx="50" cy="50" r="41"/>
-    <g data-knock="">
-      <circle cx="50" cy="50" r="19" data-kind="solid" data-grow="0"/>
-    </g>
+  <g id="mark">
+    <circle cx="50" cy="50" r="19" fill="#111" stroke="none"/>
   </g>
 </svg>

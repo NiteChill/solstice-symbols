@@ -1,0 +1,7 @@
+{
+  "layers": {
+    "body": { "cutBy": { "layer": "badge", "gap": 5 } },
+    "clapper": { "level": "secondary" },
+    "badge": { "color": "red" }
+  }
+}

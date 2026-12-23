@@ -1,5 +1,5 @@
 <!-- Zoom out: the search lens with a minus inside. -->
-<svg viewBox="8 0 84 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="44" cy="44" r="26"/>
   <line x1="62.4" y1="62.4" x2="83" y2="83"/>
   <line x1="35" y1="44" x2="53" y2="44"/>

@@ -1,17 +1,19 @@
-<!-- Speaker: a small box and a horn that flares like a real one, three short waves (18 apart, so it fits the square) well clear
-     of the mouth and of each other (ends on one line through their centre), on the secondary
-     layer: lighter in hierarchical rendering. Levels show the
-     waves (unlit ones are gone, not dimmed); muted = slash, the waves fade. Fill: the body solid. -->
-<svg viewBox="0 0 100 100" data-unlit="hide">
-  <path data-variant="outline" d="M 4.25 50 L 4.25 41.5 C 4.25 37.9 6.9 35.5 10.25 35.5 L 18.5 35.5 C 20.42 35.5 21.98 34.7 23.35 33.4 C 27.19 29.6 31.31 25.3 34.51 21.3 C 36.71 18.6 40 18.4 40 22.5 L 40 77.5 C 40 81.6 36.71 81.4 34.51 78.7 C 31.31 74.7 27.19 70.4 23.35 66.6 C 21.98 65.3 20.42 64.5 18.5 64.5 L 10.25 64.5 C 6.9 64.5 4.25 62.1 4.25 58.5 Z"/>
-  <path data-variant="fill" data-kind="solid" d="M 4.25 50 L 4.25 41.5 C 4.25 37.9 6.9 35.5 10.25 35.5 L 18.5 35.5 C 20.42 35.5 21.98 34.7 23.35 33.4 C 27.19 29.6 31.31 25.3 34.51 21.3 C 36.71 18.6 40 18.4 40 22.5 L 40 77.5 C 40 81.6 36.71 81.4 34.51 78.7 C 31.31 74.7 27.19 70.4 23.35 66.6 C 21.98 65.3 20.42 64.5 18.5 64.5 L 10.25 64.5 C 6.9 64.5 4.25 62.1 4.25 58.5 Z"/>
-  <g data-variant="unslashed" data-layer="secondary">
-    <path data-level="1" d="M 56.807 39.076 A 23.5 23.5 0 0 1 56.807 60.924"/>
-    <path data-level="2" d="M 72.744 30.709 A 41.5 41.5 0 0 1 72.744 69.291"/>
-    <path data-level="3" d="M 88.681 22.342 A 59.5 59.5 0 0 1 88.681 77.658"/>
+<!-- Speaker: a small box and a horn that flares like a real one, three short waves (18 apart, so
+     it fits the square) well clear of the mouth and of each other (ends on one line through
+     their centre), on the secondary layer: lighter in hierarchical rendering. Levels show the
+     waves (unlit ones are gone, not dimmed); muted = slash, the waves fade. Fill: the body
+     solid. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <path d="M 4.25 50 L 4.25 41.5 C 4.25 37.9 6.9 35.5 10.25 35.5 L 18.5 35.5 C 20.42 35.5 21.98 34.7 23.35 33.4 C 27.19 29.6 31.31 25.3 34.51 21.3 C 36.71 18.6 40 18.4 40 22.5 L 40 77.5 C 40 81.6 36.71 81.4 34.51 78.7 C 31.31 74.7 27.19 70.4 23.35 66.6 C 21.98 65.3 20.42 64.5 18.5 64.5 L 10.25 64.5 C 6.9 64.5 4.25 62.1 4.25 58.5 Z"/>
   </g>
-  <g data-variant="slash">
-    <line x1="0" y1="15" x2="56" y2="85"/>
-    <line x1="0" y1="15" x2="56" y2="85" data-kind="erase"/>
+  <g id="wave1">
+    <path d="M 56.807 39.076 A 23.5 23.5 0 0 1 56.807 60.924"/>
+  </g>
+  <g id="wave2">
+    <path d="M 72.744 30.709 A 41.5 41.5 0 0 1 72.744 69.291"/>
+  </g>
+  <g id="wave3">
+    <path d="M 88.681 22.342 A 59.5 59.5 0 0 1 88.681 77.658"/>
   </g>
 </svg>

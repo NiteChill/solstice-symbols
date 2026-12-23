@@ -1,15 +1,10 @@
-<!-- Done: a ring and a checkmark inside it.
-     Fill: the container solid (secondary), the mark knocked out of it (drawn in full in
-     hierarchical and palette rendering). -->
-<svg viewBox="0 0 100 100">
-  <g data-variant="outline">
+<!-- Done: a ring and a checkmark inside it. Fill: the container solid (secondary), the mark
+     knocked out of it (drawn in full in hierarchical and palette rendering). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <g id="circle">
     <circle cx="50" cy="50" r="41"/>
-    <polyline points="32,51 45,64 69,37" data-round="0 0.25 0"/>
   </g>
-  <g data-variant="fill">
-    <circle data-kind="solid" data-layer="secondary" cx="50" cy="50" r="41"/>
-    <g data-knock="">
-      <polyline points="32,51 45,64 69,37" data-round="0 0.25 0"/>
-    </g>
+  <g id="mark">
+    <path d="M 32 51 L 43.406 62.406 A 2.125 2.125 0 0 0 46.497 62.316 L 69 37"/>
   </g>
 </svg>

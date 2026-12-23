@@ -7,7 +7,7 @@
 //
 // The shapes come from the shell's geometry (geometry.js, generated from qml/geometry.js) and the
 // data (symbols.js / symbols.json, FORMAT.md), so every outline matches the shell's.
-import { SCALES, STROKE, boxAt, slotAt, eraseWidth, groupPath, flatten } from "./geometry.js"
+import { SCALES, STROKE, COLORS, resolveName, boxAt, slotAt, eraseWidth, groupPath, flatten } from "./geometry.js"
 import { DATA } from "./symbols.js"
 import { Spring } from "./spring.js"
 
@@ -35,7 +35,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
 const scaleAbout = (s, x, y) => `translate(${r3(x)} ${r3(y)}) scale(${r3(s)}) translate(${r3(-x)} ${r3(-y)})`
 
 // A symbol's parts grouped as the QML groups them (kind, layer, level, variant, width, rule,
-// grow, tone, when): the base (under the erase), the slash (on top) and the erase.
+// grow, tone, colour): the base (under the erase), the slash (on top) and the erase.
 const groupCache = new Map()
 function groupsOf(name) {
     if (groupCache.has(name)) return groupCache.get(name)
@@ -45,10 +45,10 @@ function groupsOf(name) {
         for (const p of sym.parts) {
             const into = p.kind === "erase" ? erase : p.knock ? knock : p.variant === "slash" ? top : base
             const key = (into === erase ? "e" : into === knock ? "k" : into === top ? "t" : "b")
-                + [p.kind, p.layer, p.level, p.variant, p.widthMul, p.rule, p.grow, p.tone || "", p.when || ""].join("|")
+                + [p.kind, p.layer, p.level, p.variant, p.widthMul, p.rule, p.grow, p.tone || "", p.color || ""].join("|")
             if (!index[key]) {
                 index[key] = { kind: p.kind, layer: p.layer, level: p.level, variant: p.variant, widthMul: p.widthMul,
-                               rule: p.rule, grow: p.grow, tone: p.tone || "", when: p.when || "", knock: !!p.knock, parts: [] }
+                               rule: p.rule, grow: p.grow, tone: p.tone || "", color: p.color || "", knock: !!p.knock, parts: [] }
                 into.push(index[key])
             }
             index[key].parts.push(p)
@@ -71,8 +71,6 @@ class Drawing {
         this.leaveStyle = "downUp"
         this.lit = []
         this.level = []   // per base group: { from, to, t0, dur }
-        this.met = []
-        this.when = []
         this.plan = null
         this.planFill = -1
     }
@@ -84,8 +82,6 @@ class Drawing {
         this.slash.jump(st.slashed && sym && sym.hasSlash ? 1 : 0)
         this.lit = base.map((g) => this.levelLit(g.level, st.value, -1))
         this.level = base.map((g, i) => { const a = this.lit[i] ? 1 : this.unlitAlpha(); return { from: a, to: a, t0: now, dur: 0 } })
-        this.met = base.map((g) => g.when !== "full" || st.value < 0 || st.value >= 0.995)
-        this.when = this.met.map((m) => ({ from: m ? 1 : 0, to: m ? 1 : 0, t0: now, dur: 0 }))
         this.plan = null
     }
     setPresence(on) {
@@ -116,12 +112,7 @@ class Drawing {
                 const delay = LEVEL_STAGGER * Math.max(0, lit ? g.level - 1 : n - g.level)
                 this.level[i] = { from: animAt(this.level[i], now), to: lit ? 1 : this.unlitAlpha(), t0: now + delay, dur: LEVEL_FADE }
             }
-            const met = g.when !== "full" || value < 0 || value >= 0.995
-            if (met !== this.met[i]) {
-                this.met[i] = met
-                this.when[i] = { from: animAt(this.when[i], now), to: met ? 1 : 0, t0: now, dur: LEVEL_FADE }
-            }
-            if (now < this.level[i].t0 + this.level[i].dur || now < this.when[i].t0 + this.when[i].dur) running = true
+            if (now < this.level[i].t0 + this.level[i].dur) running = true
         })
         return running
     }
@@ -169,7 +160,7 @@ function animAt(a, now) {
 }
 
 // One group as an SVG path: a stroke, or a solid (grown by a stroke around it unless
-// data-grow="0"), at an alpha; a translucent group is one element, so it fades as one piece.
+// grow 0), at an alpha; a translucent group is one element, so it fades as one piece.
 function pathEl(g, d, color, stroke, trim, alpha, transform) {
     const w = r3(g.kind === "erase" ? eraseWidth(stroke * g.widthMul) : stroke * g.widthMul)
     let el
@@ -184,19 +175,20 @@ function pathEl(g, d, color, stroke, trim, alpha, transform) {
 }
 
 // One drawing as an SVG fragment in its own units (x from 0 to its width, y 0-100).
-// o: { color, rendering, palette, value, sweep, drawClock, stroke, now, id }
+// o: { color, rendering, palette, paint (a colour name's paint), value, sweep, drawClock, stroke, now, id }
 function drawingSvg(dr, o) {
     const { sym, base, top, erase, knock } = dr.groups
     if (!sym) return ""
     const box = boxAt(sym)
     const fill = dr.fill.value, slash = dr.slash.value
-    const ink = (layer) => o.rendering === "palette" && o.palette && o.palette[layer - 1] ? o.palette[layer - 1] : o.color
+    const ink = (g) => o.rendering === "palette" && o.palette && o.palette[g.layer - 1] ? o.palette[g.layer - 1]
+        : o.rendering === "multicolor" && g.color ? o.paint(g.color) : o.color
     const layerAlpha = (layer) => o.rendering === "hierarchical" ? LAYER_ALPHA[layer - 1] : 1
     const plan = o.drawClock >= 0 ? dr.drawPlan(o.stroke) : null
     let body = ""
     base.forEach((g, i) => {
         let alpha = layerAlpha(g.layer) * animAt(dr.level[i], o.now) * (g.tone === "dim" ? DIM : 1)
-            * animAt(dr.when[i], o.now) * dr.variantAlpha(g.variant)
+            * dr.variantAlpha(g.variant)
         let trim = 1, transform = ""
         if (plan) {
             const p = plan[i]
@@ -212,7 +204,7 @@ function drawingSvg(dr, o) {
         if (!d) return
         // The fill grows into its outline.
         if (g.variant === "fill") transform = (transform ? transform + " " : "") + scaleAbout(0.82 + 0.18 * fill, box.x0 + box.width / 2, 50)
-        body += pathEl(g, d, ink(g.layer), o.stroke, trim, alpha, transform)
+        body += pathEl(g, d, ink(g), o.stroke, trim, alpha, transform)
     })
     // Knocked-out marks: cut in one colour, drawn in their own layer when the layers have looks.
     const layered = o.rendering === "hierarchical" || o.rendering === "palette"
@@ -238,34 +230,36 @@ function drawingSvg(dr, o) {
     if (layered)
         for (const g of knock) {
             const a = layerAlpha(g.layer) * dr.variantAlpha(g.variant), d = groupPath(g.parts, o.stroke, o.value)
-            if (a > 0.001 && d) body += pathEl(g, d, ink(g.layer), o.stroke, 1, a, fillAt(g))
+            if (a > 0.001 && d) body += pathEl(g, d, ink(g), o.stroke, 1, a, fillAt(g))
         }
     for (const g of top) {
         if (slash <= 0.001) continue
         const d = groupPath(g.parts, o.stroke, o.value)
-        if (d) body += pathEl(g, d, ink(g.layer), o.stroke, slash, layerAlpha(g.layer) * (g.tone === "dim" ? DIM : 1), "")
+        if (d) body += pathEl(g, d, ink(g), o.stroke, slash, layerAlpha(g.layer) * (g.tone === "dim" ? DIM : 1), "")
     }
     return `<g transform="translate(${r3(slotAt(sym, o.square !== false).left - box.x0)} 0)">${body}</g>`
 }
 
-// A symbol at rest as a standalone SVG: for export. opts: { size (px, 1 em), scale, color,
-// rendering, palette, filled, slashed, value, square }. Colour defaults to currentColor; square
+// A symbol at rest as a standalone SVG: for export. The name may carry its state ("bell.fill",
+// "bell.slash"). opts: { size (px, 1 em), scale, color, rendering, palette, colors (multicolor's own
+// shades, by name), filled, slashed, value, square }. Colour defaults to currentColor; square
 // (the square slot, wide symbols excepted) defaults to on.
 let exportCount = 0
 export function symbolSvg(name, opts = {}) {
-    const sym = SYMBOLS[name]
-    if (!sym) return ""
-    const st = { filled: !!opts.filled, slashed: !!opts.slashed, value: opts.value ?? -1 }
+    const is = resolveName(name, SYMBOLS)
+    if (!is.base) return ""
+    const st = { filled: !!opts.filled || is.fill, slashed: !!opts.slashed || is.slash, value: opts.value ?? -1 }
     const dr = new Drawing()
-    dr.setName(name, st, 0)
+    dr.setName(is.base, st, 0)
     const scale = SCALES[opts.scale || "medium"] || 1
     const unit = (opts.size || 100) * scale / 100
     const square = opts.square !== false
     const W = dr.width(square)
     const inner = drawingSvg(dr, { square, color: opts.color || "currentColor", rendering: opts.rendering || "monochrome",
-                                   palette: opts.palette || [], value: st.value, sweep: -1, drawClock: -1,
+                                   palette: opts.palette || [], paint: (c) => (opts.colors && opts.colors[c]) || COLORS[c],
+                                   value: st.value, sweep: -1, drawClock: -1,
                                    stroke: STROKE / scale, now: 0, id: "solstice-" + name.replace(/\W/g, "-") + "-" + (++exportCount) })
-    // A little room past the keylines (strokes reach -1.5 .. 101.5), as in build/svg.
+    // A little room past the keylines (strokes reach -1.5 .. 101.5).
     const e = 2
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-e} ${-e} ${r3(W + 2 * e)} ${100 + 2 * e}"`
         + ` width="${r3((W + 2 * e) * unit)}" height="${r3((100 + 2 * e) * unit)}">${inner}</svg>`

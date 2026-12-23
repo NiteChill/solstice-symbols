@@ -1,0 +1,6 @@
+<!-- Log out: an open frame (a doorway) and an arrow leaving it to the right. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 92 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 44 16 L 26 16 C 20.5 16 16 20.5 16 26 L 16 74 C 16 79.5 20.5 84 26 84 L 44 84"/>
+  <line x1="38" y1="50" x2="85" y2="50"/>
+  <path d="M 70 34 L 84.497 48.497 A 2.125 2.125 0 0 1 84.497 51.503 L 70 66"/>
+</svg>

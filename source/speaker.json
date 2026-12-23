@@ -1,0 +1,9 @@
+{
+  "unlit": "hide",
+  "slash": [0, 15, 56, 85],
+  "layers": {
+    "wave1": { "level": "secondary", "step": 1, "slashed": "hide" },
+    "wave2": { "level": "secondary", "step": 2, "slashed": "hide" },
+    "wave3": { "level": "secondary", "step": 3, "slashed": "hide" }
+  }
+}

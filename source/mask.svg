@@ -1,9 +1,0 @@
-<!-- Private window: an eye mask in outline, dipping at the bridge and notched over the nose, with
-     two solid almond eyes. -->
-<svg viewBox="0 0 100 100">
-  <path d="M 50 35 C 58 29 70 28 80 30 C 87 31.5 91 36 90.5 44 C 89.5 58 80 70 67 70 C 59 70 55 64 50 64 C 45 64 41 70 33 70 C 20 70 10.5 58 9.5 44 C 9 36 13 31.5 20 30 C 30 28 42 29 50 35 Z"/>
-  <g data-kind="solid" data-grow="0">
-    <path d="M 21 50 C 25 43 37 42 42 48 C 37 54 25 55 21 50 Z"/>
-    <path d="M 79 50 C 75 43 63 42 58 48 C 63 54 75 55 79 50 Z"/>
-  </g>
-</svg>

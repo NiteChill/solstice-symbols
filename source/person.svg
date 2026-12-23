@@ -1,11 +1,5 @@
 <!-- Person: a head and shoulders, apart. Fill: both solid. -->
-<svg viewBox="10 0 80 100">
-  <g data-variant="outline">
-    <circle cx="50" cy="30" r="14"/>
-    <path d="M 20 80 C 20 66 33 58 50 58 C 67 58 80 66 80 80 C 80 82.5 78.5 84 76 84 L 24 84 C 21.5 84 20 82.5 20 80 Z"/>
-  </g>
-  <g data-variant="fill" data-kind="solid">
-    <circle cx="50" cy="30" r="14"/>
-    <path d="M 20 80 C 20 66 33 58 50 58 C 67 58 80 66 80 80 C 80 82.5 78.5 84 76 84 L 24 84 C 21.5 84 20 82.5 20 80 Z"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 80 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="50" cy="30" r="14"/>
+  <path d="M 20 80 C 20 66 33 58 50 58 C 67 58 80 66 80 80 C 80 82.5 78.5 84 76 84 L 24 84 C 21.5 84 20 82.5 20 80 Z"/>
 </svg>

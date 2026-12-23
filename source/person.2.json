@@ -1,0 +1,5 @@
+{
+  "layers": {
+    "back": { "level": "secondary", "cutBy": { "layer": "front", "gap": 5 } }
+  }
+}

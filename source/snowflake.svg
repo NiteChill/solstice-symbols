@@ -1,15 +1,13 @@
-<!-- Snowflake: three lines crossing and, partway along each arm, a small open V pointing out, the
-     arm's tip running on past it; drawn lighter (0.8 of a stroke), being detailed. -->
-<svg viewBox="0 0 100 100">
-  <g data-width="0.8">
-    <line x1="50.00" y1="10.00" x2="50.00" y2="90.00"/>
-    <line x1="84.64" y1="30.00" x2="15.36" y2="70.00"/>
-    <line x1="84.64" y1="70.00" x2="15.36" y2="30.00"/>
-    <polyline points="57.78,20.22 50.00,28.00 42.22,20.22"/>
-    <polyline points="79.68,41.85 69.05,39.00 71.90,28.37"/>
-    <polyline points="71.90,71.63 69.05,61.00 79.68,58.15"/>
-    <polyline points="42.22,79.78 50.00,72.00 57.78,79.78"/>
-    <polyline points="20.32,58.15 30.95,61.00 28.10,71.63"/>
-    <polyline points="28.10,28.37 30.95,39.00 20.32,41.85"/>
-  </g>
+<!-- Snowflake: three lines crossing and, partway along each arm, a small open V pointing out,
+     the arm's tip running on past it; drawn lighter (0.8 of a stroke), being detailed. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="50" y1="10" x2="50" y2="90" stroke-width="6.8"/>
+  <line x1="84.64" y1="30" x2="15.36" y2="70" stroke-width="6.8"/>
+  <line x1="84.64" y1="70" x2="15.36" y2="30" stroke-width="6.8"/>
+  <path d="M 57.78 20.22 L 50 28 L 42.22 20.22" stroke-width="6.8"/>
+  <path d="M 79.68 41.85 L 69.05 39 L 71.9 28.37" stroke-width="6.8"/>
+  <path d="M 71.9 71.63 L 69.05 61 L 79.68 58.15" stroke-width="6.8"/>
+  <path d="M 42.22 79.78 L 50 72 L 57.78 79.78" stroke-width="6.8"/>
+  <path d="M 20.32 58.15 L 30.95 61 L 28.1 71.63" stroke-width="6.8"/>
+  <path d="M 28.1 28.37 L 30.95 39 L 20.32 41.85" stroke-width="6.8"/>
 </svg>

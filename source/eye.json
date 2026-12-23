@@ -1,0 +1,6 @@
+{
+  "slash": [16, 12, 84, 88],
+  "fill": { "layers": {
+    "pupil": { "gap": true }
+  } }
+}

@@ -1,0 +1,9 @@
+<!-- Fill: solid, a cut below the eraser. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 92 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <path d="M 18.763 81.227 L 33.252 77.174 A 1.615 1.615 0 0 0 33.959 76.761 L 77.754 32.966 A 5.1 5.1 0 0 0 77.754 25.754 L 72.246 20.246 A 5.1 5.1 0 0 0 65.034 20.246 L 21.239 64.041 A 1.615 1.615 0 0 0 20.826 64.748 L 16.773 79.237 A 1.615 1.615 0 0 0 18.763 81.227 Z" fill="#111"/>
+  </g>
+  <g id="band">
+    <line x1="77" y1="43" x2="55" y2="21" stroke="#fff" stroke-width="7"/>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 <!-- Repeat: two halves of a loop, each ending in a head on its straight run. -->
-<svg viewBox="4 0 92 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 92 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
   <path d="M 18 52 L 18 44 C 18 36.3 24.3 30 32 30 L 81 30"/>
-  <polyline points="71,20 81,30 71,40" data-round="0 0.25 0"/>
+  <path d="M 71 20 L 79.497 28.497 A 2.125 2.125 0 0 1 79.497 31.503 L 71 40"/>
   <path d="M 82 48 L 82 56 C 82 63.7 75.7 70 68 70 L 19 70"/>
-  <polyline points="29,60 19,70 29,80" data-round="0 0.25 0"/>
+  <path d="M 29 60 L 20.503 68.497 A 2.125 2.125 0 0 0 20.503 71.503 L 29 80"/>
 </svg>

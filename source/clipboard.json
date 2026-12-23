@@ -1,0 +1,5 @@
+{
+  "fill": { "layers": {
+    "board": { "cutBy": { "layer": "clip", "gap": 6 } }
+  } }
+}

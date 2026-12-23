@@ -1,6 +1,6 @@
 {
   "name": "solstice-symbols",
-  "version": "1.8.0",
+  "version": "2.0.0",
   "description": "An original icon set made to sit beside text, with live renderers for QML and the web.",
   "license": "MIT",
   "repository": {
@@ -24,8 +24,10 @@
     "./react": {
       "types": "./web/react.d.ts"
     },
+    "./icons/*.svg": "./icons/*.svg",
     "./symbols.json": "./web/symbols.json",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./keywords.json": "./source/keywords.json"
   },
   "sideEffects": [
     "./web/solstice-symbol.js"
@@ -34,6 +36,8 @@
     "web/*.js",
     "web/*.d.ts",
     "web/symbols.json",
+    "icons",
+    "source/keywords.json",
     "FORMAT.md"
   ],
   "peerDependencies": {
@@ -43,5 +47,13 @@
     "@types/react": {
       "optional": true
     }
+  },
+  "devDependencies": {
+    "clipper-lib": "6.4.2"
+  },
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node tools/test.js",
+    "compare": "node tools/compare.js"
   }
 }

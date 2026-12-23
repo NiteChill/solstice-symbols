@@ -1,0 +1,8 @@
+{
+  "layers": {
+    "triangle": { "color": "yellow" }
+  },
+  "fill": { "layers": {
+    "triangle": { "level": "secondary" }
+  } }
+}

@@ -1,4 +1,4 @@
 <!-- Chevron up: chevron.right, turned. -->
-<svg viewBox="12 0 76 100">
-  <polyline points="20,63.5 50,36.5 80,63.5" data-round="0 0.25 0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 0 76 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 20 63.5 L 48.578 37.779 A 2.125 2.125 0 0 1 51.422 37.779 L 80 63.5"/>
 </svg>

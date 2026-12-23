@@ -1,0 +1,9 @@
+{
+  "layers": {
+    "keys": { "level": "secondary" }
+  },
+  "fill": { "layers": {
+    "frame": { "level": "secondary" },
+    "keys": { "level": "primary" }
+  } }
+}

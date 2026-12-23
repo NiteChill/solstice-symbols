@@ -1,0 +1,7 @@
+{
+  "layers": {
+    "bar2": { "step": 1 },
+    "bar3": { "step": 2 },
+    "bar4": { "step": 3 }
+  }
+}

@@ -1,6 +1,5 @@
 <!-- Pin (pin a tab): a pushpin's head flaring to its base, and the needle. Fill: solid head. -->
-<svg viewBox="14 0 72 100">
-  <polygon data-variant="outline" points="36,12 64,12 60,40 72,56 28,56 40,40" data-round="0.6 0.6 0.25 0.31 0.31 0.25"/>
-  <polygon data-variant="fill" data-kind="solid" points="36,12 64,12 60,40 72,56 28,56 40,40" data-round="0.6 0.6 0.25 0.31 0.31 0.25"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 0 72 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 41.88 12 L 58.12 12 A 5.1 5.1 0 0 1 63.168 17.821 L 60.124 39.129 A 2.125 2.125 0 0 0 60.528 40.704 L 68.838 51.784 A 2.635 2.635 0 0 1 66.73 56 L 33.27 56 A 2.635 2.635 0 0 1 31.162 51.784 L 39.472 40.704 A 2.125 2.125 0 0 0 39.876 39.129 L 36.832 17.821 A 5.1 5.1 0 0 1 41.88 12 Z"/>
   <line x1="50" y1="56" x2="50" y2="88"/>
 </svg>

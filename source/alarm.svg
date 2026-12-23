@@ -1,7 +1,13 @@
 <!-- Alarm: a clock with two bells (short arcs) standing off its shoulders, and its hands. -->
-<svg viewBox="0 0 100 100">
-  <circle cx="50" cy="54" r="31"/>
-  <polyline points="50,41 50,54 61,61" data-round="0 0.19 0"/>
-  <path d="M 12.27 26.87 A 18 18 0 0 1 26.87 12.27"/>
-  <path d="M 73.13 12.27 A 18 18 0 0 1 87.73 26.87"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <g id="face">
+    <circle cx="50" cy="54" r="31"/>
+  </g>
+  <g id="hands">
+    <path d="M 50 41 L 50 53.113 A 1.615 1.615 0 0 0 50.748 54.476 L 61 61"/>
+  </g>
+  <g id="bells">
+    <path d="M 12.27 26.87 A 18 18 0 0 1 26.87 12.27"/>
+    <path d="M 73.13 12.27 A 18 18 0 0 1 87.73 26.87"/>
+  </g>
 </svg>

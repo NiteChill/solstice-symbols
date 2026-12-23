@@ -1,6 +1,12 @@
 <!-- Printer: the paper tray on top, the body, and a sheet coming out under it. -->
-<svg viewBox="0 0 100 100">
-  <path d="M 28 36 L 28 18 C 28 15 30 13 33 13 L 67 13 C 70 13 72 15 72 18 L 72 36"/>
-  <path d="M 28 72 L 17 72 C 12.2 72 8.25 68 8.25 63.25 L 8.25 45 C 8.25 40 12.2 36 17 36 L 83 36 C 87.8 36 91.75 40 91.75 45 L 91.75 63.25 C 91.75 68 87.8 72 83 72 L 72 72"/>
-  <rect x="28" y="58" width="44" height="30" rx="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+  <g id="paper">
+    <path d="M 28 36 L 28 18 C 28 15 30 13 33 13 L 67 13 C 70 13 72 15 72 18 L 72 36"/>
+  </g>
+  <g id="body">
+    <path d="M 28 72 L 17 72 C 12.2 72 8.25 68 8.25 63.25 L 8.25 45 C 8.25 40 12.2 36 17 36 L 83 36 C 87.8 36 91.75 40 91.75 45 L 91.75 63.25 C 91.75 68 87.8 72 83 72 L 72 72"/>
+  </g>
+  <g id="tray">
+    <rect x="28" y="58" width="44" height="30" rx="5.4"/>
+  </g>
 </svg>

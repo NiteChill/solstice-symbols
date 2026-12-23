@@ -1,0 +1,5 @@
+{
+  "layers": {
+    "moon": { "cutBy": { "layer": "cloud", "gap": 7 } }
+  }
+}
