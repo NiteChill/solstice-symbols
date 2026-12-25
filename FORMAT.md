@@ -38,7 +38,7 @@ change of state, not of symbol. `bell.slash`, `bell.circle` and `bell.square` ar
 | `left`, `right` | margins around the box, in units, used when the symbol has its own width (see `wide`): the full width is `left + width + right`, and the box starts `left` from its left edge. |
 | `wide` | `true` for a wide object (the battery). By default a renderer places every symbol in a square slot, 100 units wide (as wide as it is tall), the box centred in it: the full width is 100 and the box starts `(100 − width) / 2` from the left edge. A `wide` symbol always keeps its own width (`left + width + right`), and a renderer may offer to turn the slot off. Only `wide` symbols are wider than 100. |
 | `levels` | how many value levels it has (0: none). |
-| `unlit` | `"dim"` (unlit levels at alpha 0.25) or `"hide"` (unlit levels vanish: the speaker's waves) or `"trail"` (a loader: no value, each step fainter than the last in hierarchical rendering and while it turns). |
+| `unlit` | `"dim"` (unlit levels at alpha 0.25) or `"hide"` (unlit levels vanish) or `"trail"` (a loader: no value, each step fainter than the last in hierarchical rendering and while it turns). |
 | `hasFill` | it has a filled variant. |
 | `parts` | what it draws, in order (later on top). |
 

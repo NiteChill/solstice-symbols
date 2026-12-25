@@ -32,7 +32,7 @@ Shape {
     readonly property real toneAlpha: !mask && group.tone === "dim" ? host.dim : 1
     // Level: lit at 1, unlit at unlitAlpha, fading one after another.
     readonly property bool lit: host.levelLit(group.level)
-    // Unlit: dimmed, or gone where the symbol says so (unlit "hide": the speaker's waves).
+    // Unlit: dimmed, or gone where the symbol says so (unlit "hide").
     readonly property real unlitAlpha: host.sym && host.sym.unlit === "hide" ? 0 : host.dim
     // Its step's strength: lit or not, or its place behind the light running round (a loader).
     readonly property real stepAlpha: host.trailShown && group.level > 0 ? Geo.trailAlpha(group.level, host.sym.levels, Math.max(0, host.sweep)) : levelAlpha

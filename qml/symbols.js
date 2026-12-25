@@ -18413,7 +18413,7 @@ var symbols = {
   "width": 100,
   "left": 6,
   "right": 6,
-  "unlit": "hide",
+  "unlit": "dim",
   "parts": [
    {
     "type": "path",

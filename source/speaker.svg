@@ -1,4 +1,4 @@
-<!-- Speaker: a box, a horn that opens wide, three waves, 17 apart (secondary). Levels show the waves. -->
+<!-- Speaker: a box, a horn that opens wide, three waves, 17 apart (secondary). Levels light the waves; the ones not reached stay, faint. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <g id="body">
     <path d="M 8.5 35 L 17 35 C 18.8 35 20.2 34.4 21.5 33.2 L 33 22.6 C 35.4 20.4 39 21.8 39 25.2 L 39 74.8 C 39 78.2 35.4 79.6 33 77.4 L 21.5 66.8 C 20.2 65.6 18.8 65 17 65 L 8.5 65 A 7.5 7.5 0 0 1 1 57.5 L 1 42.5 A 7.5 7.5 0 0 1 8.5 35 Z"/>

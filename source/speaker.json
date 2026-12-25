@@ -1,5 +1,4 @@
 {
-  "unlit": "hide",
   "layers": {
     "wave1": { "level": "secondary", "step": 1 },
     "wave2": { "level": "secondary", "step": 2 },
