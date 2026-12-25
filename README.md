@@ -5,7 +5,7 @@
   <img alt="All the symbols in a grid" src=".github/preview/hero-light.png">
 </picture>
 
-An icon set drawn from scratch for the Solstice desktop shell: 335 symbols made to sit
+An icon set drawn from scratch for the Solstice desktop shell: 336 symbols made to sit
 beside text. Each symbol comes with a live renderer for QML (Qt Quick / Quickshell) and for the
 web. The renderers draw it at the text's size, centred on its cap height, with filled
 versions, levels and meters driven by a value (Wi-Fi bars, a battery's charge), colour layers, and
@@ -201,7 +201,7 @@ power, powerplug, printer, prohibited, pulse, qrcode, questionmark, questionmark
 record.circle, record.viewfinder, repeat, repeat.trianglehead, rss, scissors, scope, server,
 shield, shield.keyhole, shield.person, shuffle, shuffle.trianglehead, sidebar.left,
 sidebar.left.open, sidebar.right, sidebar.right.open, sliders, smartphone, snowflake, sparkles,
-speaker, square, square.and.arrow.right, square.and.arrow.trianglehead.right,
+speaker, speaker.wave.3, square, square.and.arrow.right, square.and.arrow.trianglehead.right,
 square.and.arrow.trianglehead.up, square.and.arrow.up, square.and.pencil, square.dashed,
 square.grid.2x2, square.grid.3x3, square.on.square, square.split.2x1, square.stack, star,
 star.lefthalf, stop, stop.circle, strikethrough, sun, sunrise, sunset, table, tablet, tag,
