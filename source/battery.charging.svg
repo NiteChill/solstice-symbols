@@ -1,0 +1,15 @@
+<!-- Battery, charging: a bolt over the charge, which stays light behind it and follows the level. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <rect x="4.5" y="18.5" width="109" height="63" rx="21"/>
+  </g>
+  <g id="charge">
+    <rect x="16" y="30" width="86" height="40" rx="12.5" fill="#111" stroke="none"/>
+  </g>
+  <g id="terminal">
+    <path d="M 122 38 C 126.9 38 130 43.4 130 50 C 130 56.6 126.9 62 122 62 Z" fill="#111" stroke="none"/>
+  </g>
+  <g id="bolt">
+    <path d="M 67.78 17.47 Q 68 16.5 67.33 17.24 L 33.67 54.26 Q 33 55 34 55 L 55.55 55 Q 56.55 55 56.33 55.97 L 50.22 82.53 Q 50 83.5 50.67 82.76 L 84.33 45.74 Q 85 45 84 45 L 62.45 45 Q 61.45 45 61.67 44.03 Z" fill="#111" stroke-width="8"/>
+  </g>
+</svg>

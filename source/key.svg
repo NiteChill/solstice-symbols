@@ -1,12 +1,11 @@
-<!-- Key: a round bow, a shaft and two teeth, the shaft ending on the last one (its corner only
-     the caps' round, no bump past the tooth). -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- Key: a round bow, a shaft, two teeth. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 0 96 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <g id="bow">
-    <circle cx="28" cy="50" r="17"/>
+    <circle cx="66" cy="34" r="24"/>
   </g>
   <g id="shaft">
-    <line x1="45" y1="50" x2="86" y2="50"/>
-    <line x1="74" y1="50" x2="74" y2="64"/>
-    <line x1="86" y1="50" x2="86" y2="61"/>
+    <line x1="49.03" y1="50.97" x2="15" y2="85"/>
+    <line x1="15" y1="85" x2="23" y2="93"/>
+    <line x1="28" y1="72" x2="34.5" y2="78.5"/>
   </g>
 </svg>

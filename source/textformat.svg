@@ -1,0 +1,9 @@
+<!-- Type: a large and a small A. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 6 83 L 29.32 18.88 Q 30 17 30.68 18.88 L 54 83"/>
+    <path d="M 14 62 L 46 62"/>
+    <circle cx="77" cy="67" r="15"/>
+    <path d="M 92 50 L 92 83"/>
+  </g>
+</svg>

@@ -1,6 +1,5 @@
 {
   "containers": ["circle", "square"],
-  "slash": [16, 12, 84, 88],
   "layers": {
     "clapper": { "level": "secondary" }
   }

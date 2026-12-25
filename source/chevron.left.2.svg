@@ -1,0 +1,7 @@
+<!-- Two chevrons, left. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 0 76 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 49 23 L 23.77 48.23 Q 22 50 23.77 51.77 L 49 77"/>
+    <path d="M 78 23 L 52.77 48.23 Q 51 50 52.77 51.77 L 78 77"/>
+  </g>
+</svg>

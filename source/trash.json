@@ -1,0 +1,9 @@
+{
+  "layers": {
+    "ribs": { "level": "secondary" }
+  },
+  "fill": { "layers": {
+    "can": { "level": "secondary" },
+    "ribs": { "level": "primary" }
+  } }
+}

@@ -1,5 +1,6 @@
 {
   "fill": { "layers": {
-    "house": { "level": "secondary" }
+    "walls": { "level": "secondary", "cutBy": { "layer": "roof", "gap": 6 } },
+    "door": { "gap": true }
   } }
 }

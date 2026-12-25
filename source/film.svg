@@ -1,0 +1,12 @@
+<!-- Film. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <rect x="6.5" y="13" width="87" height="74" rx="12"/>
+  </g>
+  <g id="mark">
+    <path d="M 28 13 L 28 87"/>
+    <path d="M 72 13 L 72 87"/>
+    <path d="M 7 50 L 28 50"/>
+    <path d="M 72 50 L 93 50"/>
+  </g>
+</svg>

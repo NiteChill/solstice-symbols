@@ -1,0 +1,7 @@
+<!-- Curly braces. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 35 10 C 24 10 21 16 21 26 L 21 37 C 21 45 17 50 9 50 C 17 50 21 55 21 63 L 21 74 C 21 84 24 90 35 90"/>
+    <path d="M 65 10 C 76 10 79 16 79 26 L 79 37 C 79 45 83 50 91 50 C 83 50 79 55 79 63 L 79 74 C 79 84 76 90 65 90"/>
+  </g>
+</svg>

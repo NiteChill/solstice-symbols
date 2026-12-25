@@ -18,15 +18,14 @@ const geo = G.G
 let lines // outline.js, once loaded
 
 const LEVELS = { primary: 1, secondary: 2, tertiary: 3 }
-const SETTINGS = new Set(["about", "unlit", "slash", "containers", "layers", "fill"])
-const LAYER = new Set(["level", "step", "color", "tone", "meter", "slashed", "cutBy", "gap"])
+const SETTINGS = new Set(["about", "unlit", "containers", "centre", "layers", "fill"])
+const LAYER = new Set(["level", "step", "color", "tone", "meter", "cutBy", "gap"])
 
 // Containers (<name>.circle, <name>.square): the icon shrunk to fit inside, GAP clear of the
-// container's line. Its lines thin with it, but less (THIN: 1 = as much as the shape, 0 = not at
+// container's line (an outline too crowded there is drawn by hand). Its lines thin with it, but less (THIN: 1 = as much as the shape, 0 = not at
 // all) and never under LEAST of a stroke (about 1 px at 16 px) unless drawn thinner.
 const CONTAINERS = ["circle", "square"]
-const GAP = 8.5, THIN = 0.35, LEAST = 0.7
-const SOFT = 2 // the radius on a cut's corners
+const GAP = 9, THIN = 0.35, LEAST = 0.7
 
 const extent = (p) => {
     const half = p.kind === "stroke" || p.grow ? geo.STROKE * p.widthMul / 2 : 0
@@ -58,10 +57,9 @@ function dress(drawing, settings, fail) {
         const s = layers[d.layer] || {}, p = {}
         for (const k of ["type", "d", "line", "cx", "cy", "r", "x", "y", "w", "h", "rx"]) if (d[k] !== undefined) p[k] = d[k]
         Object.assign(p, { name: d.layer, kind: d.kind, layer: LEVELS[s.level || "primary"], level: s.step || 0,
-                           variant: s.slashed === "hide" ? "unslashed" : "", widthMul: d.widthMul, rule: d.rule, grow: d.grow, tone: s.tone || "" })
+                           variant: "", widthMul: d.widthMul, rule: d.rule, grow: d.grow, tone: s.tone || "" })
         if (d.knock) p.knock = true
         if (!p.layer) fail(d.layer + ": level is primary, secondary or tertiary")
-        if (s.slashed && s.slashed !== "hide") fail(d.layer + ": slashed is \"hide\"")
         if (s.tone && s.tone !== "dim") fail(d.layer + ": tone is \"dim\"")
         if (s.color) { if (geo.COLORS[s.color]) p.color = s.color; else fail(d.layer + ": color is one of " + Object.keys(geo.COLORS).join(", ")) }
         if (s.meter === "width") { if (p.type === "rect") p.meter = "x"; else fail(d.layer + ": meter \"width\" needs a <rect>") }
@@ -79,12 +77,13 @@ function dress(drawing, settings, fail) {
     })
 }
 
-// Layers that pass behind another, cut along it: a real subtraction, its corners softened.
+// Layers that pass behind another, cut along it: a real subtraction, its corners left sharp.
 // White layers that are gaps cut everything drawn before them, and are gone.
 function cutParts(parts, fail) {
     const solid = (p, d) => {
         const cut = { type: "path", d }
         for (const k of ["name", "layer", "level", "variant", "tone", "color", "knock"]) if (p[k] !== undefined) cut[k] = p[k]
+        if (p.meter === "x") { cut.meter = "x"; cut.bar = [p.x, p.y, p.w, p.h, p.rx] } // still grows: trimmed at the value
         return Object.assign(cut, { kind: "solid", widthMul: 1, rule: "nonzero", grow: 0 })
     }
     return parts.map((p) => {
@@ -93,13 +92,13 @@ function cutParts(parts, fail) {
         const front = parts.filter((q) => q.name === by.layer), out = Object.assign({}, p)
         delete out.cutBy
         if (!front.length || typeof by.gap !== "number") { fail(p.name + ": cutBy needs a layer of the drawing and a gap"); return out }
-        const d = lines.cut(p, front, by.gap, by.soft ?? SOFT)
+        const d = lines.cut(p, front, by.gap)
         if (d === null) return out // they don't meet: left as a line
         return solid(out, d)
     }).flatMap((p, i, all) => {
         if (p.gap) return []
         const gaps = all.slice(i + 1).filter((q) => q.gap)
-        const d = gaps.length ? lines.carve(p, gaps, SOFT / 2) : null
+        const d = gaps.length ? lines.carve(p, gaps) : null
         return [d === null ? p : solid(p, d)]
     })
 }
@@ -141,7 +140,7 @@ function fitInto(parts, container) {
     const s = lo, m = [s, 0, 0, s, 50 - cx * s, 50 - cy * s], at = (v, c) => r3(50 + (v - c) * s)
     return parts.map((p) => {
         const q = Object.assign({}, p, { widthMul: Math.round(width(p, s) * 1e4) / 1e4, level: 0, tone: "", variant: "" })
-        for (const k of ["meter", "span", "line", "pivot", "sweep"]) delete q[k]
+        for (const k of ["meter", "bar", "span", "line", "pivot", "sweep"]) delete q[k]
         if (p.type === "path") q.d = text(transformPath(commands(p.d), m))
         else if (p.type === "circle") { q.cx = at(p.cx, cx); q.cy = at(p.cy, cy); q.r = r3(p.r * s) }
         else { q.x = at(p.x, cx); q.y = at(p.y, cy); q.w = r3(p.w * s); q.h = r3(p.h * s); q.rx = r3(p.rx * s) }
@@ -154,45 +153,44 @@ function finish(name, x0, width, parts, settings, fail) {
     const sym = { x0, width, left: 6, right: 6, unlit: settings.unlit || "dim" }
     // a wide object (the battery) keeps its own width; every other symbol fits the square slot
     if (width > 100) sym.wide = true
-    if (settings.slash) {
-        const [x1, y1, x2, y2] = settings.slash, d = "M " + x1 + " " + y1 + " L " + x2 + " " + y2
-        const line = { type: "path", d, name: "slash", layer: 1, level: 0, variant: "slash", widthMul: 1, rule: "nonzero", grow: 1, tone: "" }
-        parts = parts.concat(Object.assign({ kind: "stroke" }, line), Object.assign({ kind: "erase" }, line))
-    }
+    // The layer named "slash" lies over the rest: a gap is cut along it, then it's drawn on top.
+    const slash = parts.filter((p) => p.name === "slash")
+    if (slash.some((p) => p.kind !== "stroke" || p.variant)) fail("slash: a line, the same in the outline and the fill")
+    parts = parts.filter((p) => p.name !== "slash").concat(slash.map((p) => Object.assign({}, p, { kind: "erase" })), slash)
     sym.parts = parts
     sym.levels = Math.max(0, ...parts.map((p) => p.level))
     sym.hasFill = parts.some((p) => p.variant === "fill")
-    sym.hasSlash = !!settings.slash
-    sym.hasErase = sym.hasSlash
-    check(name, sym, fail)
+    check(name, sym, fail, settings.centre)
     return sym
 }
 
 // The rules a machine can check.
-function check(name, sym, fail) {
+function check(name, sym, fail, main) {
+    if (main && !sym.parts.some((p) => p.name === main)) fail("centre: no layer named " + main)
     if (!sym.parts.length) return fail("draws nothing")
-    if (sym.unlit !== "dim" && sym.unlit !== "hide") fail("unlit is \"dim\" or \"hide\"")
+    if (!["dim", "hide", "trail"].includes(sym.unlit)) fail("unlit is \"dim\", \"hide\" or \"trail\"")
     for (let l = 1; l <= sym.levels; l++)
         if (!sym.parts.some((p) => p.level === l)) fail("steps must run 1..n with no hole (missing " + l + ")")
     for (const variant of sym.hasFill ? ["outline", "fill"] : ["outline"]) {
-        const shown = sym.parts.filter((p) => p.variant !== "slash" && (!p.variant || p.variant === variant || p.variant === "unslashed"))
-        const [minX, minY, maxX, maxY] = bounds(shown)
+        const shown = sym.parts.filter((p) => p.kind !== "erase" && (!p.variant || p.variant === variant))
+        const [minX, minY, maxX, maxY] = bounds(shown), own = bounds(shown.filter((p) => main ? p.name === main : p.name !== "slash")), centre = (own[1] + own[3]) / 2
         if (minY < -1.55 || maxY > 101.55)
             fail(variant + ": reaches y " + minY.toFixed(2) + ".." + maxY.toFixed(2) + ", past -1.5..101.5")
         if (minX < sym.x0 - 0.05 || maxX > sym.x0 + sym.width + 0.05)
             fail(variant + ": drawn x " + minX.toFixed(2) + ".." + maxX.toFixed(2) + " outside its viewBox " + sym.x0 + ".." + (sym.x0 + sym.width))
-        if (Math.abs((minY + maxY) / 2 - 50) > 1.6)
-            fail(variant + ": vertical centre " + ((minY + maxY) / 2).toFixed(2) + ", not on the centre line (50)")
+        if (Math.abs(centre - 50) > 1.6)
+            fail(variant + ": vertical centre " + centre.toFixed(2) + ", not on the centre line (50)")
     }
 }
 
 // A finished SVG: one filled shape in currentColor (a dim part apart), every level lit, on the
 // symbol's square (a wide one on its own width).
-function finished(sym, { fill, slash }) {
-    const shown = sym.parts.filter((p) => p.kind !== "erase" && p.variant !== "slash"
-        && (p.variant !== "fill" || fill) && (p.variant !== "outline" || !fill) && (p.variant !== "unslashed" || !slash))
-    const cuts = slash ? sym.parts.filter((p) => p.kind === "erase").map((p) => lines.band(p.d, geo.eraseWidth(geo.STROKE * p.widthMul))) : []
-    const top = slash ? sym.parts.filter((p) => p.kind !== "erase" && p.variant === "slash") : []
+function finished(sym, fill) {
+    // what comes after the erase parts is drawn over their cut
+    const at = sym.parts.findIndex((p) => p.kind === "erase"), under = at < 0 ? sym.parts : sym.parts.slice(0, at)
+    const shown = under.filter((p) => (p.variant !== "fill" || fill) && (p.variant !== "outline" || !fill))
+    const cuts = sym.parts.filter((p) => p.kind === "erase").map((p) => lines.band(p.d, geo.eraseWidth(geo.STROKE * p.widthMul)))
+    const top = at < 0 ? [] : sym.parts.slice(at).filter((p) => p.kind !== "erase")
     const holes = shown.filter((p) => p.knock)
     let body = ""
     for (const dim of [false, true]) {
@@ -208,7 +206,7 @@ function finished(sym, { fill, slash }) {
 // FORMAT.md), the same as an ES module, and the shell's geometry as an ES module: all generated,
 // so the web renderer can't drift from the QML one. Then the explorer as one self-contained page
 // (preview/explorer.html, not committed): open it from disk or share it.
-const FORMAT = 5
+const FORMAT = 7
 function writeWeb(symbols, finishedSvgs) {
     const web = path.join(root, "web")
     const data = { format: FORMAT, unitsPerEm: 100, stroke: geo.strokeFor(), capHeight: geo.CAP_HEIGHT,
@@ -220,7 +218,7 @@ function writeWeb(symbols, finishedSvgs) {
     fs.writeFileSync(path.join(web, "geometry.js"),
         "// Generated by tools/build.js from qml/geometry.js: don't edit.\n" + geoSrc
         + "\nexport { CAP_HEIGHT, SCALES, STROKE, COLORS, resolveName, strokeFor, widthAt, boxAt, slotAt, gapFor, eraseWidth, rectPath,"
-        + " circlePath, turnAngle, turnPath, partPath, groupPath, flatten }\n")
+        + " circlePath, trailAlpha, turnAngle, turnPath, partPath, groupPath, flatten }\n")
     fs.writeFileSync(path.join(web, "svg.d.ts"), svgTypes(Object.keys(symbols).sort(), Object.keys(finishedSvgs).sort()))
     // the explorer is a local tool (not in the repository): bundled only when it's there
     if (fs.existsSync(path.join(web, "explorer")) && fs.existsSync(path.join(root, "tools/fonts/AlloVariable.ttf")))
@@ -232,11 +230,11 @@ function writeWeb(symbols, finishedSvgs) {
 function svgTypes(names, all) {
     return `// Generated by tools/build.js from source/: don't edit. The types of svg.js.
 
-/** Every symbol, whatever its state. */
+/** Every symbol, whether filled or not. */
 export type SymbolBaseName =
 ${names.map((n) => `    | ${JSON.stringify(n)}`).join("\n")}
 
-/** Every name that can be asked for: the symbols, and their states where they have them. */
+/** Every name that can be asked for: the symbols, and their filled versions where they have them. */
 export type SymbolName = SymbolBaseName
 ${all.filter((n) => !names.includes(n)).map((n) => `    | ${JSON.stringify(n)}`).join("\n")}
 
@@ -254,10 +252,8 @@ export interface SymbolData {
     readonly right: number
     readonly wide?: boolean
     readonly levels?: number
-    readonly unlit: "dim" | "hide"
+    readonly unlit: "dim" | "hide" | "trail"
     readonly hasFill?: boolean
-    readonly hasSlash?: boolean
-    readonly hasErase?: boolean
     readonly parts: readonly Readonly<Record<string, unknown>>[]
 }
 
@@ -273,7 +269,6 @@ export interface SymbolSvgOptions {
     /** Shades for the multicolor rendering, in place of the defaults. */
     colors?: Partial<Record<SymbolColor, string>>
     filled?: boolean
-    slashed?: boolean
     /** 0 to 1, for levels and meters; below 0 (the default) every level is lit. */
     value?: number
     /** Centred in a square slot (true by default); wide symbols keep their own width. */
@@ -358,11 +353,12 @@ async function main() {
             if (names.includes(full)) continue // drawn by hand
             const frame = frames[c]
             if (!frame) continue
+            if (outline.some((p) => p.name === "slash")) { fail("a slashed icon has no containers"); break }
             const box = Object.assign({}, frame.parts[0], { name: c, layer: 1, level: 0, variant: "", tone: "" })
             const mark = cutParts(fitInto(outline.map((p) => Object.assign({}, p)), frame), fail)
             for (const p of mark) delete p.color
             const solid = Object.assign({}, box, { kind: "solid", grow: 1, layer: 2 })
-            symbols[full] = finish(full, 0, 100, merge([box].concat(mark), [solid].concat(mark.map((p) => Object.assign({}, p, { knock: true })))), {}, (m) => errors.push(full + ": " + m))
+            symbols[full] = finish(full, 0, 100, merge([box].concat(mark), [solid].concat(mark.map((p) => Object.assign({}, p, { knock: true, layer: 1 })))), {}, (m) => errors.push(full + ": " + m))
         }
     }
     for (const w of warnings) console.warn("warning: " + w)
@@ -378,12 +374,11 @@ async function main() {
     fs.rmSync(out, { recursive: true, force: true })
     fs.mkdirSync(out, { recursive: true })
     for (const [name, sym] of Object.entries(symbols))
-        for (const slash of sym.hasSlash ? [false, true] : [false])
-            for (const fill of sym.hasFill ? [false, true] : [false]) {
-                const full = name + (slash ? ".slash" : "") + (fill ? ".fill" : "")
-                finishedSvgs[full] = finished(sym, { fill, slash })
-                fs.writeFileSync(path.join(out, full + ".svg"), finishedSvgs[full])
-            }
+        for (const fill of sym.hasFill ? [false, true] : [false]) {
+            const full = name + (fill ? ".fill" : "")
+            finishedSvgs[full] = finished(sym, fill)
+            fs.writeFileSync(path.join(out, full + ".svg"), finishedSvgs[full])
+        }
     writeWeb(symbols, finishedSvgs)
     console.log("OK: " + Object.keys(symbols).length + " symbols, " + Object.keys(finishedSvgs).length + " finished SVGs")
 }

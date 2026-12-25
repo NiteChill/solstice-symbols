@@ -1,0 +1,13 @@
+<!-- Shopping cart. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 5 13 L 13 13 C 16.5 13 18.6 14.8 19.4 18 L 29 55"/>
+  </g>
+  <g id="body">
+    <path d="M 23.25 32.84 Q 22 28 27 28 L 90 28 Q 95 28 93.75 32.84 L 87.25 58.16 Q 86 63 81 63 L 36 63 Q 31 63 29.75 58.16 Z"/>
+  </g>
+  <g id="solid">
+    <circle cx="38" cy="84" r="7.5" fill="#111" stroke="none"/>
+    <circle cx="78" cy="84" r="7.5" fill="#111" stroke="none"/>
+  </g>
+</svg>

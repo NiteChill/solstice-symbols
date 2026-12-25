@@ -1,0 +1,14 @@
+<!-- Muted. (The capsule stops under the slash, which would leave a sliver past it.) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 80 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="capsule">
+    <path d="M 38 43 L 38 21 A 12 12 0 0 1 62 21 L 62 51"/>
+  </g>
+  <g id="stand">
+    <path d="M 19.5 44 A 30.5 30.5 0 0 0 80.5 44"/>
+    <line x1="50" y1="74.5" x2="50" y2="91"/>
+    <line x1="34" y1="91" x2="66" y2="91"/>
+  </g>
+  <g id="slash">
+    <line x1="17" y1="9.5" x2="83" y2="90.5"/>
+  </g>
+</svg>

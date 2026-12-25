@@ -1,7 +1,13 @@
-<!-- Sliders (controls): two tracks, each with a solid knob, the knobs on opposite sides. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-  <line x1="12" y1="32" x2="88" y2="32"/>
-  <line x1="12" y1="68" x2="88" y2="68"/>
-  <circle cx="64" cy="32" r="11" fill="#111" stroke="none"/>
-  <circle cx="36" cy="68" r="11" fill="#111" stroke="none"/>
+<!-- Sliders (controls): two tracks, each with a hollow handle wider than tall, on opposite sides. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="tracks">
+    <line x1="9" y1="29" x2="50" y2="29"/>
+    <line x1="80" y1="29" x2="91" y2="29"/>
+    <line x1="9" y1="71" x2="20" y2="71"/>
+    <line x1="50" y1="71" x2="91" y2="71"/>
+  </g>
+  <g id="handles">
+    <rect x="50" y="18.5" width="30" height="21" rx="9.5"/>
+    <rect x="20" y="60.5" width="30" height="21" rx="9.5"/>
+  </g>
 </svg>

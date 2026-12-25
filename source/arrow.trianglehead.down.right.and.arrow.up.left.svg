@@ -1,0 +1,11 @@
+<!-- As arrow.down.right.and.arrow.up.left, with solid heads (small arrows, or beside other triangles). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 16 16 L 33.1 33.1"/>
+    <path d="M 84 84 L 66.9 66.9"/>
+  </g>
+  <g id="heads">
+    <path d="M 26.03 40.17 L 43 43 L 40.17 26.03 Z" fill="#111" stroke-width="5"/>
+    <path d="M 73.97 59.83 L 57 57 L 59.83 73.97 Z" fill="#111" stroke-width="5"/>
+  </g>
+</svg>

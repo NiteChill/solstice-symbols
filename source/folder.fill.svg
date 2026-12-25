@@ -1,4 +1,6 @@
 <!-- Fill: solid. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M 16.75 19 L 33.71 19 A 5.1 5.1 0 0 1 37.522 20.712 L 42.478 26.288 A 5.1 5.1 0 0 0 46.29 28 L 82.4 28 A 9.35 9.35 0 0 1 91.75 37.35 L 91.75 71.65 A 9.35 9.35 0 0 1 82.4 81 L 17.6 81 A 9.35 9.35 0 0 1 8.25 71.65 L 8.25 27.5 A 8.5 8.5 0 0 1 16.75 19 Z" fill="#111"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <path d="M 5 27.5 A 9 9 0 0 1 14 18.5 L 32 18.5 C 35 18.5 37 19.3 39.2 21.2 L 42.3 23.9 C 44.5 25.8 46.6 26.6 49.6 26.6 L 86 26.6 A 9 9 0 0 1 95 35.6 L 95 72.5 A 9 9 0 0 1 86 81.5 L 14 81.5 A 9 9 0 0 1 5 72.5 Z" fill="#111"/>
+  </g>
 </svg>

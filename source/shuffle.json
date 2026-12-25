@@ -1,5 +1,5 @@
 {
   "layers": {
-    "under": { "cutBy": { "layer": "over", "gap": 4.25 } }
+    "under": { "cutBy": { "layer": "over", "gap": 6 } }
   }
 }

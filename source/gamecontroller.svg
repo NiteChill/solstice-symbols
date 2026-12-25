@@ -1,0 +1,12 @@
+<!-- Game controller: full grips, a pad, two buttons. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <path d="M 31 18 L 69 18 C 83 18 90 27 93 47 C 96 67 96 84 85 84 C 75.5 84 73 70 65 66.5 L 35 66.5 C 27 70 24.5 84 15 84 C 4 84 4 67 7 47 C 10 27 17 18 31 18 Z"/>
+  </g>
+  <g id="mark">
+    <path d="M 23 42.5 L 41 42.5"/>
+    <path d="M 32 33.5 L 32 51.5"/>
+    <circle cx="61.5" cy="49" r="5.6" fill="#111" stroke="none"/>
+    <circle cx="74" cy="36" r="5.6" fill="#111" stroke="none"/>
+  </g>
+</svg>

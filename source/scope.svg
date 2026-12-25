@@ -1,0 +1,13 @@
+<!-- Target. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <circle cx="50" cy="50" r="29"/>
+    <path d="M 50 6 L 50 21"/>
+    <path d="M 50 79 L 50 94"/>
+    <path d="M 6 50 L 21 50"/>
+    <path d="M 79 50 L 94 50"/>
+  </g>
+  <g id="solid">
+    <circle cx="50" cy="50" r="7" fill="#111" stroke="none"/>
+  </g>
+</svg>

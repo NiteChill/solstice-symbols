@@ -1,0 +1,9 @@
+<!-- Phone. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <rect x="25" y="5.5" width="50" height="89" rx="12"/>
+  </g>
+  <g id="mark">
+    <path d="M 45 78 L 55 78"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<!-- As repeat, with solid heads (small arrows, or beside other triangles). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 18 45 L 18 44 C 18 36.3 24.3 30 32 30 L 71 30"/>
+    <path d="M 82 55 L 82 56 C 82 63.7 75.7 70 68 70 L 29 70"/>
+  </g>
+  <g id="heads">
+    <path d="M 71 40 L 85 30 L 71 20 Z" fill="#111" stroke-width="5"/>
+    <path d="M 29 60 L 15 70 L 29 80 Z" fill="#111" stroke-width="5"/>
+  </g>
+</svg>

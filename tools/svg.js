@@ -1,6 +1,6 @@
 // Reads a drawing: a plain SVG, as written by hand or saved by a drawing app (Inkscape, Figma,
 // Illustrator), into the symbols' parts. How a shape is painted says what it is:
-//   a stroke, no fill      a line (its width against the set's 8.5 is the part's widthMul)
+//   a stroke, no fill      a line (its width against the set's 9 is the part's widthMul)
 //   a fill, no stroke      a solid, exactly as drawn
 //   a fill and a stroke    a solid grown by its stroke (every corner rounded by it)
 // White is cut out of what's under it (the x of a filled circle); any other colour is ink, whatever
@@ -8,7 +8,7 @@
 // (<name>.json) refer to it. Transforms, style="", relative commands are resolved here.
 "use strict"
 
-const STROKE = 8.5
+const STROKE = 9
 const SHAPES = new Set(["path", "line", "polyline", "polygon", "circle", "ellipse", "rect"])
 // What apps add around a drawing, and that draws nothing.
 const SKIP = new Set(["defs", "title", "desc", "metadata", "namedview"])

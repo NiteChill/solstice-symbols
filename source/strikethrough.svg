@@ -1,0 +1,9 @@
+<!-- Strikethrough: a whole S, and the slash of the other icons laid flat over it. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 73 27 C 70 16 61.5 10 50 10 C 37 10 27.5 17 27.5 28.5 C 27.5 41 38 45.7 50 49 C 63 52.6 73 57.5 73 71 C 73 83 63 90 50 90 C 37.5 90 29 83.5 26.5 72"/>
+  </g>
+  <g id="slash">
+    <line x1="8" y1="50" x2="92" y2="50"/>
+  </g>
+</svg>

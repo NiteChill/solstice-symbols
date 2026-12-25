@@ -1,0 +1,15 @@
+<!-- Car. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="solid">
+    <rect x="8.5" y="72.25" width="18.5" height="20" rx="5" fill="#111" stroke="none"/>
+    <rect x="73" y="72.25" width="18.5" height="20" rx="5" fill="#111" stroke="none"/>
+  </g>
+  <g id="body">
+    <path d="M 13 76.25 A 5.5 5.5 0 0 1 7.5 70.75 L 7.5 53.25 C 7.5 47.75 9.5 44.75 14 41.75 L 22.5 19.75 C 24.5 14.75 28 12.25 33 12.25 L 67 12.25 C 72 12.25 75.5 14.75 77.5 19.75 L 86 41.75 C 90.5 44.75 92.5 47.75 92.5 53.25 L 92.5 70.75 A 5.5 5.5 0 0 1 87 76.25 Z"/>
+  </g>
+  <g id="mark">
+    <path d="M 16 41.75 L 84 41.75"/>
+    <circle cx="27" cy="59.25" r="5.6" fill="#111" stroke="none"/>
+    <circle cx="73" cy="59.25" r="5.6" fill="#111" stroke="none"/>
+  </g>
+</svg>

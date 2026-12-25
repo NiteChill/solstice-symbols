@@ -1,0 +1,12 @@
+<!-- Fill: solid, the details cut out. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <rect x="6.5" y="13" width="87" height="74" rx="12" fill="#111"/>
+  </g>
+  <g id="mark">
+    <path d="M 28 0 L 28 100" stroke="#fff"/>
+    <path d="M 72 0 L 72 100" stroke="#fff"/>
+    <path d="M -5 50 L 28 50" stroke="#fff"/>
+    <path d="M 72 50 L 105 50" stroke="#fff"/>
+  </g>
+</svg>

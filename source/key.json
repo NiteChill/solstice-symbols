@@ -1,3 +1,6 @@
 {
-  "containers": ["circle", "square"]
+  "containers": ["circle", "square"],
+  "fill": { "layers": {
+    "hole": { "gap": true }
+  } }
 }

@@ -1,0 +1,9 @@
+<!-- Question mark. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 0 68 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 30 28 C 30 16.5 39 8.5 50 8.5 C 61.5 8.5 70.5 16.5 70.5 27.5 C 70.5 38 62.5 42.5 56.5 46.5 C 52 49.5 50 53 50 58 L 50 62"/>
+  </g>
+  <g id="solid">
+    <circle cx="50" cy="86.5" r="7" fill="#111" stroke="none"/>
+  </g>
+</svg>

@@ -1,6 +1,8 @@
-<!-- Code: two angle brackets and a slash between them, apart. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M 32 28 L 13.299 48.571 A 2.125 2.125 0 0 0 13.299 51.429 L 32 72"/>
-  <path d="M 68 28 L 86.701 48.571 A 2.125 2.125 0 0 1 86.701 51.429 L 68 72"/>
-  <line x1="56" y1="20" x2="44" y2="80"/>
+<!-- Code: two brackets and a slash. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="code">
+    <path d="M 27.5 28 L 9.99 47.75 Q 8 50 9.99 52.25 L 27.5 72"/>
+    <path d="M 72.5 28 L 90.01 47.75 Q 92 50 90.01 52.25 L 72.5 72"/>
+    <line x1="56" y1="19" x2="44" y2="81"/>
+  </g>
 </svg>

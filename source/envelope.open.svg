@@ -1,0 +1,9 @@
+<!-- Open mail. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <path d="M 6 46 C 6 42 7.5 39.5 10.5 37.2 L 43 13 A 12 12 0 0 1 57 13 L 89.5 37.2 C 92.5 39.5 94 42 94 46 L 94 79 A 11 11 0 0 1 83 90 L 17 90 A 11 11 0 0 1 6 79 Z"/>
+  </g>
+  <g id="mark">
+    <path d="M 9 47 L 43.17 67.84 Q 50 72 56.83 67.84 L 91 47"/>
+  </g>
+</svg>

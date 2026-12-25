@@ -1,0 +1,7 @@
+<!-- Crop. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 28 7 L 28 63 A 9 9 0 0 0 37 72 L 93 72"/>
+    <path d="M 7 28 L 63 28 A 9 9 0 0 1 72 37 L 72 93"/>
+  </g>
+</svg>

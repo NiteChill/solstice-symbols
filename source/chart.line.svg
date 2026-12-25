@@ -1,0 +1,7 @@
+<!-- Line chart. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 10 11 L 10 78 A 11 11 0 0 0 21 89 L 91 89"/>
+    <path d="M 28 64 L 44.05 45.28 Q 46 43 48.27 44.96 L 58.73 54.04 Q 61 56 62.87 53.65 L 88 22"/>
+  </g>
+</svg>

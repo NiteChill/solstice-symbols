@@ -1,0 +1,11 @@
+<!-- Table. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <rect x="7" y="13" width="86" height="74" rx="11"/>
+  </g>
+  <g id="mark">
+    <path d="M 7 37 L 93 37"/>
+    <path d="M 7 62 L 93 62"/>
+    <path d="M 50 37 L 50 87"/>
+  </g>
+</svg>

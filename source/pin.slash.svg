@@ -1,0 +1,13 @@
+<!-- Pin: a pushpin: a cap, a waist, a wide collar, a needle that tapers. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="head">
+    <line x1="31.5" y1="10" x2="68.5" y2="10"/>
+    <path d="M 39.5 10 L 38.2 32 C 37.9 35.5 36.8 37.6 34.4 39.8 L 27.2 46.2 C 24.6 48.6 23.3 50.8 23.3 53.2 C 23.3 55.6 25 57 27.4 57 L 72.6 57 C 75 57 76.7 55.6 76.7 53.2 C 76.7 50.8 75.4 48.6 72.8 46.2 L 65.6 39.8 C 63.2 37.6 62.1 35.5 61.8 32 L 60.5 10"/>
+  </g>
+  <g id="needle">
+    <path d="M 45 58 L 55 58 L 52.4 92 A 2.41 2.41 0 0 1 47.6 92 Z" fill="#111" stroke="none"/>
+  </g>
+  <g id="slash">
+    <line x1="15" y1="9.5" x2="85" y2="90.5"/>
+  </g>
+</svg>

@@ -1,5 +1,7 @@
-<!-- Search: a lens and its handle, leaving the lens at 45°. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-  <circle cx="44" cy="44" r="26"/>
-  <line x1="62.4" y1="62.4" x2="83" y2="83"/>
+<!-- Search: a lens and its handle. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 92 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="glass">
+    <circle cx="42.5" cy="42.5" r="30"/>
+    <line x1="64.5" y1="64.5" x2="87.5" y2="87.5"/>
+  </g>
 </svg>

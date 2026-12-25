@@ -1,6 +1,6 @@
 // A Solstice symbol: sized like the text beside it (size = the text's pixel size; one weight,
 // Apple's regular; baselineOffset puts it on the text's cap-height centre, so
-// `anchors.baseline: label.baseline` lines it up). Morphs between states (filled, slashed,
+// `anchors.baseline: label.baseline` lines it up). Morphs between states (filled,
 // value), replaces one symbol with another, gives feedback (bounce, wiggle, emphasized) and
 // shows ongoing activity. FORMAT.md describes the data.
 //
@@ -13,7 +13,7 @@ import "symbols.js" as Data
 Item {
     id: root
 
-    property string name: ""                // a symbol, with its state if wanted: bell.fill, bell.slash
+    property string name: ""                // a symbol, or its filled version: bell, bell.fill, bell.slash
     property real size: 13                  // the text's pixel size (1 em)
     property string scaleName: "medium"     // small | medium | large
     property color color: "white"
@@ -21,7 +21,6 @@ Item {
     property var palette: []                // palette: one colour per layer
     property var colors: ({})               // multicolor: shades by name ({ red: "#e33" }), over the defaults
     property bool filled: false
-    property bool slashed: false
     property real value: -1                 // variable colour / meter, 0-1; below 0 = all lit
     property string activity: ""            // "" | pulse | breathe | rotate | variable | draw
     property bool emphasized: false         // a lasting scale up
@@ -50,14 +49,12 @@ Item {
     function resolved() { return Geo.resolveName(name, Data.symbols) }
     onNameChanged: replace()
     onFilledChanged: morph()
-    onSlashedChanged: morph()
     // The state into the drawing shown; one on its way out keeps its own.
     function morph() {
         if (!front)
             return
         const is = resolved()
         front.filled = filled || is.fill
-        front.slashed = slashed || is.slash
     }
     readonly property SymbolDrawing a: drawings.count > 1 ? drawings.itemAt(0) : null
     readonly property SymbolDrawing b: drawings.count > 1 ? drawings.itemAt(1) : null
@@ -101,7 +98,8 @@ Item {
     Spring { id: wiggleSpring; response: 0.22; dampingFraction: 0.25; restDistance: 0.1; restSpeed: 1 }
 
     // Ongoing activity: a phase running through cycles; a stopped activity finishes its cycle.
-    readonly property var periods: ({ pulse: 1.2, breathe: 1.8, rotate: 1.0, variable: 1.4, draw: 1.6 })
+    readonly property var periods: ({ pulse: 1.2, breathe: 1.8, rotate: 1.0, variable: 1.4, draw: 1.6, trail: 1.0 })
+    readonly property bool trailing: _running === "variable" && !!front && front.trailing
     property string _running: ""
     property real phase: 0                  // 0-1 in the current cycle
     property bool _finishing: false
@@ -128,7 +126,7 @@ Item {
             if (a) a.presence.step(dt)
             if (b) b.presence.step(dt)
             if (root._running !== "") {
-                let p = root.phase + dt / (root.periods[root._running] || 1)
+                let p = root.phase + dt / (root.trailing ? root.periods.trail : root.periods[root._running] || 1)
                 if (p >= 1) {
                     if (root._finishing) {
                         root._running = ""

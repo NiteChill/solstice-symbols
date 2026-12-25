@@ -1,0 +1,15 @@
+<!-- QR code: three eyes near a real code's proportions (thin ring, equal gap, large centre; line 7),
+     and a field of small modules on a 4 x 4 grid. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="eyes">
+    <rect x="9.5" y="9.5" width="33" height="33" rx="4" stroke-width="7"/>
+    <rect x="19.0" y="19.0" width="14" height="14" rx="2" fill="#111" stroke="none"/>
+    <rect x="57.5" y="9.5" width="33" height="33" rx="4" stroke-width="7"/>
+    <rect x="67.0" y="19.0" width="14" height="14" rx="2" fill="#111" stroke="none"/>
+    <rect x="9.5" y="57.5" width="33" height="33" rx="4" stroke-width="7"/>
+    <rect x="19.0" y="67.0" width="14" height="14" rx="2" fill="#111" stroke="none"/>
+  </g>
+  <g id="modules">
+    <path d="M 54 54 L 64 54 L 64 64 L 54 64 Z M 74 54 L 84 54 L 84 64 L 74 64 Z M 64 64 L 74 64 L 74 74 L 64 74 Z M 84 64 L 94 64 L 94 74 L 84 74 Z M 54 74 L 64 74 L 64 84 L 54 84 Z M 74 74 L 84 74 L 84 84 L 74 84 Z M 64 84 L 74 84 L 74 94 L 64 94 Z M 84 84 L 94 84 L 94 94 L 84 94 Z" fill="#111" stroke="none"/>
+  </g>
+</svg>

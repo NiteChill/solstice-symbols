@@ -1,0 +1,12 @@
+<!-- Hidden. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-9 0 118 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lid">
+    <path d="M -1 50 C -1 42 19 18.5 50 18.5 C 81 18.5 101 42 101 50 C 101 58 81 81.5 50 81.5 C 19 81.5 -1 58 -1 50 Z"/>
+  </g>
+  <g id="iris">
+    <circle cx="50" cy="50" r="18" fill="#111" stroke="none"/>
+  </g>
+  <g id="slash">
+    <line x1="15" y1="9.5" x2="85" y2="90.5"/>
+  </g>
+</svg>

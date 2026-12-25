@@ -1,0 +1,9 @@
+<!-- Checklist. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 8 31 L 15.2 39.48 Q 16.5 41 17.62 39.34 L 32 18"/>
+    <path d="M 8 71 L 15.2 79.48 Q 16.5 81 17.62 79.34 L 32 58"/>
+    <path d="M 52 30 L 92 30"/>
+    <path d="M 52 70 L 92 70"/>
+  </g>
+</svg>

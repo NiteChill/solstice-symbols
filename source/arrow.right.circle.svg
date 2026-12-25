@@ -1,0 +1,10 @@
+<!-- Arrow right, in a circle. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <circle cx="50" cy="50" r="41"/>
+  </g>
+  <g id="mark">
+    <path d="M 31 50 L 68 50"/>
+    <path d="M 54 35 L 67.23 48.23 Q 69 50 67.23 51.77 L 54 65"/>
+  </g>
+</svg>

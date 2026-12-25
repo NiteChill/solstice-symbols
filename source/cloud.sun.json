@@ -1,6 +1,6 @@
 {
   "layers": {
-    "sun": { "color": "yellow", "cutBy": { "layer": "cloud", "gap": 7 } },
+    "sun": { "color": "yellow", "cutBy": { "layer": "cloud", "gap": 6.5 } },
     "rays": { "level": "secondary", "color": "yellow" }
   }
 }

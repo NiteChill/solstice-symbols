@@ -1,0 +1,11 @@
+<!-- A branch: three equal rings on a square's corners, a straight trunk, a branch that turns one
+     quarter circle into the trunk's middle. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <circle cx="26" cy="20" r="11.5"/>
+    <circle cx="26" cy="80" r="11.5"/>
+    <circle cx="74" cy="20" r="11.5"/>
+    <path d="M 26 31.5 L 26 68.5"/>
+    <path d="M 74 31.5 L 74 36 A 14 14 0 0 1 60 50 L 26 50"/>
+  </g>
+</svg>

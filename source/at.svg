@@ -1,0 +1,7 @@
+<!-- At sign. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <circle cx="50" cy="50" r="15"/>
+    <path d="M 65 35 L 65 54 C 65 62 70 66.5 76 66.5 C 85 66.5 90 59.5 90 50 A 40 40 0 1 0 74 82"/>
+  </g>
+</svg>

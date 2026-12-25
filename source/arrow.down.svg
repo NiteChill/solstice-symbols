@@ -1,5 +1,5 @@
 <!-- Arrow down: arrow.up, turned. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 0 76 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 0 76 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <line x1="50" y1="16" x2="50" y2="81"/>
   <path d="M 26 58 L 48.497 80.497 A 2.125 2.125 0 0 0 51.503 80.497 L 74 58"/>
 </svg>

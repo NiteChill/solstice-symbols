@@ -1,0 +1,13 @@
+<!-- Broadcast: a mast and its waves. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="solid">
+    <circle cx="50" cy="38.29" r="8" fill="#111" stroke="none"/>
+  </g>
+  <g id="lines">
+    <path d="M 50 38.29 L 50 88.29"/>
+    <path d="M 65.37 23.98 A 21 21 0 0 1 65.37 52.6"/>
+    <path d="M 34.63 23.98 A 21 21 0 0 0 34.63 52.6"/>
+    <path d="M 78.54 11.71 A 39 39 0 0 1 78.54 64.87"/>
+    <path d="M 21.46 11.71 A 39 39 0 0 0 21.46 64.87"/>
+  </g>
+</svg>

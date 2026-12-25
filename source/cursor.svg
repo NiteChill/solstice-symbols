@@ -1,0 +1,6 @@
+<!-- Pointer. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <path d="M 25.06 10.57 Q 22 8 22 12 L 21.98 76.83 Q 21.98 80.83 24.59 77.81 L 35.35 65.37 Q 37.96 62.35 39.65 65.97 L 48.53 85 Q 50.22 88.63 53.84 86.94 L 62 83.13 Q 65.63 81.44 63.94 77.82 L 55.06 58.79 Q 53.37 55.16 57.37 55.1 L 73.81 54.86 Q 77.81 54.8 74.74 52.23 Z"/>
+  </g>
+</svg>

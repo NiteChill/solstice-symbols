@@ -1,10 +1,10 @@
-<!-- Terminal: a frame with a prompt and a cursor line. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- Terminal: a frame and a prompt. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <g id="frame">
-    <rect x="8.25" y="16" width="83.5" height="68" rx="12.24"/>
+    <rect x="6.5" y="15.5" width="87" height="69" rx="13"/>
   </g>
   <g id="prompt">
-    <path d="M 25 37 L 35.497 47.497 A 2.125 2.125 0 0 1 35.497 50.503 L 25 61"/>
-    <line x1="45" y1="62" x2="64" y2="62"/>
+    <path d="M 25 37 L 36.23 48.23 Q 38 50 36.23 51.77 L 25 63"/>
+    <line x1="52" y1="63" x2="70" y2="63"/>
   </g>
 </svg>

@@ -1,0 +1,9 @@
+<!-- Fill: solid, the details cut out. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="front">
+    <path d="M 14.5 40 L 47 40 A 10 10 0 0 1 57 50 L 57 68 A 10 10 0 0 1 47 78 L 31 78 L 17 91 L 17 78 L 14.5 78 A 10 10 0 0 1 4.5 68 L 4.5 50 A 10 10 0 0 1 14.5 40 Z" fill="#111"/>
+  </g>
+  <g id="back">
+    <path d="M 47 10 L 85.5 10 A 10 10 0 0 1 95.5 20 L 95.5 40 A 10 10 0 0 1 85.5 50 L 85 50 L 85 64 L 70 50 L 47 50 A 10 10 0 0 1 37 40 L 37 20 A 10 10 0 0 1 47 10 Z" fill="#111"/>
+  </g>
+</svg>

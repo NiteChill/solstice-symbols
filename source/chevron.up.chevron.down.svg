@@ -1,0 +1,7 @@
+<!-- A picker: a chevron up over one down. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 0 68 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 27 36 L 48.23 14.77 Q 50 13 51.77 14.77 L 73 36"/>
+    <path d="M 27 64 L 48.23 85.23 Q 50 87 51.77 85.23 L 73 64"/>
+  </g>
+</svg>

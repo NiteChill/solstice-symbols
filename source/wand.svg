@@ -1,0 +1,9 @@
+<!-- Magic wand. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 11 89 L 48 52"/>
+  </g>
+  <g id="solid">
+    <path d="M 69 6 C 73.25 20.5 79.5 26.75 94 31 C 79.5 35.25 73.25 41.5 69 56 C 64.75 41.5 58.5 35.25 44 31 C 58.5 26.75 64.75 20.5 69 6 Z" fill="#111" stroke-width="4"/>
+  </g>
+</svg>

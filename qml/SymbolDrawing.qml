@@ -1,6 +1,6 @@
 // One symbol drawn from its source (symbols.js): the parts grouped into Shapes by kind, layer,
 // level and variant, each at the symbols' one stroke. Owns the state morphs (outline to
-// fill, the slash drawing on, levels lighting one after another). Symbol.qml wraps two of these
+// fill, levels lighting one after another). Symbol.qml wraps two of these
 // (for replacing one symbol with another) and adds feedback and activities.
 import QtQuick
 import QtQuick.Shapes
@@ -18,7 +18,6 @@ Item {
     property var palette: []
     property var colors: ({})                // multicolor: shades by name, over Geo.COLORS
     property bool filled: false
-    property bool slashed: false
     property real value: -1                  // levels and meters, 0-1; below 0 = every level lit
     property real sweep: -1                  // an activity cycling the levels, 0-1; below 0 = off
     property real drawClock: -1              // seconds into a draw-on (Symbol's "draw"); below 0 = drawn
@@ -47,41 +46,37 @@ Item {
 
     // Morphs.
     property alias fillAmount: fillSpring.value
-    property alias slashAmount: slashSpring.value
     Spring { id: fillSpring; response: 0.3; dampingFraction: 1; restDistance: 0.002; restSpeed: 0.02 }
-    Spring { id: slashSpring; response: 0.35; dampingFraction: 1; restDistance: 0.002; restSpeed: 0.02 }
     onFilledChanged: fillSpring.target = filled && sym && sym.hasFill ? 1 : 0
-    onSlashedChanged: slashSpring.target = slashed && sym && sym.hasSlash ? 1 : 0
     onSymChanged: {
         fillSpring.jump(filled && sym && sym.hasFill ? 1 : 0)
-        slashSpring.jump(slashed && sym && sym.hasSlash ? 1 : 0)
         rebuild()
     }
     Component.onCompleted: {
         fillSpring.jump(filled && sym && sym.hasFill ? 1 : 0)
-        slashSpring.jump(slashed && sym && sym.hasSlash ? 1 : 0)
         rebuild()
     }
     FrameAnimation {
-        running: fillSpring.moving || slashSpring.moving
+        running: fillSpring.moving
         onTriggered: {
             fillSpring.step(frameTime)
-            slashSpring.step(frameTime)
         }
     }
 
     // Parts grouped: one Shape per group. Rebuilt only when the symbol changes.
     property var groups: []      // drawn under the erase
-    property var slashGroups: [] // drawn on top
+    property var topGroups: []   // after the erase: the slash, drawn over its cut
     property var eraseGroups: []
     property var knockGroups: [] // cut out in monochrome, drawn on top otherwise
     function rebuild() {
         const base = {}, top = {}, erase = {}, knock = {}
         const order = []
+        let cut = false
         if (sym) {
             for (const p of sym.parts) {
                 const key = [p.kind, p.layer, p.level, p.variant, p.widthMul, p.rule, p.grow, p.tone || "", p.color || ""].join("|")
-                const into = p.kind === "erase" ? erase : p.knock ? knock : p.variant === "slash" ? top : base
+                const into = p.kind === "erase" ? erase : p.knock ? knock : cut ? top : base
+                if (p.kind === "erase") cut = true
                 if (!into[key]) {
                     into[key] = { kind: p.kind, layer: p.layer, level: p.level, variant: p.variant, knock: !!p.knock,
                                   widthMul: p.widthMul, rule: p.rule, grow: p.grow, tone: p.tone || "", color: p.color || "", parts: [] }
@@ -92,7 +87,8 @@ Item {
         }
         const pick = (o) => order.filter(e => e[0] === o).map(e => o[e[1]])
         groups = pick(base)
-        slashGroups = pick(top)
+        groups.forEach((g, i) => g.order = i)
+        topGroups = pick(top)
         eraseGroups = pick(erase)
         knockGroups = pick(knock)
     }
@@ -103,8 +99,7 @@ Item {
     readonly property var drawPlan: {
         const plan = []
         let t = 0
-        for (let i = 0; i < groups.length; i++) {
-            const g = groups[i]
+        for (const g of groups.concat(topGroups)) {
             if (variantAlpha(g.variant) < 0.5) { plan.push(null); continue }
             let len = 0, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9
             const pts = Geo.flatten(Geo.groupPath(g.parts, stroke, 1))
@@ -132,10 +127,14 @@ Item {
 
     readonly property bool knocking: rendering !== "hierarchical" && rendering !== "palette"
                                      && knockGroups.some(g => variantAlpha(g.variant) > 0.001)
-    readonly property bool erasing: knocking || eraseGroups.some(g => g.variant !== "slash" || slashSpring.value > 0.001)
+    readonly property bool erasing: knocking || eraseGroups.length > 0
 
+    // A loader: its steps follow no value. In hierarchical rendering, or while it turns, each is
+    // fainter than the one before; else all are full.
+    readonly property bool trailing: !!sym && sym.unlit === "trail"
+    readonly property bool trailShown: trailing && (rendering === "hierarchical" || sweep >= 0)
     function levelLit(level) {
-        if (level === 0 || !sym)
+        if (level === 0 || !sym || trailing)
             return true
         if (sweep >= 0)
             return level <= Math.floor(sweep * (sym.levels + 1))
@@ -148,8 +147,6 @@ Item {
             return sym && sym.hasFill ? 1 - fillSpring.value : 1
         if (variant === "fill")
             return fillSpring.value
-        if (variant === "unslashed")
-            return 1 - slashSpring.value
         return 1
     }
     function layerColor(group) {
@@ -167,24 +164,14 @@ Item {
     Item {
         id: content
         anchors.fill: parent
-        Item {
-            x: drawing.slot.left * drawing.unit
-            width: drawing.box.width
-            height: 100
-            transform: Scale { xScale: drawing.unit; yScale: drawing.unit }
-            Repeater {
-                model: drawing.groups
-                SymbolPart {
-                    required property int index
-                    readonly property real drawT: drawing.drawProgress(index)
-                    readonly property var plan: drawing.drawPlan[index] || null
-                    host: drawing
-                    trimEnd: group.kind === "stroke" ? drawing.minJerk(drawT) : 1
-                    opacity: layerAlpha * levelAlpha * toneAlpha * drawing.variantAlpha(group.variant) * (group.kind === "solid" ? Math.min(1, drawT * 2.5) : 1)
-                    pop: group.kind === "solid" && drawT < 1 ? drawing.popScale(drawT) : 1
-                    popX: plan ? plan.cx : 50
-                    popY: plan ? plan.cy : 50
-                }
+        // Nested, each layer over the lighter ones: where two overlap, the stronger one shows.
+        SymbolPlate {
+            host: drawing
+            level: 1
+            SymbolPlate {
+                host: drawing
+                level: 2
+                SymbolPlate { host: drawing; level: 3 }
             }
         }
     }
@@ -200,7 +187,12 @@ Item {
             transform: Scale { xScale: drawing.unit; yScale: drawing.unit }
             Repeater {
                 model: drawing.erasing ? drawing.eraseGroups.concat(drawing.knocking ? drawing.knockGroups : []) : []
-                SymbolPart { host: drawing; mask: true; trimEnd: group.variant === "slash" ? drawing.slashAmount : 1 }
+                SymbolPart {
+                    required property int index
+                    host: drawing
+                    mask: true
+                    trimEnd: group.kind === "erase" ? drawing.minJerk(drawing.drawProgress(drawing.groups.length + index)) : 1
+                }
             }
         }
     }
@@ -238,7 +230,7 @@ Item {
         }
     }
 
-    // The slash, over everything.
+    // The slash, over everything; it draws on last, its cut with it.
     Item {
         anchors.fill: parent
         Item {
@@ -247,8 +239,12 @@ Item {
             height: 100
             transform: Scale { xScale: drawing.unit; yScale: drawing.unit }
             Repeater {
-                model: drawing.slashGroups
-                SymbolPart { host: drawing; trimEnd: drawing.slashAmount }
+                model: drawing.topGroups
+                SymbolPart {
+                    required property int index
+                    host: drawing
+                    trimEnd: drawing.minJerk(drawing.drawProgress(drawing.groups.length + index))
+                }
             }
         }
     }

@@ -1,0 +1,14 @@
+<!-- Dashed square (selection): eight dashes of one length (18), one on each corner and side, evenly
+     spaced; corners tighter than the square's, so it still reads as one. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 12.25 23.61 L 12.25 23.25 A 11 11 0 0 1 23.25 12.25 L 23.61 12.25"/>
+    <path d="M 76.39 12.25 L 76.75 12.25 A 11 11 0 0 1 87.75 23.25 L 87.75 23.61"/>
+    <path d="M 87.75 76.39 L 87.75 76.75 A 11 11 0 0 1 76.75 87.75 L 76.39 87.75"/>
+    <path d="M 23.61 87.75 L 23.25 87.75 A 11 11 0 0 1 12.25 76.75 L 12.25 76.39"/>
+    <path d="M 41 12.25 L 59 12.25"/>
+    <path d="M 87.75 41 L 87.75 59"/>
+    <path d="M 59 87.75 L 41 87.75"/>
+    <path d="M 12.25 59 L 12.25 41"/>
+  </g>
+</svg>

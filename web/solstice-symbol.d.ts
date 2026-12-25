@@ -10,7 +10,7 @@ export type SymbolReplaceStyle = "downUp" | "upUp" | "offUp"
 
 /** The element's attributes (as in HTML: booleans are present or absent, square="false" turns the slot off). */
 export interface SolsticeSymbolAttributes {
-    /** A symbol, with its state if wanted: "bell", "bell.fill", "bell.slash". */
+    /** A symbol, or its filled version: "bell", "bell.fill", "bell.slash". */
     name?: SymbolName
     /** In px; the text's font-size by default. */
     size?: number | string
@@ -21,7 +21,6 @@ export interface SolsticeSymbolAttributes {
     /** Comma-separated, one colour per layer. */
     palette?: string
     filled?: boolean
-    slashed?: boolean
     value?: number | string
     activity?: SymbolActivity
     emphasized?: boolean
@@ -35,7 +34,6 @@ export declare class SolsticeSymbol extends HTMLElement {
     /** -1 when unset: every level lit. */
     value: number
     filled: boolean
-    slashed: boolean
     activity: SymbolActivity | ""
     emphasized: boolean
     bounce(): void

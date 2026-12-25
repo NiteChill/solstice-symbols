@@ -1,5 +1,5 @@
 <!-- Arrow right (forward): a shaft and an open head. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <line x1="16" y1="50" x2="81" y2="50"/>
   <path d="M 58 26 L 80.497 48.497 A 2.125 2.125 0 0 1 80.497 51.503 L 58 74"/>
 </svg>

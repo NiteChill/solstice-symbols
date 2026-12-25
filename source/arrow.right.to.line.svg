@@ -1,0 +1,8 @@
+<!-- An arrow to a line on the right. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 16 50 L 65 50"/>
+    <path d="M 48 32 L 64.23 48.23 Q 66 50 64.23 51.77 L 48 68"/>
+    <path d="M 84 20 L 84 80"/>
+  </g>
+</svg>

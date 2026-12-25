@@ -1,0 +1,10 @@
+<!-- Box. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <path d="M 45.6 8.37 Q 50 6 54.4 8.37 L 84.6 24.63 Q 89 27 89 32 L 89 68 Q 89 73 84.6 75.37 L 54.4 91.63 Q 50 94 45.6 91.63 L 15.4 75.37 Q 11 73 11 68 L 11 32 Q 11 27 15.4 24.63 Z"/>
+  </g>
+  <g id="mark">
+    <path d="M 12 28 L 47.37 47.55 Q 50 49 52.63 47.55 L 88 28"/>
+    <path d="M 50 49 L 50 91.5"/>
+  </g>
+</svg>

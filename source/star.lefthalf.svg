@@ -1,0 +1,9 @@
+<!-- Half a star, for ratings. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 50 10.4 L 63.19 36.25 L 91.85 40.8 L 71.34 61.33 L 75.86 90 L 50 76.84 L 24.14 90 L 28.66 61.33 L 8.15 40.8 L 36.81 36.25 Z M 39.45 39.88 L 16.52 43.52 L 32.93 59.95 L 29.31 82.88 L 50 72.35 L 70.69 82.88 L 67.07 59.95 L 83.48 43.52 L 60.55 39.88 L 50 19.2 Z" fill="#111" stroke-width="5"/>
+  </g>
+  <g id="solid">
+    <path d="M 50 10.4 L 50 76.84 L 24.14 90 L 28.66 61.33 L 8.15 40.8 L 36.81 36.25 Z" fill="#111" stroke="none"/>
+  </g>
+</svg>

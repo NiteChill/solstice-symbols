@@ -1,0 +1,9 @@
+<!-- As arrow.turn.up.left, with solid heads (small arrows, or beside other triangles). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 83 74.75 L 83 58.75 A 22 22 0 0 0 61 36.75 L 33.5 36.75"/>
+  </g>
+  <g id="heads">
+    <path d="M 33.5 23.25 L 15 36.75 L 33.5 50.25 Z" fill="#111" stroke-width="5"/>
+  </g>
+</svg>

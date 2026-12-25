@@ -1,0 +1,10 @@
+<!-- As square.and.arrow.up, with solid heads (small arrows, or beside other triangles). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 34 40 L 28 40 C 22.5 40 18 44.5 18 50 L 18 80 C 18 85.5 22.5 90 28 90 L 72 90 C 77.5 90 82 85.5 82 80 L 82 50 C 82 44.5 77.5 40 72 40 L 66 40"/>
+    <path d="M 50 62 L 50 26.5"/>
+  </g>
+  <g id="heads">
+    <path d="M 63.5 26.5 L 50 8 L 36.5 26.5 Z" fill="#111" stroke-width="5"/>
+  </g>
+</svg>

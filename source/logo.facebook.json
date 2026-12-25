@@ -1,5 +1,1 @@
-{
-  "fill": { "layers": {
-    "circle": { "level": "secondary" }
-  } }
-}
+{ "layers": { "mark": { "gap": true } } }

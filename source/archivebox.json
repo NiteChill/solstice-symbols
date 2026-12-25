@@ -1,5 +1,6 @@
 {
   "fill": { "layers": {
-    "box": { "level": "secondary" }
+    "box": { "level": "secondary" },
+    "seam": { "gap": true }
   } }
 }

@@ -1,0 +1,9 @@
+<!-- Video. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <rect x="6.5" y="15.5" width="87" height="69" rx="13"/>
+  </g>
+  <g id="mark">
+    <path d="M 38 34.92 A 3.4 3.4 0 0 1 43.11 31.98 L 68.97 47.06 A 3.4 3.4 0 0 1 68.97 52.94 L 43.11 68.02 A 3.4 3.4 0 0 1 38 65.08 Z" fill="#111" stroke="none"/>
+  </g>
+</svg>

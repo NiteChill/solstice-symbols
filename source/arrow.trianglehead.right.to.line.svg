@@ -1,0 +1,10 @@
+<!-- As arrow.right.to.line, with solid heads (small arrows, or beside other triangles). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 16 50 L 49.5 50"/>
+    <path d="M 84 20 L 84 80"/>
+  </g>
+  <g id="heads">
+    <path d="M 49.5 63.5 L 68 50 L 49.5 36.5 Z" fill="#111" stroke-width="5"/>
+  </g>
+</svg>

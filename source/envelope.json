@@ -1,5 +1,5 @@
 {
   "fill": { "layers": {
-    "envelope": { "level": "secondary" }
+    "flap": { "gap": true }
   } }
 }

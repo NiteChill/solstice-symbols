@@ -1,4 +1,4 @@
 <!-- Heart: two full lobes and a soft point. Fill: solid. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <path d="M 50 84 C 26 69 10 54 10 36 C 10 24 19 16 30 16 C 39 16 46 21 50 29 C 54 21 61 16 70 16 C 81 16 90 24 90 36 C 90 54 74 69 50 84 Z"/>
 </svg>

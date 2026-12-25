@@ -1,0 +1,8 @@
+<!-- Italic. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 0 76 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 43 12 L 75 12"/>
+    <path d="M 25 88 L 57 88"/>
+    <path d="M 59 12 L 41 88"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<!-- Watch. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 34 25 L 36.74 10.93 Q 37.5 7 41.5 7 L 58.5 7 Q 62.5 7 63.26 10.93 L 66 25"/>
+    <path d="M 34 75 L 36.74 89.07 Q 37.5 93 41.5 93 L 58.5 93 Q 62.5 93 63.26 89.07 L 66 75"/>
+  </g>
+  <g id="body">
+    <rect x="22" y="25" width="56" height="50" rx="15"/>
+  </g>
+  <g id="mark">
+    <path d="M 50 40 L 50 50 Q 50 51 51 51 L 59 51"/>
+  </g>
+</svg>

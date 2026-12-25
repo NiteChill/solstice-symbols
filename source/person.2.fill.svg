@@ -1,11 +1,11 @@
-<!-- Fill: both people solid, the one behind masked the same way. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 96 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-  <g id="front" fill="#111">
-    <circle cx="37" cy="34.1" r="11.9"/>
-    <path d="M 11.5 74.9 C 11.5 63.85 22.55 57.9 37 57.9 C 51.45 57.9 62.5 63.85 62.5 74.9 C 62.5 77.7 60.2 80 57.4 80 L 16.6 80 C 13.8 80 11.5 77.7 11.5 74.9 Z"/>
+<!-- Fill: solid. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="front">
+    <circle cx="37" cy="30.5" r="13.5" fill="#111"/>
+    <path d="M 6.5 77 C 6.5 65 20 57.5 37 57.5 C 54 57.5 67.5 65 67.5 77 C 67.5 80.5 65.3 82.5 62 82.5 L 12 82.5 C 8.7 82.5 6.5 80.5 6.5 77 Z" fill="#111"/>
   </g>
-  <g id="back" fill="#111">
-    <circle cx="74" cy="34.2" r="9.8"/>
-    <path d="M 53 67.8 C 53 58.7 62.1 53.8 74 53.8 C 85.9 53.8 95 58.7 95 67.8 C 95 70.11 93.11 72 90.8 72 L 57.2 72 C 54.89 72 53 70.11 53 67.8 Z"/>
+  <g id="back">
+    <circle cx="68" cy="30.5" r="13.5" fill="#111"/>
+    <path d="M 38.5 77 C 38.5 65 51.5 57.5 68.5 57.5 C 85.5 57.5 98 65 98 77 C 98 80.5 95.8 82.5 92.5 82.5 L 43.5 82.5 C 40.2 82.5 38.5 80.5 38.5 77 Z" fill="#111"/>
   </g>
 </svg>

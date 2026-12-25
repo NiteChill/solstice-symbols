@@ -1,0 +1,9 @@
+<!-- Split view, side by side. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <rect x="6.5" y="15.5" width="87" height="69" rx="13"/>
+  </g>
+  <g id="mark">
+    <path d="M 50 15.5 L 50 84.5"/>
+  </g>
+</svg>

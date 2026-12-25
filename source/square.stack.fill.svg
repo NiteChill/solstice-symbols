@@ -1,0 +1,12 @@
+<!-- Fill: every sheet solid. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="top">
+    <path d="M 43.89 14.64 Q 50 12.5 56.11 14.64 L 90.89 26.86 Q 97 29 90.89 31.14 L 56.11 43.35 Q 50 45.5 43.89 43.35 L 9.11 31.14 Q 3 29 9.11 26.86 Z" fill="#111"/>
+  </g>
+  <g id="middle">
+    <path d="M 43.89 35.65 Q 50 33.5 56.11 35.65 L 90.89 47.85 Q 97 50 90.89 52.15 L 56.11 64.36 Q 50 66.5 43.89 64.36 L 9.11 52.15 Q 3 50 9.11 47.85 Z" fill="#111"/>
+  </g>
+  <g id="bottom">
+    <path d="M 43.89 56.65 Q 50 54.5 56.11 56.65 L 90.89 68.86 Q 97 71 90.89 73.14 L 56.11 85.36 Q 50 87.5 43.89 85.36 L 9.11 73.14 Q 3 71 9.11 68.86 Z" fill="#111"/>
+  </g>
+</svg>

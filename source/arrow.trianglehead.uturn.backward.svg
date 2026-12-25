@@ -1,0 +1,9 @@
+<!-- As arrow.uturn.backward, with solid heads (small arrows, or beside other triangles). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 38.5 33.75 L 62 33.75 C 74.2 33.75 84 43.55 84 55.75 C 84 67.95 74.2 77.75 62 77.75 L 40 77.75"/>
+  </g>
+  <g id="heads">
+    <path d="M 38.5 20.25 L 20 33.75 L 38.5 47.25 Z" fill="#111" stroke-width="5"/>
+  </g>
+</svg>

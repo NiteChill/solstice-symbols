@@ -2,7 +2,7 @@
      along its two tangents to a small round tip, clear of the dial by more than a stroke. It
      turns with the value across the dial's 240 degrees (0 at its left end, 1 at its right); with
      no value it points up and to the right. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <g id="dial">
     <path d="M 17.091 78.5 A 38 38 0 1 1 82.909 78.5"/>
   </g>

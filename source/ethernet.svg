@@ -1,12 +1,11 @@
-<!-- Ethernet: a port seen face on, its key stepping down at the bottom, three contacts
-     (secondary). -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- Ethernet: a socket and its three pins. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <g id="port">
-    <path d="M 17.635 22 L 82.365 22 A 2.635 2.635 0 0 1 85 24.635 L 85 62.385 A 1.615 1.615 0 0 1 83.385 64 L 71.615 64 A 1.615 1.615 0 0 0 70 65.615 L 70 76.385 A 1.615 1.615 0 0 1 68.385 78 L 31.615 78 A 1.615 1.615 0 0 1 30 76.385 L 30 65.615 A 1.615 1.615 0 0 0 28.385 64 L 17.635 64 A 2.635 2.635 0 0 1 15 61.365 L 15 24.635 A 2.635 2.635 0 0 1 17.635 22 Z"/>
+    <path d="M 9 20 Q 9 16 13 16 L 87 16 Q 91 16 91 20 L 91 61 Q 91 65 87 65 L 78 65 Q 74 65 74 69 L 74 79 Q 74 83 70 83 L 30 83 Q 26 83 26 79 L 26 69 Q 26 65 22 65 L 13 65 Q 9 65 9 61 Z"/>
   </g>
   <g id="pins">
-    <line x1="37" y1="36" x2="37" y2="46"/>
-    <line x1="50" y1="36" x2="50" y2="46"/>
-    <line x1="63" y1="36" x2="63" y2="46"/>
+    <line x1="32" y1="35" x2="32" y2="45"/>
+    <line x1="50" y1="35" x2="50" y2="45"/>
+    <line x1="68" y1="35" x2="68" y2="45"/>
   </g>
 </svg>

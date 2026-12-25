@@ -1,9 +1,0 @@
-<!-- History: a clock (hands as the clock's: up and to the lower right) whose rim is a
-     counterclockwise arrow, its head on the left pointing down into the opening, clear of the
-     hands; the head a solid triangle (an arrow along a curve gets a triangle; a straight one
-     keeps its chevron), a little smaller here so the left side doesn't weigh. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M 37.5 81.177 A 36 36 0 1 0 19.5 50"/>
-  <path d="M 10.479 48.583 L 19.5 61.47 L 28.521 48.583 L 10.479 48.583 Z" fill="#111" stroke-width="5.667"/>
-  <path d="M 55.5 31.5 L 55.5 49.086 A 1.615 1.615 0 0 0 56.284 50.471 L 68.36 57.72"/>
-</svg>

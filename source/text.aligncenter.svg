@@ -1,0 +1,9 @@
+<!-- Text, centred. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 12 17 L 88 17"/>
+    <path d="M 27 39 L 73 39"/>
+    <path d="M 17 61 L 83 61"/>
+    <path d="M 33 83 L 67 83"/>
+  </g>
+</svg>

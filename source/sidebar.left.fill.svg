@@ -1,9 +1,9 @@
-<!-- Fill: the frame solid, cut along the sidebar. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- Fill: solid, a cut along the column. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <g id="frame">
-    <rect x="8.25" y="16" width="83.5" height="68" rx="12.24" fill="#111"/>
+    <rect x="6.5" y="15.5" width="87" height="69" rx="13" fill="#111"/>
   </g>
   <g id="divider">
-    <line x1="36" y1="10" x2="36" y2="90" stroke="#fff" stroke-width="7"/>
+    <line x1="36" y1="5" x2="36" y2="95" stroke="#fff"/>
   </g>
 </svg>

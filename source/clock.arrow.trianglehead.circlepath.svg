@@ -1,0 +1,12 @@
+<!-- History: a clock whose rim is an arrow running back. Centred on its circle; the head on the left doesn't count. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="rim">
+    <path d="M 31.25 82.48 A 37.5 37.5 0 1 0 12.5 50"/>
+  </g>
+  <g id="head">
+    <path d="M 2.5 48 L 12.5 62 L 22.5 48 Z" fill="#111" stroke-width="5"/>
+  </g>
+  <g id="hands">
+    <path d="M 50 30 L 50 50 L 64 50"/>
+  </g>
+</svg>

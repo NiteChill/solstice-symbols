@@ -7,7 +7,7 @@
 //
 // The shapes come from the shell's geometry (geometry.js, generated from qml/geometry.js) and the
 // data (symbols.js / symbols.json, FORMAT.md), so every outline matches the shell's.
-import { SCALES, STROKE, COLORS, resolveName, boxAt, slotAt, eraseWidth, groupPath, flatten } from "./geometry.js"
+import { SCALES, STROKE, COLORS, resolveName, boxAt, slotAt, trailAlpha, eraseWidth, groupPath, flatten } from "./geometry.js"
 import { DATA } from "./symbols.js"
 import { Spring } from "./spring.js"
 
@@ -16,7 +16,7 @@ export const FORMAT = DATA.format
 const DIM = 0.25                     // unlit levels, dim tones
 const LEVEL_FADE = 0.16              // s, each level's fade
 const LEVEL_STAGGER = 0.05           // s between levels changing together
-const PERIODS = { pulse: 1.2, breathe: 1.8, rotate: 1.0, variable: 1.4, draw: 1.6 }
+const PERIODS = { pulse: 1.2, breathe: 1.8, rotate: 1.0, variable: 1.4, draw: 1.6, trail: 1.0 }
 const LAYER_ALPHA = [1, 0.5, 0.25]   // hierarchical rendering
 
 export function symbolNames() {
@@ -35,7 +35,8 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").repl
 const scaleAbout = (s, x, y) => `translate(${r3(x)} ${r3(y)}) scale(${r3(s)}) translate(${r3(-x)} ${r3(-y)})`
 
 // A symbol's parts grouped as the QML groups them (kind, layer, level, variant, width, rule,
-// grow, tone, colour): the base (under the erase), the slash (on top) and the erase.
+// grow, tone, colour): the base, the erase parts that cut it (along a slash), and
+// what comes after them (the slash itself), drawn on top of the cut.
 const groupCache = new Map()
 function groupsOf(name) {
     if (groupCache.has(name)) return groupCache.get(name)
@@ -43,7 +44,7 @@ function groupsOf(name) {
     const base = [], top = [], erase = [], knock = [], index = {}
     if (sym) {
         for (const p of sym.parts) {
-            const into = p.kind === "erase" ? erase : p.knock ? knock : p.variant === "slash" ? top : base
+            const into = p.kind === "erase" ? erase : p.knock ? knock : erase.length ? top : base
             const key = (into === erase ? "e" : into === knock ? "k" : into === top ? "t" : "b")
                 + [p.kind, p.layer, p.level, p.variant, p.widthMul, p.rule, p.grow, p.tone || "", p.color || ""].join("|")
             if (!index[key]) {
@@ -59,13 +60,12 @@ function groupsOf(name) {
     return g
 }
 
-// One drawing of one symbol with its own morphs (fill, slash), level fades and presence (for
+// One drawing of one symbol with its own morph (fill), level fades and presence (for
 // replacing): SymbolDrawing.qml.
 class Drawing {
     constructor() {
         this.name = ""
         this.fill = new Spring({ response: 0.3, dampingFraction: 1 })
-        this.slash = new Spring({ response: 0.35, dampingFraction: 1 })
         this.presence = new Spring({ response: 0.32, dampingFraction: 0.72 })
         this.leaving = false
         this.leaveStyle = "downUp"
@@ -79,7 +79,6 @@ class Drawing {
         this.name = name
         const { sym, base } = this.groups
         this.fill.jump(st.filled && sym && sym.hasFill ? 1 : 0)
-        this.slash.jump(st.slashed && sym && sym.hasSlash ? 1 : 0)
         this.lit = base.map((g) => this.levelLit(g.level, st.value, -1))
         this.level = base.map((g, i) => { const a = this.lit[i] ? 1 : this.unlitAlpha(); return { from: a, to: a, t0: now, dur: 0 } })
         this.plan = null
@@ -93,9 +92,15 @@ class Drawing {
         const { sym } = this.groups
         return sym && sym.unlit === "hide" ? 0 : DIM
     }
+    // A loader: its steps follow no value. In hierarchical rendering, or while it turns, each is
+    // fainter than the one before; else all are full.
+    get trailing() {
+        const { sym } = this.groups
+        return !!sym && sym.unlit === "trail"
+    }
     levelLit(level, value, sweep) {
         const { sym } = this.groups
-        if (level === 0 || !sym) return true
+        if (level === 0 || !sym || this.trailing) return true
         if (sweep >= 0) return level <= Math.floor(sweep * (sym.levels + 1))
         if (value < 0) return true
         return value > (level - 1) / sym.levels
@@ -120,7 +125,6 @@ class Drawing {
         const { sym } = this.groups
         if (variant === "outline") return sym && sym.hasFill ? 1 - this.fill.value : 1
         if (variant === "fill") return this.fill.value
-        if (variant === "unslashed") return 1 - this.slash.value
         return 1
     }
     // Draw-on: the parts one after another, each starting when the one before is
@@ -130,7 +134,7 @@ class Drawing {
         if (this.plan && this.planFill === fillKey) return this.plan
         const plan = []
         let t = 0
-        for (const g of this.groups.base) {
+        for (const g of this.groups.base.concat(this.groups.top)) {
             if (this.variantAlpha(g.variant) < 0.5) { plan.push(null); continue }
             let len = 0, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9
             const pts = flatten(groupPath(g.parts, stroke, 1))
@@ -180,14 +184,17 @@ function drawingSvg(dr, o) {
     const { sym, base, top, erase, knock } = dr.groups
     if (!sym) return ""
     const box = boxAt(sym)
-    const fill = dr.fill.value, slash = dr.slash.value
+    const fill = dr.fill.value
     const ink = (g) => o.rendering === "palette" && o.palette && o.palette[g.layer - 1] ? o.palette[g.layer - 1]
         : o.rendering === "multicolor" && g.color ? o.paint(g.color) : o.color
     const layerAlpha = (layer) => o.rendering === "hierarchical" ? LAYER_ALPHA[layer - 1] : 1
     const plan = o.drawClock >= 0 ? dr.drawPlan(o.stroke) : null
-    let body = ""
+    // Hierarchical: a layer's parts are drawn solid together, then lightened once (plates below), so
+    // two light parts that overlap don't add up.
+    const plates = ["", "", ""], hierarchical = o.rendering === "hierarchical"
+    const trailing = dr.trailing && (hierarchical || o.sweep >= 0)
     base.forEach((g, i) => {
-        let alpha = layerAlpha(g.layer) * animAt(dr.level[i], o.now) * (g.tone === "dim" ? DIM : 1)
+        let alpha = (trailing && g.level ? trailAlpha(g.level, sym.levels, Math.max(0, o.sweep)) : animAt(dr.level[i], o.now)) * (g.tone === "dim" ? DIM : 1)
             * dr.variantAlpha(g.variant)
         let trim = 1, transform = ""
         if (plan) {
@@ -204,13 +211,21 @@ function drawingSvg(dr, o) {
         if (!d) return
         // The fill grows into its outline.
         if (g.variant === "fill") transform = (transform ? transform + " " : "") + scaleAbout(0.82 + 0.18 * fill, box.x0 + box.width / 2, 50)
-        body += pathEl(g, d, ink(g), o.stroke, trim, alpha, transform)
+        plates[hierarchical ? g.layer - 1 : 0] += pathEl(g, d, ink(g), o.stroke, trim, alpha, transform)
     })
+    // Nested, each layer over the lighter ones: where two layers overlap, the stronger one shows.
+    let body = ""
+    for (let i = 2; i >= 0; i--) {
+        body += plates[i]
+        if (i && body) body = `<g opacity="${r3(LAYER_ALPHA[i] / LAYER_ALPHA[i - 1])}">${body}</g>`
+    }
     // Knocked-out marks: cut in one colour, drawn in their own layer when the layers have looks.
     const layered = o.rendering === "hierarchical" || o.rendering === "palette"
     const fillAt = (g) => g.variant === "fill" ? scaleAbout(0.82 + 0.18 * fill, box.x0 + box.width / 2, 50) : ""
     const knocking = !layered && knock.some((g) => dr.variantAlpha(g.variant) > 0.001)
-    const erasing = knocking || erase.some((g) => g.variant !== "slash" || slash > 0.001)
+    const erasing = knocking || erase.length > 0
+    // The slash draws on last, its cut with it.
+    const pen = (i) => { const p = plan && plan[base.length + i]; return p ? minJerk(clamp01((o.drawClock - p.start) / p.dur)) : 1 }
     if (erasing) {
         let mask = ""
         if (knocking)
@@ -218,8 +233,8 @@ function drawingSvg(dr, o) {
                 const a = dr.variantAlpha(g.variant), d = groupPath(g.parts, o.stroke, o.value)
                 if (a > 0.001 && d) mask += pathEl(g, d, "#000", o.stroke, 1, a, fillAt(g))
             }
-        for (const g of erase) {
-            const trim = g.variant === "slash" ? slash : 1
+        for (const [i, g] of erase.entries()) {
+            const trim = pen(i)
             if (trim <= 0.001) continue
             mask += pathEl(g, groupPath(g.parts, o.stroke, o.value), "#000", o.stroke, trim, 1, "")
         }
@@ -232,23 +247,24 @@ function drawingSvg(dr, o) {
             const a = layerAlpha(g.layer) * dr.variantAlpha(g.variant), d = groupPath(g.parts, o.stroke, o.value)
             if (a > 0.001 && d) body += pathEl(g, d, ink(g), o.stroke, 1, a, fillAt(g))
         }
-    for (const g of top) {
-        if (slash <= 0.001) continue
+    for (const [i, g] of top.entries()) {
+        const trim = pen(i)
+        if (trim <= 0.001) continue
         const d = groupPath(g.parts, o.stroke, o.value)
-        if (d) body += pathEl(g, d, ink(g), o.stroke, slash, layerAlpha(g.layer) * (g.tone === "dim" ? DIM : 1), "")
+        if (d) body += pathEl(g, d, ink(g), o.stroke, trim, layerAlpha(g.layer) * (g.tone === "dim" ? DIM : 1), "")
     }
     return `<g transform="translate(${r3(slotAt(sym, o.square !== false).left - box.x0)} 0)">${body}</g>`
 }
 
-// A symbol at rest as a standalone SVG: for export. The name may carry its state ("bell.fill",
-// "bell.slash"). opts: { size (px, 1 em), scale, color, rendering, palette, colors (multicolor's own
-// shades, by name), filled, slashed, value, square }. Colour defaults to currentColor; square
+// A symbol at rest as a standalone SVG: for export. "bell.fill" is bell, filled.
+// opts: { size (px, 1 em), scale, color, rendering, palette, colors (multicolor's own
+// shades, by name), filled, value, square }. Colour defaults to currentColor; square
 // (the square slot, wide symbols excepted) defaults to on.
 let exportCount = 0
 export function symbolSvg(name, opts = {}) {
     const is = resolveName(name, SYMBOLS)
     if (!is.base) return ""
-    const st = { filled: !!opts.filled || is.fill, slashed: !!opts.slashed || is.slash, value: opts.value ?? -1 }
+    const st = { filled: !!opts.filled || is.fill, value: opts.value ?? -1 }
     const dr = new Drawing()
     dr.setName(is.base, st, 0)
     const scale = SCALES[opts.scale || "medium"] || 1

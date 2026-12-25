@@ -1,4 +1,4 @@
-// Lines into shapes: the real outline of strokes and solids, joined, cut and rounded. Used for the
+// Lines into shapes: the real outline of strokes and solids, joined and cut. Used for the
 // finished SVGs (icons) and for the cut-outs (one shape passing behind another).
 //
 // Curves become fine polygons, the operations run on whole numbers (Clipper: they can't fail on
@@ -73,7 +73,6 @@ function band(d, width) {
     }))
 }
 // Shrunk by r, then grown back: only corners sharper than r change, the cut's own.
-const soften = (shape, r) => r ? offset(offset(shape, -r, C.EndType.etClosedPolygon), r, C.EndType.etClosedPolygon) : shape
 const area = (shape) => Math.abs(shape.reduce((s, p) => s + C.Clipper.Area(p), 0)) / UNIT / UNIT
 
 // --- fitting -------------------------------------------------------------------------------
@@ -200,16 +199,16 @@ module.exports = function outliner(partPath) {
     const all = (parts) => union(parts.map((p) => ink(p)))
     return {
         // `back` cut along `front` (what it encloses too) grown by `gap`; null when they don't meet.
-        cut(back, fronts, gap, soft) {
+        cut(back, fronts, gap) {
             const front = union(fronts.map((p) => ink(p, gap, true))), shape = ink(back)
             if (area(op(shape, front, C.ClipType.ctIntersection)) < 0.01) return null
-            return data(soften(minus(shape, front), soft))
+            return data(minus(shape, front))
         },
         // A solid or line less the gaps drawn over it; null when they don't meet.
-        carve(back, gaps, soft) {
+        carve(back, gaps) {
             const hole = union(gaps.map((p) => ink(p))), shape = ink(back)
             if (area(op(shape, hole, C.ClipType.ctIntersection)) < 0.01) return null
-            return data(soften(minus(shape, hole), soft))
+            return data(minus(shape, hole))
         },
         // A whole drawing as one outline: the ink, less what is cut out of it, and what lies on top.
         flatten: (parts, holes, erase, top) => data(union([minus(minus(all(parts), all(holes)), union(erase)), all(top)])),

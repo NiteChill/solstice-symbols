@@ -1,4 +1,4 @@
 <!-- Location: a navigation arrow pointing up-right, notched at its tail. Fill: solid. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <path d="M 79.937 22.54 L 54.246 79.058 A 1.87 1.87 0 0 1 50.726 78.723 L 45.268 56.111 A 1.87 1.87 0 0 0 43.889 54.732 L 21.277 49.274 A 1.87 1.87 0 0 1 20.942 45.754 L 77.46 20.063 A 1.87 1.87 0 0 1 79.937 22.54 Z"/>
 </svg>

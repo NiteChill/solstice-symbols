@@ -1,0 +1,13 @@
+<!-- As shuffle, with solid heads (small arrows, or beside other triangles). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="over">
+    <path d="M 12 30 L 24 30 C 40 30 46 70 62 70 L 74 70"/>
+  </g>
+  <g id="under">
+    <path d="M 12 70 L 24 70 C 40 70 46 30 62 30 L 74 30"/>
+  </g>
+  <g id="heads">
+    <path d="M 74 40 L 88 30 L 74 20 Z" fill="#111" stroke-width="5"/>
+    <path d="M 74 80 L 88 70 L 74 60 Z" fill="#111" stroke-width="5"/>
+  </g>
+</svg>

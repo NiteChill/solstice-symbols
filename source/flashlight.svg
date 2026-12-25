@@ -1,0 +1,9 @@
+<!-- Torch. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <path d="M 25 10 Q 25 6 29 6 L 71 6 Q 75 6 75 10 L 75 19 Q 75 23 72.84 26.36 L 68.16 33.64 Q 66 37 66 41 L 66 90 Q 66 94 62 94 L 38 94 Q 34 94 34 90 L 34 41 Q 34 37 31.84 33.64 L 27.16 26.36 Q 25 23 25 19 Z"/>
+  </g>
+  <g id="mark">
+    <path d="M 50 53 L 50 63"/>
+  </g>
+</svg>

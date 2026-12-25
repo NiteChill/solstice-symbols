@@ -1,19 +1,15 @@
-<!-- Speaker: a small box and a horn that flares like a real one, three short waves (18 apart, so
-     it fits the square) well clear of the mouth and of each other (ends on one line through
-     their centre), on the secondary layer: lighter in hierarchical rendering. Levels show the
-     waves (unlit ones are gone, not dimmed); muted = slash, the waves fade. Fill: the body
-     solid. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- Speaker: a box, a horn that opens wide, three waves, 17 apart (secondary). Levels show the waves. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <g id="body">
-    <path d="M 4.25 50 L 4.25 41.5 C 4.25 37.9 6.9 35.5 10.25 35.5 L 18.5 35.5 C 20.42 35.5 21.98 34.7 23.35 33.4 C 27.19 29.6 31.31 25.3 34.51 21.3 C 36.71 18.6 40 18.4 40 22.5 L 40 77.5 C 40 81.6 36.71 81.4 34.51 78.7 C 31.31 74.7 27.19 70.4 23.35 66.6 C 21.98 65.3 20.42 64.5 18.5 64.5 L 10.25 64.5 C 6.9 64.5 4.25 62.1 4.25 58.5 Z"/>
+    <path d="M 8.5 35 L 17 35 C 18.8 35 20.2 34.4 21.5 33.2 L 33 22.6 C 35.4 20.4 39 21.8 39 25.2 L 39 74.8 C 39 78.2 35.4 79.6 33 77.4 L 21.5 66.8 C 20.2 65.6 18.8 65 17 65 L 8.5 65 A 7.5 7.5 0 0 1 1 57.5 L 1 42.5 A 7.5 7.5 0 0 1 8.5 35 Z"/>
   </g>
   <g id="wave1">
-    <path d="M 56.807 39.076 A 23.5 23.5 0 0 1 56.807 60.924"/>
+    <path d="M 53.29 37.47 A 23 23 0 0 1 53.29 62.53"/>
   </g>
   <g id="wave2">
-    <path d="M 72.744 30.709 A 41.5 41.5 0 0 1 72.744 69.291"/>
+    <path d="M 67.55 28.21 A 40 40 0 0 1 67.55 71.79"/>
   </g>
   <g id="wave3">
-    <path d="M 88.681 22.342 A 59.5 59.5 0 0 1 88.681 77.658"/>
+    <path d="M 81.80 18.96 A 57 57 0 0 1 81.80 81.04"/>
   </g>
 </svg>

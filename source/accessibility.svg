@@ -1,0 +1,12 @@
+<!-- Accessibility: a figure with open arms, one smooth body from the shoulders to the feet, a big head. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="head">
+    <circle cx="50" cy="13.5" r="12" fill="#111" stroke="none"/>
+  </g>
+  <g id="arms">
+    <path d="M 13 31.5 C 27.8 36 38.9 37 50 37 C 61.1 37 72.2 36 87 31.5"/>
+  </g>
+  <g id="body">
+    <path d="M 50 37 L 72 37 C 62 40.5 60 44 60 51 C 60 63 64.5 78 68 91 Q 68.6 94.3 65.4 94.3 Q 63.4 94.3 62.8 91.8 C 60 80 57.5 69 54.2 64.5 C 52.6 61.4 47.4 61.4 45.8 64.5 C 42.5 69 40 80 37.2 91.8 Q 36.6 94.3 34.6 94.3 Q 31.4 94.3 32 91 C 35.5 78 40 63 40 51 C 40 44 38 40.5 28 37 Z" fill="#111" stroke-width="4"/>
+  </g>
+</svg>

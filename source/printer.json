@@ -1,5 +1,5 @@
 {
   "fill": { "layers": {
-    "body": { "cutBy": { "layer": "tray", "gap": 5 } }
+    "body": { "cutBy": { "layer": "sheet", "gap": 6.5 } }
   } }
 }

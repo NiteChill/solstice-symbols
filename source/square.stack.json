@@ -1,0 +1,18 @@
+{
+  "layers": {
+    "middle": {
+      "cutBy": {
+        "layer": "top",
+        "gap": 5.5
+      },
+      "level": "secondary"
+    },
+    "bottom": {
+      "cutBy": {
+        "layer": "middle",
+        "gap": 5.5
+      },
+      "level": "tertiary"
+    }
+  }
+}

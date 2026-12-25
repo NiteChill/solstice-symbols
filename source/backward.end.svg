@@ -1,0 +1,9 @@
+<!-- Previous track. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="solid">
+    <path d="M 86 24 Q 86 18 80.95 21.23 L 41.05 46.77 Q 36 50 41.05 53.23 L 80.95 78.77 Q 86 82 86 76 Z" fill="#111" stroke-width="4"/>
+  </g>
+  <g id="bar">
+    <rect x="12" y="17" width="16" height="66" rx="5.5" fill="#111" stroke="none"/>
+  </g>
+</svg>

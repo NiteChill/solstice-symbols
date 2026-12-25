@@ -1,0 +1,10 @@
+<!-- Fog. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <path d="M 32.16 55.86 C 21.72 55.86 14.77 48.9 14.77 39.33 C 14.77 30.63 20.85 24.1 29.55 23.23 C 31.73 12.36 40 5.4 50.44 5.4 C 61.31 5.4 69.57 12.79 71.31 23.23 C 79.58 24.54 85.24 31.06 85.24 39.77 C 85.24 48.9 78.27 55.86 68.7 55.86 Z"/>
+  </g>
+  <g id="lines">
+    <path d="M 16 77 L 84 77"/>
+    <path d="M 31 93 L 69 93"/>
+  </g>
+</svg>

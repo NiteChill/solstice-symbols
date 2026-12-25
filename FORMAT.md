@@ -15,9 +15,9 @@ on the text's cap-height centre. Every path is in these units, absolute commands
 
 | field | meaning |
 | --- | --- |
-| `format` | 5 (5: `poly`, `when`, `inset`, `gap` and the `cut` meter are gone, `grow` is 0 or 1; parts have a `name` and may have a `color`; `colors`; 4: `grow` a number; 3: the square slot, see `wide`; 2: the `x` meter's corners, the `length` meter, `knock`). Bumped on any change a renderer must follow. |
+| `format` | 7 (7: the `x` meter on a cut `path`, with `bar`; `unlit: "trail"`; 6: a slashed icon is a symbol of its own: `hasSlash`, `hasErase` and the variants `slash` and `unslashed` are gone, an `erase` part always cuts, and what follows it is drawn over the cut; 5: `poly`, `when`, `inset`, `gap` and the `cut` meter are gone, `grow` is 0 or 1; parts have a `name` and may have a `color`; `colors`; 4: `grow` a number; 3: the square slot, see `wide`; 2: the `x` meter's corners, the `length` meter, `knock`). Bumped on any change a renderer must follow. |
 | `unitsPerEm` | 100. |
-| `stroke` | 8.5: the usual stroke width, in units, at the medium scale (a part's `widthMul` multiplies it). |
+| `stroke` | 9: the stroke width, in units, at the medium scale (a part's `widthMul` multiplies it). |
 | `capHeight` | 0.7275 em: the cap height of Allo, the text the symbols sit with. |
 | `scales` | `{ small: 0.783, medium: 1, large: 1.29 }`: the size factor of each scale. At a scale `k` the symbol is drawn `k` times larger and its stroke is `stroke / k` units (so it stays the text's weight). |
 | `colors` | the default shade of each colour name a part can have. |
@@ -25,10 +25,10 @@ on the text's cap-height centre. Every path is in these units, absolute commands
 
 ## Names
 
-A name may carry its state: `bell.fill`, `bell.slash`, `bell.slash.fill` (always in that order).
-Look for a symbol of the exact name first; if there is none, take off `.fill`, then `.slash`, and show
-what is left filled / slashed, only if it has that variant. Going from `bell` to `bell.fill` is a
-change of state, not of symbol. `bell.circle` and `bell.square` are symbols of their own.
+A name may end in `.fill`: look for a symbol of the exact name first; if there is none, take off `.fill`
+and show what is left filled, only if it has that variant. Going from `bell` to `bell.fill` is a
+change of state, not of symbol. `bell.slash`, `bell.circle` and `bell.square` are symbols of their own
+(`bell.slash.fill` is `bell.slash`, filled).
 
 ## A symbol
 
@@ -38,8 +38,8 @@ change of state, not of symbol. `bell.circle` and `bell.square` are symbols of t
 | `left`, `right` | margins around the box, in units, used when the symbol has its own width (see `wide`): the full width is `left + width + right`, and the box starts `left` from its left edge. |
 | `wide` | `true` for a wide object (the battery). By default a renderer places every symbol in a square slot, 100 units wide (as wide as it is tall), the box centred in it: the full width is 100 and the box starts `(100 − width) / 2` from the left edge. A `wide` symbol always keeps its own width (`left + width + right`), and a renderer may offer to turn the slot off. Only `wide` symbols are wider than 100. |
 | `levels` | how many value levels it has (0: none). |
-| `unlit` | `"dim"` (unlit levels at alpha 0.25) or `"hide"` (unlit levels vanish: the speaker's waves). |
-| `hasFill`, `hasSlash`, `hasErase` | it has a filled variant / a slashed variant / erase parts. |
+| `unlit` | `"dim"` (unlit levels at alpha 0.25) or `"hide"` (unlit levels vanish: the speaker's waves) or `"trail"` (a loader: no value, each step fainter than the last in hierarchical rendering and while it turns). |
+| `hasFill` | it has a filled variant. |
 | `parts` | what it draws, in order (later on top). |
 
 ## A part
@@ -50,13 +50,13 @@ Common fields:
 | --- | --- |
 | `name` | the layer it was drawn in (`body`, `clapper`), "" when unnamed: for motion by layer. |
 | `type` | `path` (`d`), `circle` (`cx cy r`), `rect` (`x y w h rx`). |
-| `kind` | `stroke` (a line of the stroke width, round caps and joins), `solid` (filled), `erase` (cuts the parts under it, see below). |
+| `kind` | `stroke` (a line of the stroke width, round caps and joins), `solid` (filled), `erase` (cuts the parts before it, see below). |
 | `grow` | solids only: `0` = the exact shape; `1` = also stroked with its stroke width, round joins (it grows by half of it all round, corners rounded). |
 | `rule` | fill rule of a solid: `nonzero` or `evenodd`. |
 | `widthMul` | the stroke width multiplier of this part (1, or e.g. 0.7 for thinner rain). |
 | `layer` | 1 primary, 2 secondary, 3 tertiary (hierarchical and palette rendering). |
 | `level` | 0 = always lit; 1..levels = lit by the value. |
-| `variant` | `""` always; `outline` (shown when not filled); `fill` (shown when filled); `slash` (the slash, drawn on top when slashed); `unslashed` (shown when not slashed). |
+| `variant` | `""` always; `outline` (shown when not filled); `fill` (shown when filled). |
 | `color` | optional: a colour name (see `colors`), used by the multicolor rendering. |
 | `tone` | `"dim"`: always at alpha 0.25 (a battery saver's charge). |
 | `knock` | `true` when set: a mark knocked out of the container it sits in (see Drawing). |
@@ -79,6 +79,8 @@ Common fields:
   width `2r`; from there it is the plain rect. When the edge passes left of the left corners'
   arcs (width under `r + fillet`), each fillet is a circle tangent to the edge and inside the
   arc.
+- `x` on a `path` with `bar: [x, y, w, h, rx]`: that same bar once another layer has cut it. Draw
+  the part of `d` that lies inside the bar grown to `value` as above; at 1, or with no value, `d`.
 - `length` (a `path` from a `<line>`, with `line: [x1, y1, x2, y2]` and `span: [l0, l1]`): a
   ray keeps its start and direction; its length is `l0 + (l1 - l0) × value` (0: a dot, drawn as
   a hair-long line so the round caps make it). With no value it stays as drawn (`d`).
@@ -89,30 +91,36 @@ Common fields:
 ## Drawing
 
 1. Group the parts like the QML does: by `kind, layer, level, variant, widthMul, rule, grow,
-   tone, color`, keeping first-seen order, in three sets: the base (not erase, not slash), the
-   slash (`variant: "slash"`) and the erase parts. Each group is one path (its parts' paths
+   tone, color`, keeping first-seen order, in three sets: the base, the erase
+   parts, and the top (what comes after an erase part: the slash). Each group is one path (its parts' paths
    joined), so a stroke crossing itself, or a solid's fill under its own grow stroke, never
    doubles up.
 2. Each base group is drawn in its layer's colour at the alpha
    `layer × level × tone × variant`, the group composited as one piece (flattened, then
-   faded):
+   faded). In hierarchical rendering `layer` isn't applied per group but once per layer: draw all
+   of a layer's groups together, then lighten them as one piece, nested so the stronger layer
+   shows where two overlap (`(layer 3 at 0.5, then layer 2) at 0.5, then layer 1`). Overlaps
+   inside a layer never add up:
    - layer: hierarchical rendering 1 / 0.5 / 0.25 for layers 1 / 2 / 3; else 1. Palette
      rendering gives each layer its own colour; multicolor gives a part with a `color` that
      colour, the rest the symbol's; monochrome uses one.
    - level: 1 when lit; when unlit, 0.25 (`unlit: "dim"`) or 0 (`"hide"`). A level `L` of `n`
      is lit when there's no value, or when `value > (L - 1) / n`.
+     With `unlit: "trail"` (a loader) the value changes nothing: every step is full, except in
+     hierarchical rendering or while `variable` runs. There, at phase `t` (0 at rest, one turn a
+     second) `age = (t × n - (L - 1)) mod n`, and the alpha is `1 - 0.88 × age / (n - 1)` up to
+     `age = n - 1`, then back up to 1 as `age` reaches `n`.
    - tone: 0.25 for `dim`, else 1.
-   - variant: `outline` 1 - fill, `fill` fill, `unslashed` 1 - slash, else 1 (fill and slash
-     run 0 → 1 as the state changes: 0 or 1 at rest).
+   - variant: `outline` 1 - fill, `fill` fill, else 1 (fill runs 0 → 1 as the
+     state changes: 0 or 1 at rest).
 3. The erase groups cut the base: everything under them is removed along a line of width
-   `stroke × widthMul + 2 × 0.4 × (8.5 + stroke)` (a slash's gap on each side). A `slash`
-   erase only cuts when slashed (and grows with the slash when animated).
+   `stroke × widthMul + 2 × 0.4 × (9 + stroke)` (a slash's gap on each side).
 4. Knock groups (`knock: true`: a mark inside a filled container) are grouped apart, like
    erase. In monochrome and multicolor they cut the base exactly (the part's own width, no gap; a solid by
    its fill and grow), as strongly as their variant shows (`variant` alpha). In hierarchical
    and palette rendering they don't cut: they're drawn over the base in their own layer, at
    `layer × variant`. A `fill` knock grows with the fill like the rest of its variant.
-5. The slash groups are drawn on top, in full.
+5. The top groups (the slash) are drawn over the cut, in full.
 
 Motion (springs, level fades and staggers, the fill growing from 82 %, replace, feedback,
 activities) is up to each platform; `qml/` is the reference and `web/solstice-symbol.js`

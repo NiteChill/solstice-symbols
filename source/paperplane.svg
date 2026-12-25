@@ -1,0 +1,9 @@
+<!-- Send: a paper plane. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <path d="M 90.77 13.57 Q 93 8 87.4 10.15 L 12.6 38.85 Q 7 41 12.2 43.99 L 34.8 57.01 Q 40 60 42.99 65.2 L 56.01 87.8 Q 59 93 61.23 87.43 Z"/>
+  </g>
+  <g id="mark">
+    <path d="M 41 59 L 62 38"/>
+  </g>
+</svg>

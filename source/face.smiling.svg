@@ -1,0 +1,11 @@
+<!-- A smile: upright eyes, a soft mouth. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <circle cx="50" cy="50" r="41"/>
+  </g>
+  <g id="mark">
+    <path d="M 38 37 L 38 42"/>
+    <path d="M 62 37 L 62 42"/>
+    <path d="M 34 60 C 38 66 43.5 69 50 69 C 56.5 69 62 66 66 60"/>
+  </g>
+</svg>

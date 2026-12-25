@@ -1,0 +1,10 @@
+<!-- Cloud with a small arrow down; a small arrow has a triangle. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="cloud">
+    <path d="M 29.5 66 C 17.5 66 9.5 58 9.5 47 C 9.5 37 16.5 29.5 26.5 28.5 C 29 16 38.5 8 50.5 8 C 63 8 72.5 16.5 74.5 28.5 C 84 30 90.5 37.5 90.5 47.5 C 90.5 58 82.5 66 71.5 66 Z"/>
+  </g>
+  <g id="arrow">
+    <path d="M 50 49 L 50 81"/>
+    <path d="M 40 81 L 50 95 L 60 81 Z" fill="#111" stroke-width="5"/>
+  </g>
+</svg>

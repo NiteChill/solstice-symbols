@@ -1,11 +1,11 @@
-<!-- Microphone: a capsule, the holder's arc well clear of it, a stem (arc and stem secondary).
-     Fill: the capsule solid. Slash: muted. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 80 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- Microphone: a capsule in its cradle, a stem and a base (secondary). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 80 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <g id="capsule">
-    <rect x="40.25" y="12.15" width="19.5" height="41.5" rx="9.75"/>
+    <rect x="38" y="9" width="24" height="47" rx="12"/>
   </g>
   <g id="stand">
-    <path d="M 23 43.15 A 27 27 0 0 0 77 43.15"/>
-    <line x1="50" y1="70.15" x2="50" y2="87.9"/>
+    <path d="M 19.5 44 A 30.5 30.5 0 0 0 80.5 44"/>
+    <line x1="50" y1="74.5" x2="50" y2="91"/>
+    <line x1="34" y1="91" x2="66" y2="91"/>
   </g>
 </svg>

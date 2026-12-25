@@ -1,0 +1,9 @@
+<!-- A closed book. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="body">
+    <rect x="17" y="7" width="66" height="86" rx="10"/>
+  </g>
+  <g id="mark">
+    <path d="M 17 73 L 83 73"/>
+  </g>
+</svg>

@@ -1,6 +1,9 @@
-<!-- Fill: the bulb solid. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 0 76 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M 39 61 C 39 54 26 49 26 36 C 26 22.7 36.7 13 50 13 C 63.3 13 74 22.7 74 36 C 74 49 61 54 61 61 Z" fill="#111"/>
-  <line x1="38" y1="74" x2="62" y2="74"/>
-  <line x1="43" y1="86" x2="57" y2="86"/>
+<!-- Fill: the glass solid. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 0 76 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="bulb">
+    <path d="M 38 72 C 38 60.5 22.5 54 22.5 35 C 22.5 19.8 34.8 7.5 50 7.5 C 65.2 7.5 77.5 19.8 77.5 35 C 77.5 54 62 60.5 62 72 Z" fill="#111"/>
+  </g>
+  <g id="cap">
+    <line x1="41" y1="90.5" x2="59" y2="90.5"/>
+  </g>
 </svg>

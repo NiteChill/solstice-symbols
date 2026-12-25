@@ -1,0 +1,10 @@
+<!-- Hourglass: one round-shouldered glass pinched at the waist, sand left on top, a pile below. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="glass">
+    <path d="M 30 7 L 70 7 A 9 9 0 0 1 79 16 L 79 17 C 79 38 52.5 42 52.5 50 C 52.5 58 79 62 79 83 L 79 84 A 9 9 0 0 1 70 93 L 30 93 A 9 9 0 0 1 21 84 L 21 83 C 21 62 47.5 58 47.5 50 C 47.5 42 21 38 21 17 L 21 16 A 9 9 0 0 1 30 7 Z"/>
+  </g>
+  <g id="sand">
+    <path d="M 34 33 L 66 33 L 50 50 Z" fill="#111" stroke-width="4"/>
+    <path d="M 50 68 L 70 88 L 30 88 Z" fill="#111" stroke-width="4"/>
+  </g>
+</svg>

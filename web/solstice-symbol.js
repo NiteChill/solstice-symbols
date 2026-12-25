@@ -26,7 +26,7 @@ let elementCount = 0
 const BOOL = (v) => v !== null && v !== "false"
 export class SolsticeSymbol extends Element {
     static get observedAttributes() {
-        return ["name", "size", "scale", "color", "rendering", "palette", "filled", "slashed", "value",
+        return ["name", "size", "scale", "color", "rendering", "palette", "filled", "value",
                 "activity", "emphasized", "replace-style", "cap-height", "square"]
     }
     constructor() {
@@ -58,8 +58,6 @@ export class SolsticeSymbol extends Element {
     set value(v) { v === null || v < 0 ? this.removeAttribute("value") : this.setAttribute("value", v) }
     get filled() { return BOOL(this.getAttribute("filled")) }
     set filled(v) { v ? this.setAttribute("filled", "") : this.removeAttribute("filled") }
-    get slashed() { return BOOL(this.getAttribute("slashed")) }
-    set slashed(v) { v ? this.setAttribute("slashed", "") : this.removeAttribute("slashed") }
     get activity() { return this.getAttribute("activity") || "" }
     set activity(v) { v ? this.setAttribute("activity", v) : this.removeAttribute("activity") }
     get emphasized() { return BOOL(this.getAttribute("emphasized")) }
@@ -83,7 +81,7 @@ export class SolsticeSymbol extends Element {
         if (attr === "name") {
             if (!this._shown) this._init()
             else this._replace(now)
-        } else if (attr === "filled" || attr === "slashed") {
+        } else if (attr === "filled") {
             this._morph()
         } else if (attr === "activity") {
             const a = this.activity
@@ -98,18 +96,17 @@ export class SolsticeSymbol extends Element {
         this._kick()
     }
 
-    // The symbol asked for, and its state: from the name ("bell.slash.fill") or the attributes.
+    // The symbol asked for, and its state: from the name ("bell.fill") or the attribute.
     _is() { return resolveName(this.name, SYMBOLS) }
     _state() {
         const is = this._is()
-        return { filled: this.filled || is.fill, slashed: this.slashed || is.slash, value: this.value }
+        return { filled: this.filled || is.fill, value: this.value }
     }
     // The state into the drawing shown (one on its way out keeps its own).
     _morph() {
         const { sym } = this._front.groups, st = this._state()
         if (!sym) return
         this._front.fill.setTarget(st.filled && sym.hasFill ? 1 : 0)
-        this._front.slash.setTarget(st.slashed && sym.hasSlash ? 1 : 0)
     }
     _init() {
         const now = performance.now() / 1000
@@ -152,10 +149,10 @@ export class SolsticeSymbol extends Element {
         for (const s of [this._bounce, this._emphasis, this._wiggle])
             if (s.step(dt) || s.moving) moving = true
         for (const d of [this._a, this._b])
-            for (const s of [d.fill, d.slash, d.presence])
+            for (const s of [d.fill, d.presence])
                 if (s.step(dt) || s.moving) moving = true
         if (this._running) {
-            let p = this._phase + dt / (PERIODS[this._running] || 1)
+            let p = this._phase + dt / (PERIODS[this._running === "variable" && this._front.trailing ? "trail" : this._running] || 1)
             if (p >= 1) {
                 if (this._finishing) { this._running = ""; this._finishing = false; p = 0 }
                 else p -= Math.floor(p)

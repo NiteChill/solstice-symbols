@@ -20,7 +20,9 @@ Shape {
     // first so it fades as one piece: else overlaps inside it add up (a solid's fill under its
     // stroke shows as a ring; the mic's stand crossing its arc shows as a brighter spot).
     readonly property color ink: mask ? "white" : host.layerColor(group)
-    readonly property real layerAlpha: mask ? 1 : host.layerAlpha(group.layer)
+    // In a SymbolPlate the plate carries the layer's alpha, for all its parts at once.
+    property bool plated: false
+    readonly property real layerAlpha: mask || plated ? 1 : host.layerAlpha(group.layer)
     layer.enabled: !mask && opacity < 0.999 && opacity > 0.001
     layer.smooth: true
     readonly property real widthMul: Geo.widthAt(group.parts[0])
@@ -32,6 +34,8 @@ Shape {
     readonly property bool lit: host.levelLit(group.level)
     // Unlit: dimmed, or gone where the symbol says so (unlit "hide": the speaker's waves).
     readonly property real unlitAlpha: host.sym && host.sym.unlit === "hide" ? 0 : host.dim
+    // Its step's strength: lit or not, or its place behind the light running round (a loader).
+    readonly property real stepAlpha: host.trailShown && group.level > 0 ? Geo.trailAlpha(group.level, host.sym.levels, Math.max(0, host.sweep)) : levelAlpha
     property real levelAlpha: 1
     Component.onCompleted: levelAlpha = lit ? 1 : unlitAlpha
     onLitChanged: {
@@ -50,7 +54,7 @@ Shape {
     x: -host.box.x0
     preferredRendererType: Shape.CurveRenderer
     // a knocked-out mark cuts as much as its variant shows (it fades with the fill)
-    opacity: mask ? (group.knock ? host.variantAlpha(group.variant) : 1) : layerAlpha * levelAlpha * toneAlpha * host.variantAlpha(group.variant)
+    opacity: mask ? (group.knock ? host.variantAlpha(group.variant) : 1) : layerAlpha * stepAlpha * toneAlpha * host.variantAlpha(group.variant)
     visible: opacity > 0.001 && trimEnd > 0.001
     // The fill grows into its outline.
     transform: [

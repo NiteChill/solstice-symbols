@@ -1,0 +1,9 @@
+<!-- Airplane mode off. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 0 90 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="plane">
+    <path d="M 50 10.65 C 53 10.65 54.9 15.2 54.9 21.2 L 54.9 37.6 L 87.2 61.6 A 3 3 0 0 1 88.4 64 L 88.4 66.3 A 1.2 1.2 0 0 1 86.8 67.4 L 54.9 57.6 L 54.9 75.6 L 69 89.35 L 50 86.7 L 31 89.35 L 45.1 75.6 L 45.1 57.6 L 13.2 67.4 A 1.2 1.2 0 0 1 11.6 66.3 L 11.6 64 A 3 3 0 0 1 12.8 61.6 L 45.1 37.6 L 45.1 21.2 C 45.1 15.2 47 10.65 50 10.65 Z" fill="#111" stroke-width="5.667"/>
+  </g>
+  <g id="slash">
+    <line x1="15" y1="9.5" x2="85" y2="90.5"/>
+  </g>
+</svg>

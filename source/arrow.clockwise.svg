@@ -1,7 +1,9 @@
-<!-- Reload: a ring turning clockwise, open at the upper right. It leaves the circle at the top
-     along its tangent for a short straight run, and the head sits centred on that run, so the
-     head is aligned with the stroke instead of with a curve still turning. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M 77.713 39 A 32 32 0 1 1 50 23 L 54 23"/>
-  <path d="M 45.85 10.35 L 56.997 21.497 A 2.125 2.125 0 0 1 56.997 24.503 L 45.85 35.65"/>
+<!-- Reload: a ring turning clockwise, open at the upper right, centred on the ring. It leaves the circle on a short straight run, the head centred on that run. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="ring">
+    <path d="M 77.713 34 A 32 32 0 1 1 50 18 L 54 18"/>
+  </g>
+  <g id="head">
+    <path d="M 45.85 5.35 L 56.997 16.497 A 2.125 2.125 0 0 1 56.997 19.503 L 45.85 30.65"/>
+  </g>
 </svg>

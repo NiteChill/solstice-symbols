@@ -1,0 +1,7 @@
+<!-- Forbidden: a circle with a bar. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <circle cx="50" cy="50" r="41"/>
+    <path d="M 21 21 L 79 79"/>
+  </g>
+</svg>

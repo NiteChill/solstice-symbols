@@ -1,6 +1,6 @@
-<!-- Airplane (airplane mode): a solid plane seen from above, nose up, wings swept back; drawn
-     inset by half a stroke, the grow rounds every point. The tail's halves each end in one
-     pointed tip. Slash: airplane mode off. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 84 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M 51.508 11.613 L 52.906 16.418 A 2.777 2.777 0 0 1 53.017 17.194 L 53.017 37.189 L 84.045 55.384 A 2.777 2.777 0 0 1 85.417 57.779 L 85.417 59.815 A 2.777 2.777 0 0 1 82.054 62.529 L 53.017 56.255 L 53.017 73.363 L 68.254 86.88 L 50 84.925 L 31.746 86.88 L 46.983 73.363 L 46.983 56.255 L 17.946 62.529 A 2.777 2.777 0 0 1 14.583 59.815 L 14.583 57.779 A 2.777 2.777 0 0 1 15.955 55.384 L 46.983 37.189 L 46.983 17.194 A 2.777 2.777 0 0 1 47.094 16.418 L 48.492 11.613 A 1.571 1.571 0 0 1 51.508 11.613 Z" fill="#111" stroke-width="5.667"/>
+<!-- Airplane (airplane mode): solid, seen from above, nose up. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 0 90 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="plane">
+    <path d="M 50 10.65 C 53 10.65 54.9 15.2 54.9 21.2 L 54.9 37.6 L 87.2 61.6 A 3 3 0 0 1 88.4 64 L 88.4 66.3 A 1.2 1.2 0 0 1 86.8 67.4 L 54.9 57.6 L 54.9 75.6 L 69 89.35 L 50 86.7 L 31 89.35 L 45.1 75.6 L 45.1 57.6 L 13.2 67.4 A 1.2 1.2 0 0 1 11.6 66.3 L 11.6 64 A 3 3 0 0 1 12.8 61.6 L 45.1 37.6 L 45.1 21.2 C 45.1 15.2 47 10.65 50 10.65 Z" fill="#111" stroke-width="5.667"/>
+  </g>
 </svg>

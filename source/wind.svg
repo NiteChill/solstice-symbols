@@ -1,5 +1,9 @@
-<!-- Wind: two gusts, each curling at its end (one up, one down), apart. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M 10 40 L 60 40 C 67 40 72 35 72 28 C 72 21 67 16 60 16 C 54 16 50 20.5 50 26"/>
-  <path d="M 10 62 L 72 62 C 79 62 85 67 85 74 C 85 81 79 86 72 86 C 66 86 62 82 62 76"/>
+<!-- Wind: two gusts, each one smooth line that tightens into a curl. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="top">
+    <path d="M 10.00 38.71 C 23.62 39.90 37.28 40.50 50.95 40.50 C 54.95 40.50 58.98 40.44 62.88 39.55 C 66.81 38.65 70.55 36.86 73.21 33.83 C 76.74 29.79 77.74 24.13 75.83 19.11 C 73.92 14.10 69.39 10.56 64.06 9.90 C 58.74 9.24 53.49 11.58 50.41 15.97"/>
+  </g>
+  <g id="bottom">
+    <path d="M 10.00 64.77 C 27.27 63.26 44.60 62.50 61.93 62.50 C 65.94 62.50 69.97 62.55 73.86 63.52 C 77.78 64.50 81.47 66.46 83.84 69.73 C 86.58 73.51 87.08 78.47 85.16 82.72 C 83.24 86.98 79.17 89.87 74.51 90.31 C 69.87 90.74 65.35 88.64 62.67 84.82"/>
+  </g>
 </svg>

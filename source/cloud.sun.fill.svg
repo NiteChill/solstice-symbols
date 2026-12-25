@@ -1,15 +1,15 @@
-<!-- Fill: cloud and sun solid. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 0 97 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- Fill: the cloud solid. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 104 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <g id="cloud">
-    <path d="M 24.72 87.34 C 15.36 87.34 9.12 81.1 9.12 72.52 C 9.12 64.72 14.58 58.87 22.38 58.09 C 24.33 48.34 31.74 42.1 41.1 42.1 C 50.85 42.1 58.26 48.73 59.82 58.09 C 67.23 59.26 72.3 65.11 72.3 72.91 C 72.3 81.1 66.06 87.34 57.48 87.34 Z" fill="#111"/>
+    <path d="M 18.7 91.22 C 9.82 91.22 3.9 85.3 3.9 77.16 C 3.9 69.76 9.08 64.21 16.48 63.47 C 18.33 54.22 25.36 48.3 34.24 48.3 C 43.49 48.3 50.52 54.59 52 63.47 C 59.03 64.58 63.84 70.13 63.84 77.53 C 63.84 85.3 57.92 91.22 49.78 91.22 Z" fill="#111"/>
   </g>
   <g id="sun">
-    <circle cx="65" cy="38" r="15" fill="#111"/>
+    <circle cx="61.5" cy="38" r="14" fill="#111" stroke-width="4"/>
   </g>
   <g id="rays">
-    <line x1="54.39" y1="27.39" x2="48.03" y2="21.03"/>
-    <line x1="65" y1="23" x2="65" y2="14"/>
-    <line x1="75.61" y1="27.39" x2="81.97" y2="21.03"/>
-    <line x1="80" y1="38" x2="89" y2="38"/>
+    <line x1="42.05" y1="18.55" x2="39.23" y2="15.73"/>
+    <line x1="61.5" y1="10.5" x2="61.5" y2="6.5"/>
+    <line x1="80.95" y1="18.55" x2="83.77" y2="15.73"/>
+    <line x1="89" y1="38" x2="93" y2="38"/>
   </g>
 </svg>

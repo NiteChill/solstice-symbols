@@ -12,8 +12,7 @@ from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-H = 4.25   # half a stroke
-R = 2.0    # the radius on a cut's corners
+H = 4.5    # half a stroke
 Q = 48     # segments per quarter circle
 
 
@@ -63,20 +62,21 @@ def path(g):
 
 def square_and_pencil():
     # the square's whole stroke minus a strip along the pencil (from its tip onward), as wide
-    # as the pencil plus a gap of 7 each side; the cut's corners rounded
+    # as the pencil plus a gap of 7 each side; the cut's corners stay sharp
     def cub(a, b, c, d, n=24):
         return [tuple((1 - t)**3 * a[i] + 3 * (1 - t)**2 * t * b[i] + 3 * (1 - t) * t * t * c[i] + t**3 * d[i] for i in (0, 1))
                 for t in [k / n for k in range(1, n + 1)]]
-    pts = [(28, 18), (72, 18)] + cub((72, 18), (77.5, 18), (82, 22.5), (82, 28)) + [(82, 72)] + cub((82, 72), (82, 77.5), (77.5, 82), (72, 82)) \
-        + [(28, 82)] + cub((28, 82), (22.5, 82), (18, 77.5), (18, 72)) + [(18, 28)] + cub((18, 28), (18, 22.5), (22.5, 18), (28, 18))
+    x, y, X, Y, r, k = 11, 25, 77, 91, 10, 4.5    # the square's centre line, its corners
+    pts = [(x + r, y), (X - r, y)] + cub((X - r, y), (X - k, y), (X, y + k), (X, y + r)) + [(X, Y - r)] + cub((X, Y - r), (X, Y - k), (X - k, Y), (X - r, Y)) \
+        + [(x + r, Y)] + cub((x + r, Y), (x + k, Y), (x, Y - k), (x, Y - r)) + [(x, y + r)] + cub((x, y + r), (x, y + k), (x + k, y), (x + r, y))
     square = LineString(pts).buffer(H, quad_segs=Q)
-    T = (41.5, 56.5)
+    T = (40.5, 57.5)    # the pencil's tip, well in the square; its end out past the corner
     u = (1 / math.sqrt(2), -1 / math.sqrt(2))
     n = (-u[1], u[0])
     w = 6 + 7
     P = lambda s, o: (T[0] + u[0] * s + n[0] * o, T[1] + u[1] * s + n[1] * o)
     strip = Polygon([P(0, -w), P(120, -w), P(120, w), P(0, w)])
-    return [path(square.difference(strip).buffer(-R, quad_segs=Q).buffer(R, quad_segs=Q))]
+    return [path(square.difference(strip))]
 
 
 def music_note():
@@ -92,7 +92,7 @@ def music_note():
     for k in range(41):
         u = k / 40; v = 1 - u
         curve.append(tuple(v**3 * P0[i] + 3 * v * v * u * P1[i] + 3 * v * u * u * P2[i] + u**3 * P3[i] for i in (0, 1)))
-    g = unary_union([Point(*c).buffer(r, quad_segs=64), Polygon(curve + [c]), box(42.5, 40, 51, 74.5)])
+    g = unary_union([Point(*c).buffer(r, quad_segs=64), Polygon(curve + [c]), box(42, 40, 51, 74.5)])
     g = g.buffer(3, quad_segs=64).buffer(-3, quad_segs=64)
     g = g.difference(box(0, 0, 100, 40.5))
     g = orient(g.simplify(0.01), 1.0)
@@ -155,7 +155,7 @@ def phone():
     # so the gap runs from one pad's hollow to the other's and the pads no longer sit on a single
     # line; the pads made bigger (PAD_SCALE); the corners softened (SOFT_*). The fill is that same outer shape, solid. Both are drawn as they are (grow 0).
     from shapely import affinity
-    LINE, GAP = 8.5 / (PHONE_SIZE / 36), PHONE_GAP                    # the set's stroke, in the 48 grid
+    LINE, GAP = 9 / (PHONE_SIZE / 36), PHONE_GAP                    # the set's stroke, in the 48 grid
     g = Polygon(svg_points(MATERIAL_CALL)).buffer(0)
     holes = unary_union([Polygon(svg_points(h)).buffer(0) for h in MATERIAL_CALL_HOLES])
     # the handle's outer edge: the silhouette's boundary on its hull, between the two pads

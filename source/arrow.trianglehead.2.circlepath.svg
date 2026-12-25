@@ -1,0 +1,11 @@
+<!-- As arrow.2.circlepath, with solid heads (small arrows, or beside other triangles). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 33 20.56 A 34 34 0 0 1 84 50"/>
+    <path d="M 67 79.44 A 34 34 0 0 1 16 50"/>
+  </g>
+  <g id="heads">
+    <path d="M 70.5 48 L 84 66.5 L 97.5 48 Z" fill="#111" stroke-width="5"/>
+    <path d="M 29.5 52 L 16 33.5 L 2.5 52 Z" fill="#111" stroke-width="5"/>
+  </g>
+</svg>

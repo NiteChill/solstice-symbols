@@ -1,0 +1,10 @@
+{
+  "layers": {
+    "cloud": {
+      "cutBy": {
+        "layer": "bolt",
+        "gap": 6.5
+      }
+    }
+  }
+}

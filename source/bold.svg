@@ -1,0 +1,6 @@
+<!-- Bold. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 0 76 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 28 12 L 53 12 A 18.5 18.5 0 0 1 53 49 L 28 49 M 53 49 L 57 49 A 19.5 19.5 0 0 1 57 88 L 28 88 L 28 12"/>
+  </g>
+</svg>

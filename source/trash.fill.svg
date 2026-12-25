@@ -1,10 +1,14 @@
-<!-- Fill: the can solid. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 0 88 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- Fill: the can solid, the slats cut out. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 92 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <g id="lid">
-    <line x1="14" y1="24" x2="86" y2="24"/>
-    <path d="M 38 24 L 38 19 C 38 15.7 40.7 13 44 13 L 56 13 C 59.3 13 62 15.7 62 19 L 62 24 Z" fill="#111"/>
+    <line x1="11" y1="23" x2="89" y2="23"/>
+    <path d="M 36 23 L 36 14.5 A 7 7 0 0 1 43 7.5 L 57 7.5 A 7 7 0 0 1 64 14.5 L 64 23"/>
   </g>
   <g id="can">
-    <path d="M 22 38 L 26.5 80 C 27 85 30.5 88 35.5 88 L 64.5 88 C 69.5 88 73 85 73.5 80 L 78 38 Z" fill="#111"/>
+    <path d="M 20 23 L 24.4 82 C 24.9 88.5 28.5 92.5 35 92.5 L 65 92.5 C 71.5 92.5 75.1 88.5 75.6 82 L 80 23 Z" fill="#111"/>
+  </g>
+  <g id="ribs">
+    <line x1="40.5" y1="41.5" x2="41.6" y2="73" stroke="#fff"/>
+    <line x1="59.5" y1="41.5" x2="58.4" y2="73" stroke="#fff"/>
   </g>
 </svg>

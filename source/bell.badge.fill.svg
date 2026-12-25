@@ -1,12 +1,13 @@
 <!-- Fill: the body solid, cut the same way. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 0 88 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 0 92 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <g id="body">
-    <path d="M 48.6 21.56 C 60.64 21.56 68.38 31.02 68.38 43.06 L 68.38 55.1 C 68.38 61.12 71.82 65.42 76.12 68.86 C 78.27 70.58 77.41 73.16 74.83 73.16 L 22.37 73.16 C 19.79 73.16 18.93 70.58 21.08 68.86 C 25.38 65.42 28.82 61.12 28.82 55.1 L 28.82 43.06 C 28.82 31.02 36.56 21.56 48.6 21.56 Z" fill="#111"/>
+    <line x1="50" y1="6" x2="50" y2="13"/>
+    <path d="M 50 13.5 C 62.5 13.5 70 22.5 71 35.5 L 71.9 46.5 C 72.6 55 77.5 59.5 83.5 65 C 86.5 67.7 85 71.5 81 71.5 L 19 71.5 C 15 71.5 13.5 67.7 16.5 65 C 22.5 59.5 27.4 55 28.1 46.5 L 29 35.5 C 30 22.5 37.5 13.5 50 13.5 Z" fill="#111"/>
   </g>
   <g id="clapper">
-    <path d="M 40.86 82.19 L 56.34 82.19 C 56.34 86.49 52.9 89.5 48.6 89.5 C 44.3 89.5 40.86 86.49 40.86 82.19 Z" fill="#111" stroke="none"/>
+    <path d="M 37.5 84.5 L 62.5 84.5 C 62.5 92.5 57 98 50 98 C 43 98 37.5 92.5 37.5 84.5 Z" fill="#111" stroke="none"/>
   </g>
   <g id="badge">
-    <circle cx="75" cy="19.5" r="9" fill="#111" stroke="none"/>
+    <circle cx="77" cy="19.5" r="10.5" fill="#111" stroke="none"/>
   </g>
 </svg>

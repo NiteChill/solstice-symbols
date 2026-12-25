@@ -1,0 +1,9 @@
+<!-- Shopping bag. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 32 32 L 32 24 A 18 18 0 0 1 68 24 L 68 32"/>
+  </g>
+  <g id="body">
+    <path d="M 15.12 40.96 Q 16 32 25 32 L 75 32 Q 84 32 84.88 40.96 L 89.12 84.04 Q 90 93 81 93 L 19 93 Q 10 93 10.88 84.04 Z"/>
+  </g>
+</svg>

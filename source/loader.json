@@ -1,0 +1,13 @@
+{
+  "unlit": "trail",
+  "layers": {
+    "spoke1": { "step": 1 },
+    "spoke2": { "step": 2 },
+    "spoke3": { "step": 3 },
+    "spoke4": { "step": 4 },
+    "spoke5": { "step": 5 },
+    "spoke6": { "step": 6 },
+    "spoke7": { "step": 7 },
+    "spoke8": { "step": 8 }
+  }
+}

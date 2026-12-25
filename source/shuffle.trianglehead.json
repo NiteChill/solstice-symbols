@@ -1,0 +1,10 @@
+{
+  "layers": {
+    "under": {
+      "cutBy": {
+        "layer": "over",
+        "gap": 6
+      }
+    }
+  }
+}

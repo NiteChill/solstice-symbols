@@ -1,0 +1,6 @@
+<!-- Heartbeat. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="lines">
+    <path d="M 6 54 L 22 54 Q 25 54 26.02 51.18 L 36.98 20.82 Q 38 18 38.95 20.85 L 59.05 81.15 Q 60 84 61.19 81.25 L 71.81 56.75 Q 73 54 76 54 L 94 54"/>
+  </g>
+</svg>

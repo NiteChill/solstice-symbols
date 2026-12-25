@@ -1,12 +1,12 @@
 <!-- Help: a ring, a question mark's hook and its dot, apart. Fill: the container solid
      (secondary), the mark knocked out of it (drawn in full in hierarchical and palette
      rendering). -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <g id="circle">
     <circle cx="50" cy="50" r="41"/>
   </g>
   <g id="mark">
     <path d="M 38 38 C 38 31 43.5 26 50 26 C 56.5 26 62 31 62 37.5 C 62 43.5 57.5 46 53.5 48.5 C 51 50 50 52 50 55 L 50 56.5"/>
-    <circle cx="50" cy="72" r="5" fill="#111" stroke="none"/>
+    <circle cx="50" cy="73" r="5.6" fill="#111" stroke="none"/>
   </g>
 </svg>

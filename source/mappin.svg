@@ -1,5 +1,5 @@
 <!-- Map pin: a drop pointing down and a dot in its head. Fill: solid with the dot cut out. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 80 100" fill="none" stroke="#111" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 80 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
   <path d="M 50 88 C 38 74 22 58 22 40 C 22 24 34.5 12 50 12 C 65.5 12 78 24 78 40 C 78 58 62 74 50 88 Z"/>
   <circle cx="50" cy="40" r="8" fill="#111" stroke="none"/>
 </svg>

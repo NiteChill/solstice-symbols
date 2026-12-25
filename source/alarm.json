@@ -1,5 +1,6 @@
 {
   "fill": { "layers": {
-    "face": { "level": "secondary" }
+    "face": { "level": "secondary" },
+    "hands": { "level": "primary" }
   } }
 }

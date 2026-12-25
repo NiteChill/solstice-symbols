@@ -1,0 +1,9 @@
+<!-- Sync: two arrows that chase each other around one circle. Each line leaves the circle on a straight run, its chevron centred on that run. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="arrows">
+    <path d="M 15.53 43.92 A 35 35 0 0 1 72.5 23.19 L 82.46 31.54"/>
+    <path d="M 66.17 34.39 L 82.3 32.98 Q 83.99 32.83 83.84 31.14 L 82.43 15.01"/>
+    <path d="M 84.47 56.08 A 35 35 0 0 1 27.5 76.81 L 17.54 68.46"/>
+    <path d="M 33.83 65.61 L 17.7 67.02 Q 16.01 67.17 16.16 68.86 L 17.57 84.99"/>
+  </g>
+</svg>

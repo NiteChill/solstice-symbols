@@ -1,0 +1,11 @@
+<!-- Scissors: two rings, solid blades, their cutting edges straight and their backs curved. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="rings">
+    <circle cx="21" cy="26" r="13"/>
+    <circle cx="21" cy="74" r="13"/>
+  </g>
+  <g id="blades">
+    <path d="M 33 35 L 91 76 C 82 81 73 79 66 72 Z" fill="#111" stroke-width="5"/>
+    <path d="M 33 65 L 91 24 C 82 19 73 21 66 28 Z" fill="#111" stroke-width="5"/>
+  </g>
+</svg>
