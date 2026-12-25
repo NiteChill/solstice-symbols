@@ -1,7 +1,19 @@
 {
+  "layers": {
+    "page": {
+      "level": "secondary"
+    },
+    "header": {
+      "level": "secondary"
+    },
+    "rings": {
+      "level": "secondary"
+    }
+  },
   "fill": {
     "layers": {
-      "mark": {
+      "header": {
+        "level": "primary",
         "gap": true
       }
     }

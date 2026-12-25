@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "band1": {
+      "level": "secondary",
+      "cutBy": {
+        "layer": "mark",
+        "gap": 7
+      }
+    },
+    "band2": {
+      "level": "secondary"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+<!-- Bluetooth off: the slash takes the place of the rune's arm that runs the same way. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="rune">
+    <path d="M 60 57.75 L 68.763 66.039 A 1.87 1.87 0 0 1 68.8 68.72 L 52.757 84.763 A 1.615 1.615 0 0 1 50 83.621 L 50 16.379 A 1.615 1.615 0 0 1 52.757 15.237 L 68.8 31.28 A 1.87 1.87 0 0 1 68.763 33.961 L 28.72 71.84"/>
+  </g>
+  <g id="slash">
+    <line x1="12" y1="14" x2="88" y2="86"/>
+  </g>
+</svg>

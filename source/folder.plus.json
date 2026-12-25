@@ -1,9 +1,7 @@
 {
-  "fill": {
-    "layers": {
-      "mark": {
-        "gap": true
-      }
+  "layers": {
+    "body": {
+      "level": "secondary"
     }
   }
 }

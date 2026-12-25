@@ -1,0 +1,16 @@
+<!-- A day done: the calendar with a check. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="page">
+    <rect x="8" y="18.5" width="84" height="71" rx="12"/>
+  </g>
+  <g id="header">
+    <line x1="8" y1="41" x2="92" y2="41"/>
+  </g>
+  <g id="rings">
+    <line x1="31" y1="9" x2="31" y2="18.5"/>
+    <line x1="69" y1="9" x2="69" y2="18.5"/>
+  </g>
+  <g id="mark">
+    <path d="M 38.48 67.44 L 45.82 76.07 Q 46.76 77.16 47.55 75.96 L 61.52 54.84"/>
+  </g>
+</svg>

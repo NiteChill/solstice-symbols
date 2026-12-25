@@ -1,0 +1,17 @@
+{
+  "layers": {
+    "pins": {
+      "level": "secondary"
+    }
+  },
+  "fill": {
+    "layers": {
+      "port": {
+        "level": "secondary"
+      },
+      "pins": {
+        "level": "primary"
+      }
+    }
+  }
+}

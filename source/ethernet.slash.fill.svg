@@ -1,0 +1,12 @@
+<!-- Fill: solid, the pins cut out. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+  <g id="port">
+    <path d="M 9 20 Q 9 16 13 16 L 87 16 Q 91 16 91 20 L 91 61 Q 91 65 87 65 L 78 65 Q 74 65 74 69 L 74 79 Q 74 83 70 83 L 30 83 Q 26 83 26 79 L 26 69 Q 26 65 22 65 L 13 65 Q 9 65 9 61 Z" fill="#111"/>
+  </g>
+  <g id="pins">
+    <line x1="68" y1="35" x2="68" y2="45" stroke="#fff"/>
+  </g>
+  <g id="slash">
+    <line x1="15" y1="9.5" x2="85" y2="90.5"/>
+  </g>
+</svg>
